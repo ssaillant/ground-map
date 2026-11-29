@@ -3692,7 +3692,11 @@ findings:
       ground is irreflexive; Fact 15 (ms. p. 18; p. 525 of the journal according to
       lovett2020) - weak partial ground is antisymmetric, proved from Strict-from-Weak I, Cut
       and the irreflexivity of strict ground; fn. 17 - propositional equivalence is finer than
-      necessary equivalence. So Correia's antisymmetry is a theorem of a system that keeps
+      necessary equivalence. READING - the weak existential rule of identity_or_strict_collapse
+      says "identical or helps ground strictly"; this follows Correia's Definition 12 and
+      Weak-from-Strict I, which are stated for propositions with identity (ms. p. 18), and his
+      gloss that two sentences are propositionally equivalent iff they express the same
+      proposition (ms. p. 9). So Correia's antisymmetry is a theorem of a system that keeps
       irreflexivity and has no quantifier rule. He is not someone who admits self-grounding
       and keeps antisymmetry, and his system as published is untouched by F27. What F27 adds
       for his system is a limit on extending it (identity_or_strict_collapse) - the strict
