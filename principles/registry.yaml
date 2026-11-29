@@ -17,12 +17,13 @@
 # 0.9.2-draft adds finding F26 (Poggiolesi's repair under full identity). Version
 # 0.9.3-draft changes no entry: it records that the conjunction and existential entries
 # give mutual partial ground across a modal difference, and that with antisymmetry they
-# leave no contingent truth (finding F27). Reviewer
+# leave no contingent truth (finding F27). Version 0.9.4-draft changes no entry: it extends
+# the literature check of F27 to Krämer 2020 and Correia 2017 and adds one theorem. Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.3-draft
-date: 2026-11-28
+registry_version: 0.9.4-draft
+date: 2026-11-29
 status: draft-for-review
 decisions:
   # Reviewer decisions, recorded with the version that implements them.
@@ -166,6 +167,10 @@ decisions:
       - P.DONALDSON.SP uses BETA.GROUND as the registry's predication-grounding rule; the circle goes through the instance app f_em s rather than through a λ-abstract applied to an individual, which the signature lacks. FLAGGED as a reconstruction.
       - TR.PART.A is added to driver.py ENTRIES (not LAMB); the search was not rerun.
 changelog:
+  - version: 0.9.4-draft
+    date: 2026-11-29
+    changes:
+      - No entry, statement, target or decision changed. Finding F27, third pass - the reviewer supplied Krämer 2020 "Puzzles" and the author manuscript of Correia 2017, with a note of what he found in them; both were read against F27 and the note's claims checked. Result recorded in F27 (literature) - checked, no exact antecedent found. New theorems identity_or_strict_collapse and identity_or_strict_necessitation in isabelle/Antisymmetry_Collapse.thy (a theory with Correia's definition of weak ground cannot adopt even the weak existential rule without E ∧ q = E for every truth q). Bibliography entries kramer2020 and correia2017 added.
   - version: 0.9.3-draft
     date: 2026-11-28
     changes:
@@ -3516,7 +3521,7 @@ findings:
 
   - id: F27
     date: 2026-11-28
-    status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.3-draft)
+    status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.4-draft)
     claim: >-
       STRUCTURAL FORM (stated first since the reviewer's note of 2026-11-28). With the
       conjunction entry and the unrestricted existential entry, "something is the case" and its
@@ -3536,12 +3541,20 @@ findings:
       the weak forms of the two rules, E and E ∧ q weakly partially ground each other; so E is
       not a strict partial ground of E ∧ q in Fine's defined sense (weak and not reversed),
       for any truth q, and weak partial ground is not antisymmetric given a contingent truth.
+      IDENTITY-OR-STRICT FORM (third pass, for Correia 2017). If to weakly help ground is to be
+      identical or to help ground strictly, and the existential rule is adopted only in its
+      weak form, then with the strict conjunction rule, irreflexivity (IRR.F) and TRANS.P the
+      identity E ∧ q = E follows for every truth q, and with it the necessity of every truth.
+      Here irreflexivity is kept and no antisymmetry premise is needed; Krämer's puzzle does
+      not arise because the existential rule is weak.
     proof: >-
       isabelle/Antisymmetry_Collapse.thy. Structural form - mutual_ground (the two directions,
       no order entry), mutual_ground_modal (with a truth that is not necessary - the two differ
       in modal status and are distinct), mutual_ground_exists, not_antisymmetric. Weak-first
       form - weak_first_mutual, weak_first_not_antisymmetric (an arbitrary relation WP with the
       weak conjunction and existential rules as hypotheses; CL.PROP for the truth of E ∧ q).
+      Identity-or-strict form - identity_or_strict_collapse, identity_or_strict_necessitation
+      (the weak existential rule is a hypothesis of the theorems, not a registry entry).
       One world - anti_ex_conj (the identity, now a corollary of mutual_ground), anti_ex_disj
       (E ∨ r = E for every r), anti_ex_conj_all_one. Worlds - NEC_E (E is necessary, from M_EX and
       M_SOME), anti_necessitation, anti_no_contingent_truth, anti_modal_collapse;
@@ -3658,9 +3671,40 @@ findings:
       interpretation only if the two are identified (draft pp. 17-21); no antisymmetry by
       name, no existential case, no modal remark. So deRosset 2014, like Correia as Lovett
       reports him, is a holder of the identification that the weak-first form puts under
-      pressure. NOT ACCESSIBLE 2026-11-28 - the body of Correia 2017 "An impure logic of
-      representational grounding" (Springer paywall; abstract, footnotes and references only -
-      fn. 17 says his propositional equivalence is finer than necessary equivalence); SUPPLIED
+      pressure. THIRD PASS 2026-11-29, both texts supplied by the reviewer -
+      kramer2020 ("Puzzles", pp. 271-282, read in full). His impure principles are the
+      existential, universal and disjunction rules; there is no conjunction rule in the
+      chapter. P. 275 - the sentential existential rule with ∃P P as its own instance gives
+      ∃P P ≺ ∃P P (his 2013 puzzle), and the knowledge reading gives ground in both
+      directions between "Socrates knows something" and "Socrates knows that Socrates knows
+      something". P. 273 - in many puzzles the circle has two members, so asymmetry fails
+      without transitivity. P. 278 - allowing circles (Correia 2014, pp. 54f; Rodriguez-Pereyra
+      2015; Woods 2018) meets the worry that irreflexivity and asymmetry "should then be
+      weakened" to hold in normal circumstances; antisymmetry is not mentioned as the
+      weakening. P. 279 - strict partial ground as weak partial ground not reversed, and
+      Lovett's weakened rules. No conjunction of ∃P P with another truth, no instance other
+      than ∃P P itself, no use of a modal difference. The only identifications discussed are
+      the worldly ones of A with A ∨ A and of A with the truth of its proposition (p. 279),
+      which hold between necessary equivalents. correia2017 (author manuscript, own pagination; scope, definitions and Facts 7-20
+      read, the completeness proofs not) - the logic covers the truth-functions only,
+      "leaving aside quantification and lambda-abstraction" (ms. p. 3); weak ground is defined
+      from strict ground and propositional equivalence (definition (D), ms. pp. 9-10); strict
+      ground is irreflexive; Fact 15 (ms. p. 18; p. 525 of the journal according to
+      lovett2020) - weak partial ground is antisymmetric, proved from Strict-from-Weak I, Cut
+      and the irreflexivity of strict ground; fn. 17 - propositional equivalence is finer than
+      necessary equivalence. READING - the weak existential rule of identity_or_strict_collapse
+      says "identical or helps ground strictly"; this follows Correia's Definition 12 and
+      Weak-from-Strict I, which are stated for propositions with identity (ms. p. 18), and his
+      gloss that two sentences are propositionally equivalent iff they express the same
+      proposition (ms. p. 9). So Correia's antisymmetry is a theorem of a system that keeps
+      irreflexivity and has no quantifier rule. He is not someone who admits self-grounding
+      and keeps antisymmetry, and his system as published is untouched by F27. What F27 adds
+      for his system is a limit on extending it (identity_or_strict_collapse) - the strict
+      existential rule is already excluded by Krämer's puzzle; the weak existential rule,
+      which avoids that puzzle, forces E ∧ q = E for every truth q. lovett2020 fn. 33 says
+      that Correia's antisymmetry would make his own conclusion (ground in both directions
+      in the knowledge case) untenable; that is the same form of argument for a case with a
+      non-logical operator. VERDICT ON BOTH - checked; no exact antecedent found. SUPPLIED
       BY THE REVIEWER 2026-11-28 - derosset2013b ("What is weak ground?", read in full) - on
       the identity characterizations "merely weak ground would be symmetric" (p. 13), which he
       counts against them as readings of Fine; a verification-set model in which one sentence
@@ -3676,9 +3720,12 @@ findings:
       (fn. 16, draft p. 6). So antisymmetry with self-explanation left open is asserted in
       print before woods2018 and called standard; the paper does not discuss the logical
       introduction rules or the puzzles. This widens the target of the corollary beyond
-      Woods's footnote. NOT READ - correia2014; Krämer 2020 "Puzzles"
-      (Routledge Handbook); Correia 2025 "The Logic of
-      Grounding" (CUP); Rodriguez-Pereyra 2015; Jenkins 2011; Barnes 2018; Bliss 2018; Thompson
+      Woods's footnote. NOT READ - correia2014 from sect. 4 on (Krämer
+      cites its pp. 54f for allowing circles); Rodriguez-Pereyra 2015 "Grounding is not a
+      strict order" (the title is on the topic; now the first text to read); chapter 17 of
+      the Routledge Handbook ("Strict partial order", to which Krämer refers for symmetric
+      and reflexive ground); Correia 2025 "The Logic of
+      Grounding" (CUP); Jenkins 2011; Barnes 2018; Bliss 2018; Thompson
       2016; the rest of Kovacs 2018. WHAT WOULD FALSIFY A NOVELTY CLAIM - the E, E ∧ q circle, or any mutual
       partial ground between a necessary and a contingent truth derived from the logical
       introduction rules, with the remark that antisymmetry or identification then fails, in
@@ -3840,6 +3887,12 @@ bibliography:
   fine_derosset2024b:
     cite: "Fine, K. and deRosset, L. Truthmaker Semantics, Ground, and Generality (draft of 2024-05-09)."
     read: supplied by reviewer; not yet mined
+  kramer2020:
+    cite: "Krämer, S. (2020). Puzzles. In M. J. Raven (ed.), The Routledge Handbook of Metaphysical Grounding, 271-282. Routledge."
+    read: 'published chapter supplied by the reviewer 2026-11-29 (sources/Kramer-2020-Puzzles-Routledge-Handbook-ch18.pdf), read in full for F27'
+  correia2017:
+    cite: "Correia, F. (2017). An Impure Logic of Representational Grounding. Journal of Philosophical Logic 46(5): 507-538. doi:10.1007/s10992-016-9409-7"
+    read: 'author manuscript supplied by the reviewer 2026-11-29 (31 pp., own pagination; sources/Correia-2017-Impure-logic-of-representational-grounding-JPL-author-ms.pdf); introduction, sects. 1-2 and Facts 7-20 of sect. 3 read for F27; the soundness and completeness proofs not read; journal pages not checked'
   derosset2013a:
     cite: "deRosset, L. (2013). Grounding Explanations. Philosophers' Imprint 13(7)."
     read: 'draft of 2013-01-04 supplied by the reviewer 2026-11-28 (35 pp., own pagination; journal pagination not checked); searched by keyword for F27, fns 15-16 read'

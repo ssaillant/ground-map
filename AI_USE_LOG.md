@@ -680,3 +680,20 @@ AI-use disclosure. One entry per working session.
 - Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh; registry parses;
   scripts/summarize.py.
 - Human review: pending. Novelty is not claimed.
+
+## 2026-11-29 — Finding F27, third pass: Krämer 2020 and Correia 2017 (registry 0.9.4-draft)
+
+- Tool: Claude Code (cloud session), same thread. Model: to be filled in by the reviewer.
+  Isabelle2026.
+- Prompt: the reviewer supplied Krämer 2020 "Puzzles" and the author manuscript of Correia
+  2017, with a note (obtained from another AI system) stating that neither contains F27's
+  cycle or the collapse, and proposing the status "checked; no exact antecedent found".
+- What the model did: read Krämer 2020 in full and Correia 2017 in the relevant parts
+  (introduction, sects. 1-2, Facts 7-20); checked each claim of the note against the texts;
+  added theorems identity_or_strict_collapse and identity_or_strict_necessitation (the note's
+  claim about extending Correia's logic, in the form in which it holds); recorded the result
+  in F27 and added bibliography entries kramer2020 and correia2017.
+- Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh; registry parses;
+  scripts/summarize.py.
+- Human review: pending. Novelty is not claimed; Rodriguez-Pereyra 2015, Correia 2014 from
+  sect. 4 on and chapter 17 of the Routledge Handbook are not read.
