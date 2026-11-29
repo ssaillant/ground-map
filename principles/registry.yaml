@@ -3521,7 +3521,7 @@ findings:
 
   - id: F27
     date: 2026-11-28
-    status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.3-draft)
+    status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.4-draft)
     claim: >-
       STRUCTURAL FORM (stated first since the reviewer's note of 2026-11-28). With the
       conjunction entry and the unrestricted existential entry, "something is the case" and its
