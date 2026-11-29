@@ -315,54 +315,110 @@ section \<open>Part 2b. Weak ground as identity or strict ground: the weak exist
 
 text \<open>
   Correia 2017 (An impure logic of representational grounding) defines weak ground from
-  strict ground: in the one-premise case, to weakly ground is to be the same proposition
-  or to ground strictly (his definition (D), ms. pp. 9-10). His strict ground is
-  irreflexive, and from that he proves that weak partial ground is antisymmetric (Fact 15,
-  ms. p. 18). His logic has no quantifiers (ms. p. 3). Suppose one extends such a theory
-  by the existential rule in its WEAK form, the form that avoids Kr\"amer's puzzle: a true
-  instance weakly helps ground its existential generalization, that is, is identical with
-  it or helps ground it strictly. Then, with the strict conjunction rule, irreflexivity
-  and transitivity, E \<and> q = E for every truth q: the strict alternative would close a
-  strict circle through E. So the identity of F27 follows with irreflexivity KEPT, and
-  with it the necessity of every truth. Entries used: W.ID, BETA.ID, FACT, CONJ.BIN,
-  IRR.F, TRANS.P; the weak existential rule is a hypothesis (it is not a registry entry).
+  strict ground: at the level of propositions, p is a weak partial ground of q iff p = q
+  or p belongs to a strict full ground of q (Definition 12 with Weak-from-Strict I, ms.
+  pp. 15 and 18). His strict ground is irreflexive and satisfies Cut, and from that he
+  proves that weak partial ground is antisymmetric (Fact 15, ms. p. 18). His logic has
+  the strict conjunction rule unconditionally (Fact 11, ms. p. 18) and no quantifiers
+  (ms. p. 3). Suppose one extends such a theory by the existential rule in its WEAK form,
+  the form that avoids Kr\"amer's puzzle for the instance E of E: a true instance is
+  identical with its existential generalization or helps ground it strictly.
+
+  (1) With the STRICT conjunction rule the extension is inconsistent, and no modal
+  premise and no second truth is needed. E strictly helps ground E \<and> E. The weak
+  existential rule makes E \<and> E identical with E or a strict partial ground of E. Either
+  way E strictly helps ground E, against irreflexivity (the second case uses
+  transitivity). This is Part 2a's "the strict conjunction rule fails at E" in the
+  setting where irreflexivity is kept. Entries used: W.ID, BETA.ID, FACT, CONJ.BIN,
+  IRR.F, TRANS.P; the weak existential rule is a hypothesis, not a registry entry.
+
+  CORRECTION (registry 0.9.5-draft). Registry 0.9.4-draft stated this part as theorems
+  identity_or_strict_collapse (E \<and> q = E) and identity_or_strict_necessitation (every
+  truth necessary). Both were true but their hypotheses are jointly inconsistent, as (1)
+  shows, so they said less than they seemed to. They are replaced by (1) and (2).
 \<close>
-theorem identity_or_strict_collapse:
+theorem identity_or_strict_inconsistent:
   assumes wid: "W_ID" and beta: "BETA_ID" and fact: "FACT"
       and cj: "CONJ_BIN" and irr: "IRR_F" and tr: "TRANS_P"
+      and wex: "\<And>f p. adm f \<Longrightarrow> T (app f p) \<Longrightarrow> app f p = exq f \<or> PG (app f p) (exq f)"
+      and TE: "T (exq f_id)"
+  shows False
+proof -
+  let ?E = "exq f_id"
+  have ad: "adm f_id" using wid unfolding W_ID_def .
+  have app: "app f_id p = p" for p using BETA_apps(1)[OF beta] .
+  have "G {?E, ?E} (conj ?E ?E)" using cj TE unfolding CONJ_BIN_def by blast
+  hence up: "PG ?E (conj ?E ?E)" unfolding PG_def by blast
+  have "T (conj ?E ?E)" using PG_fact(2)[OF fact up] .
+  hence "T (app f_id (conj ?E ?E))" using app by simp
+  hence "app f_id (conj ?E ?E) = ?E \<or> PG (app f_id (conj ?E ?E)) ?E" using wex[OF ad] by blast
+  hence "conj ?E ?E = ?E \<or> PG (conj ?E ?E) ?E" using app by simp
+  hence "PG ?E ?E"
+  proof
+    assume "conj ?E ?E = ?E" thus ?thesis using up by simp
+  next
+    assume "PG (conj ?E ?E) ?E" thus ?thesis using tr up unfolding TRANS_P_def by blast
+  qed
+  thus False using irr unfolding PG_def IRR_F_def by blast
+qed
+
+text \<open>
+  (2) Suppose then that the conjunction rule is weakened as well (Lovett 2020, p. 2556):
+  a truth is identical with, or helps ground strictly, each of its conjunctions with a
+  truth. Now the theory is consistent with irreflexivity, but only in one way: both rules
+  must hold by identity at E, so E \<and> q = E for every truth q, and with E necessary every
+  truth is necessary. The strict alternatives cannot both hold (a strict circle through
+  E), and one strict with one identity is a strict self-ground. No antisymmetry premise
+  is used; it is derived, as in Correia, from irreflexivity and transitivity. If
+  propositions are structured so that no conjunction is an existential generalization
+  (the analogue of Correia's condition that being conjunctive, disjunctive and negative
+  are pairwise incompatible, ms. p. 12), the identity is excluded and the weak rules are
+  inconsistent too. Both weak rules are hypotheses, not registry entries; no model of
+  the hypotheses of identity_or_strict_weak_collapse is certified here.
+\<close>
+theorem identity_or_strict_weak_collapse:
+  assumes wid: "W_ID" and beta: "BETA_ID" and cl: "CL_PROP"
+      and irr: "IRR_F" and tr: "TRANS_P"
+      and wcj: "\<And>p r. T p \<Longrightarrow> T r \<Longrightarrow> p = conj p r \<or> PG p (conj p r)"
       and wex: "\<And>f p. adm f \<Longrightarrow> T (app f p) \<Longrightarrow> app f p = exq f \<or> PG (app f p) (exq f)"
       and TE: "T (exq f_id)" and q: "T q"
   shows "conj (exq f_id) q = exq f_id"
 proof -
   let ?E = "exq f_id"
-  have ad: "adm f_id" using wid unfolding W_ID_def .
-  have app: "app f_id p = p" for p using BETA_apps(1)[OF beta] .
-  have "G {?E, q} (conj ?E q)" using cj TE q unfolding CONJ_BIN_def by blast
-  hence up: "PG ?E (conj ?E q)" unfolding PG_def by blast
-  have "T (conj ?E q)" using PG_fact(2)[OF fact up] .
-  hence "T (app f_id (conj ?E q))" using app by simp
-  hence "app f_id (conj ?E q) = ?E \<or> PG (app f_id (conj ?E q)) ?E" using wex[OF ad] by blast
-  hence d: "conj ?E q = ?E \<or> PG (conj ?E q) ?E" using app by simp
-  have "\<not> PG (conj ?E q) ?E"
-  proof
-    assume "PG (conj ?E q) ?E"
-    hence "PG ?E ?E" using tr up unfolding TRANS_P_def by blast
-    thus False using irr unfolding PG_def IRR_F_def by blast
+  let ?WP = "\<lambda>p r. p = r \<or> PG p r"
+  have m: "?WP ?E (conj ?E q)" "?WP (conj ?E q) ?E"
+    using weak_first_mutual(1,2)[where WP = ?WP, OF wid beta cl wcj wex TE q] by blast+
+  have nself: "\<not> PG ?E ?E" using irr unfolding PG_def IRR_F_def by blast
+  show ?thesis
+  proof (rule ccontr)
+    assume ne: "conj ?E q \<noteq> ?E"
+    hence "PG ?E (conj ?E q)" "PG (conj ?E q) ?E" using m by auto
+    hence "PG ?E ?E" using tr unfolding TRANS_P_def by blast
+    thus False using nself by blast
   qed
-  thus ?thesis using d by blast
 qed
 
-corollary identity_or_strict_necessitation:
-  assumes "W_ID" "BETA_ID" "FACT" "CONJ_BIN" "IRR_F" "TRANS_P"
+corollary identity_or_strict_weak_necessitation:
+  assumes "W_ID" "BETA_ID" "CL_PROP" "IRR_F" "TRANS_P"
+      and wcj: "\<And>p r. T p \<Longrightarrow> T r \<Longrightarrow> p = conj p r \<or> PG p (conj p r)"
       and wex: "\<And>f p. adm f \<Longrightarrow> T (app f p) \<Longrightarrow> app f p = exq f \<or> PG (app f p) (exq f)"
       and TE: "T (exq f_id)" and nec: "NEC V (exq f_id)" and mc: "M_CONJ V" and q: "T q"
   shows "NEC V q"
 proof -
   have "conj (exq f_id) q = exq f_id"
-    using identity_or_strict_collapse[OF assms(1-6) wex TE q] by blast
+    using identity_or_strict_weak_collapse[OF assms(1-5) wcj wex TE q] by blast
   hence "NEC V (conj (exq f_id) q)" using nec by simp
   thus ?thesis using mc unfolding NEC_def M_CONJ_def by blast
 qed
+
+corollary identity_or_strict_weak_structured:
+  assumes "W_ID" "BETA_ID" "CL_PROP" "IRR_F" "TRANS_P"
+      and wcj: "\<And>p r. T p \<Longrightarrow> T r \<Longrightarrow> p = conj p r \<or> PG p (conj p r)"
+      and wex: "\<And>f p. adm f \<Longrightarrow> T (app f p) \<Longrightarrow> app f p = exq f \<or> PG (app f p) (exq f)"
+      and TE: "T (exq f_id)"
+      and forms: "\<And>p r f. conj p r \<noteq> exq f"
+  shows False
+  using identity_or_strict_weak_collapse[OF assms(1-5) wcj wex TE TE] forms by blast
 
 section \<open>Part 3. The premise about identity\<close>
 
