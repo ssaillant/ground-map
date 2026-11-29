@@ -311,6 +311,59 @@ proof -
   show ?thesis using weak_first_mutual(1,2)[OF assms(1-5) TE q] ne by blast
 qed
 
+section \<open>Part 2b. Weak ground as identity or strict ground: the weak existential rule\<close>
+
+text \<open>
+  Correia 2017 (An impure logic of representational grounding) defines weak ground from
+  strict ground: in the one-premise case, to weakly ground is to be the same proposition
+  or to ground strictly (his definition (D), ms. pp. 9-10). His strict ground is
+  irreflexive, and from that he proves that weak partial ground is antisymmetric (Fact 15,
+  ms. p. 18). His logic has no quantifiers (ms. p. 3). Suppose one extends such a theory
+  by the existential rule in its WEAK form, the form that avoids Kr\"amer's puzzle: a true
+  instance weakly helps ground its existential generalization, that is, is identical with
+  it or helps ground it strictly. Then, with the strict conjunction rule, irreflexivity
+  and transitivity, E \<and> q = E for every truth q: the strict alternative would close a
+  strict circle through E. So the identity of F27 follows with irreflexivity KEPT, and
+  with it the necessity of every truth. Entries used: W.ID, BETA.ID, FACT, CONJ.BIN,
+  IRR.F, TRANS.P; the weak existential rule is a hypothesis (it is not a registry entry).
+\<close>
+theorem identity_or_strict_collapse:
+  assumes wid: "W_ID" and beta: "BETA_ID" and fact: "FACT"
+      and cj: "CONJ_BIN" and irr: "IRR_F" and tr: "TRANS_P"
+      and wex: "\<And>f p. adm f \<Longrightarrow> T (app f p) \<Longrightarrow> app f p = exq f \<or> PG (app f p) (exq f)"
+      and TE: "T (exq f_id)" and q: "T q"
+  shows "conj (exq f_id) q = exq f_id"
+proof -
+  let ?E = "exq f_id"
+  have ad: "adm f_id" using wid unfolding W_ID_def .
+  have app: "app f_id p = p" for p using BETA_apps(1)[OF beta] .
+  have "G {?E, q} (conj ?E q)" using cj TE q unfolding CONJ_BIN_def by blast
+  hence up: "PG ?E (conj ?E q)" unfolding PG_def by blast
+  have "T (conj ?E q)" using PG_fact(2)[OF fact up] .
+  hence "T (app f_id (conj ?E q))" using app by simp
+  hence "app f_id (conj ?E q) = ?E \<or> PG (app f_id (conj ?E q)) ?E" using wex[OF ad] by blast
+  hence d: "conj ?E q = ?E \<or> PG (conj ?E q) ?E" using app by simp
+  have "\<not> PG (conj ?E q) ?E"
+  proof
+    assume "PG (conj ?E q) ?E"
+    hence "PG ?E ?E" using tr up unfolding TRANS_P_def by blast
+    thus False using irr unfolding PG_def IRR_F_def by blast
+  qed
+  thus ?thesis using d by blast
+qed
+
+corollary identity_or_strict_necessitation:
+  assumes "W_ID" "BETA_ID" "FACT" "CONJ_BIN" "IRR_F" "TRANS_P"
+      and wex: "\<And>f p. adm f \<Longrightarrow> T (app f p) \<Longrightarrow> app f p = exq f \<or> PG (app f p) (exq f)"
+      and TE: "T (exq f_id)" and nec: "NEC V (exq f_id)" and mc: "M_CONJ V" and q: "T q"
+  shows "NEC V q"
+proof -
+  have "conj (exq f_id) q = exq f_id"
+    using identity_or_strict_collapse[OF assms(1-6) wex TE q] by blast
+  hence "NEC V (conj (exq f_id) q)" using nec by simp
+  thus ?thesis using mc unfolding NEC_def M_CONJ_def by blast
+qed
+
 section \<open>Part 3. The premise about identity\<close>
 
 text \<open>Antisymmetry with an arbitrary relation I in the place of identity (a "just is"
