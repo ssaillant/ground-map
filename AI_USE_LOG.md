@@ -697,3 +697,20 @@ AI-use disclosure. One entry per working session.
   scripts/summarize.py.
 - Human review: pending. Novelty is not claimed; Rodriguez-Pereyra 2015, Correia 2014 from
   sect. 4 on and chapter 17 of the Routledge Handbook are not read.
+
+## 2026-11-29 — Finding F27, fourth pass: Correia 2017 in full; correction (registry 0.9.5-draft)
+
+- Tool: Claude Code (cloud session), same thread. Model: to be filled in by the reviewer.
+  Isabelle2026.
+- Prompt: the reviewer asked for the Correia 2017 manuscript to be read in full.
+- What the model did: read sects. 3-4 (structures, Facts 3-20, system, soundness,
+  completeness, the zero-grounding variant). While restating the bearing on F27 it found
+  that the hypotheses of its own theorems identity_or_strict_collapse and
+  identity_or_strict_necessitation (0.9.4-draft, pull request 16) are jointly inconsistent.
+  Replaced them by identity_or_strict_inconsistent and by the weak-rule theorems
+  identity_or_strict_weak_collapse, _weak_necessitation and _weak_structured; corrected the
+  F27 claim, proof and literature note; recorded the correction in the changelog.
+- Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh; registry parses;
+  scripts/summarize.py.
+- Human review: pending. The error was the model's, not in the reviewer's note. Novelty is
+  not claimed.
