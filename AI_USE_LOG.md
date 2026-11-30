@@ -714,3 +714,22 @@ AI-use disclosure. One entry per working session.
   scripts/summarize.py.
 - Human review: pending. The error was the model's, not in the reviewer's note. Novelty is
   not claimed.
+
+## 2026-11-30 — Finding F27, fifth pass: four new sources (registry 0.9.6-draft)
+
+- Tool: Claude Code (cloud session), project thread "Check new sources for F27 antecedents".
+  Model: to be filled in by the reviewer. No Isabelle run (no theory changed).
+- Prompt: the reviewer sent four PDFs (Rodriguez-Pereyra 2015; Thompson, "Metaphysical
+  Interdependence", draft; Correia 2014 "Logical Grounds", copy of 2017-01-12; Correia 2024
+  "The Logic of Grounding") and the link of an ontology.co grounding bibliography page.
+- What the model did: copied the PDFs to the project's sources folder; read Rodriguez-Pereyra
+  and Thompson in full, Correia 2014 sects. 1, 4, 5 (rules) and 7.3-7.4, Correia 2024 sects. 1,
+  2.1 and 4, from pdftotext output (one page image checked for the page numbering of
+  Correia 2014); recorded the result in F27 (literature, fifth pass) with two hand
+  derivations flagged as such (the "something is true" circle in Correia 2014's system; that
+  F27 is not an instance of Correia 2024's schema (II)); added three bibliography entries and
+  updated correia2014. The bibliography page could not be fetched (the fetch tool could not
+  read the site's robots.txt; the container's proxy refuses the host).
+- Checks: registry parses; scripts/check_no_sorry.sh; scripts/summarize.py (docs/results.md
+  regenerated); scripts/verify_models.py.
+- Human review: pending. Novelty is not claimed.
