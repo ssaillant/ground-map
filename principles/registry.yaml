@@ -174,7 +174,7 @@ changelog:
   - version: 0.9.6-draft
     date: 2026-11-30
     changes:
-      - No entry, statement, target, theorem or decision changed. Finding F27, fifth literature pass - the reviewer supplied Rodriguez-Pereyra 2015, Thompson's draft "Metaphysical Interdependence", the RSL copy of Correia 2014 and Correia's Element "The Logic of Grounding" (2024, not 2025 as listed before). Result recorded in F27 (literature) - checked; no antecedent of the modal difference or of the antisymmetry corollary; two qualifications for the structural form (the circle with "something is true" is derivable, unstated, in Correia 2014's system with the truth rules; Correia 2024 p. 74 states a general two-member-circle schema for asymmetry, of which F27 is not an instance). Bibliography entries rodriguez_pereyra2015, thompson_interdependence and correia2024 added; correia2014 updated. The four PDFs are in the project's sources folder.
+      - No entry, statement, target, theorem or decision changed. Finding F27, fifth literature pass - the reviewer supplied Rodriguez-Pereyra 2015, Thompson's draft "Metaphysical Interdependence", the RSL copy of Correia 2014 and Correia's Element, all four read in full "The Logic of Grounding" (2024, not 2025 as listed before). Result recorded in F27 (literature) - checked; no antecedent of the modal difference or of the antisymmetry corollary; two qualifications for the structural form (the circle with "something is true" is derivable, unstated, in Correia 2014's system with the truth rules; Correia 2024 p. 74 states a general two-member-circle schema for asymmetry, of which F27 is not an instance). Bibliography entries rodriguez_pereyra2015, thompson_interdependence and correia2024 added; correia2014 updated. The four PDFs are in the project's sources folder.
   - version: 0.9.5-draft
     date: 2026-11-29
     changes:
@@ -3786,14 +3786,15 @@ findings:
       grounded partly in it (p. 21). No quantifier or conjunction rule; INFERENCE - her
       pairs are necessarily equivalent or necessarily co-exist, so no modal difference.
       Verdict - no antecedent; a denier of antisymmetry by cases, not a target. (c)
-      correia2014 (sects. 1, 4, 5 (rules) and 7.3-7.4 read; this copy's page n is journal
+      correia2014 (read in full 2026-11-30, at the reviewer's request; this copy's page n is journal
       page n + 30, an INFERENCE from its 29 pages and the agreement of Krämer's and
       Rodriguez-Pereyra's citations, not checked against the journal PDF). STRICT
       GROUNDING is from sets of sentences to a sentence, non-factive, and defined by
       trees of basic rules (pp. 4-5 = 34-35), among them (∧1) φ, ψ / φ ∧ ψ (p. 3 = 33)
       and (∃2) φ(a) / ∃xφ(x) (p. 14 = 44); a factive variant STRICT GROUNDING* restricts
-      it to true grounds (p. 6 = 36). Sect. 7.3 adds (T1) φ / T(⌜φ⌝) and (T2) for a
-      language with names for all its sentences, and the tree ∃xT(x) - T(⌜∃xT(x)⌝) -
+      it to true grounds (p. 6 = 36). Sect. 7.1 gives every sentence of the extended
+      language exactly one name, "syntactically simple" (p. 20 = 50). Sect. 7.3 adds (T1)
+      φ / T(⌜φ⌝) and (T2), and the tree ∃xT(x) - T(⌜∃xT(x)⌝) -
       ∃xT(x) shows that "∃xT(x) STRICTLY GROUNDS_T itself" (p. 24 = 54); he takes it as "a
       nice and convincing counterexample to irreflexivity" (p. 25 = 55) and his relation
       Λ_T as "genuine connections of full grounding" (pp. 27-28 = 57-58). Asymmetry and
@@ -3806,8 +3807,12 @@ findings:
       instance. He does not state it and modality plays no role in the paper. For a false
       q the non-factive relation gives mutual ground between a truth and a falsehood (cf.
       anti_nonfactive_refuted). So the structural circle is a consequence, unstated, of
-      rules endorsed in print since 2014, as Krämer's self-instance was. (d) correia2024
-      (the Element; sects. 1, 2.1 and 4 read, printed pages). P. 6 - if strict ground is
+      rules endorsed in print since 2014, as Krämer's self-instance was. The rest of the
+      paper (sects. 2-3 truth and consequence, sect. 6 totality rules, sects. 7.1-7.2
+      Kripke fixed points) has nothing on order properties or modality, except the remark
+      that each type of ground plausibly "generates a necessary connection of the
+      corresponding sort", which he does not presuppose (p. 2 = 32). (d) correia2024
+      (the Element; read in full 2026-11-30, at the reviewer's request; printed pages). P. 6 - if strict ground is
       irreflexive, "it is a substantial, non-analytic truth"; weak ground is glossed as
       ground or identity, a definition he says Fine does not propose. P. 14 fn. 12 -
       strict full ground has been argued not to be irreflexive (Correia 2014, Woods 2018).
@@ -3819,7 +3824,21 @@ findings:
       from a version of Existential Grounding for a non-factive notion of strict full
       grounding". Pp. 72-73 - for the worldly logics (Def) yields only Restricted
       Existential Grounding ("If Fa and ∃xFx ⋠ Fa, then Fa ≺ ∃xFx"), so the puzzles do not
-      go through; this is the weak-first form, as in lovett2020. P. 74 - CLOSEST
+      go through; this is the weak-first form, as in lovett2020. The same split holds for
+      the conjunction rule - the worldly logics (Fine 2012a semantic side, Correia 2010's
+      G, Lovett 2020a, Correia 2023) validate only "∧-Introduction 2", ϕ, ψ < ϕ ∧ ψ on
+      condition that the conjunction does not weakly partially ground either conjunct (pp.
+      32, 37), while Fine's unrestricted introduction rules are assigned to representational
+      notions (pp. 46-47; correia2017, deRosset and Fine 2023). INFERENCE - so the strict
+      form of F27 (unrestricted CONJ.BIN and EX.PART) bears on representational theories
+      that add a sentential existential rule; the worldly theories have the weak-first form.
+      Correia 2010's G has sentential quantification (p. 35) but no existential grounding
+      axiom (fig. 6, p. 37). P. 8 confirms the registry's flagged reading of partial ground -
+      Fine's ≺ is strict partial ground (weak and not reversed) and ≺* partial strict ground,
+      and "partial strict grounding is not strict partial grounding". P. 76 - in Fine's
+      truthmaker semantics a conjunction can be identical with a conjunct (F ⊓ G = F for F =
+      {s, st}, G = {s}); there the two have the same verifiers, so the identity is between
+      necessary equivalents, unlike E ∧ q = E with q contingent. P. 74 - CLOSEST
       STRUCTURAL ANTECEDENT FOUND SO FAR. From Fritz's (∃Q), "(II) If ≺ is asymmetric, then
       there is no operator T such that T(ET) holds and ϕ ≺ Tϕ generally holds", with T =
       ¬¬ as his example; every impure logic he knows conflicts with (I) or (II). (II) is a
@@ -3840,9 +3859,10 @@ findings:
       for symmetric and reflexive ground); Jenkins 2011; Barnes 2018 and her manuscript
       "Symmetric Dependence" (cited by Thompson and Rodriguez-Pereyra); Bliss 2018; Wilson
       2014 "No work for a theory of grounding" (rejects all three order properties, per
-      rodriguez_pereyra2015 fn. 2); Griffith 2014; Correia 2020 and Lovett 2020b (cited
-      in correia2024 sect. 4); the published version of Thompson's paper; correia2014
-      sects. 2-3, 6 and 7.1-7.2; correia2024 sects. 2.2-3.7; the rest of Kovacs 2018.
+      rodriguez_pereyra2015 fn. 2); Griffith 2014; Correia 2020 "Granularity" (Routledge
+      Handbook pp. 228-243, cited in correia2024 sect. 4.1); the published version of
+      Thompson's paper; the rest of Kovacs 2018. (correia2024's "Lovett 2020b" is
+      lovett2020, already read.)
       WHAT WOULD FALSIFY A NOVELTY CLAIM - the E, E ∧ q circle, or any mutual
       partial ground between a necessary and a contingent truth derived from the logical
       introduction rules, with the remark that antisymmetry or identification then fails, in
@@ -3947,7 +3967,7 @@ bibliography:
     needed_from_reviewer: published version, for page numbers only
   correia2014:
     cite: "Correia, F. (2014). Logical Grounds. Review of Symbolic Logic 7(1): 31–59."
-    read: repository copy (libra.unine.ch); first ~46% verbatim (to start of sect. 4), rest only summarized; ms page numbers, not journal pages. 2026-11-30 - a copy dated 2017-01-12 with its own pagination 1-29 supplied by the reviewer (sources/Correia-2014-Logical-grounds-RSL-author-version-20170112.pdf); sects. 1, 4, 5 (rules) and 7.3-7.4 read for F27. Its page n is journal page n + 30 (INFERENCE - 29 pages for pp. 31-59, and Krämer's "pp. 54f" and Rodriguez-Pereyra's "54-55" both fall on its pp. 24-25, the T1/∃2 self-grounding passage). Whether the earlier quotes' ms pages match this copy was not checked.
+    read: repository copy (libra.unine.ch); first ~46% verbatim (to start of sect. 4), rest only summarized; ms page numbers, not journal pages. 2026-11-30 - a copy dated 2017-01-12 with its own pagination 1-29 supplied by the reviewer (sources/Correia-2014-Logical-grounds-RSL-author-version-20170112.pdf); read in full for F27. Its page n is journal page n + 30 (INFERENCE - 29 pages for pp. 31-59, and Krämer's "pp. 54f" and Rodriguez-Pereyra's "54-55" both fall on its pp. 24-25, the T1/∃2 self-grounding passage). Whether the earlier quotes' ms pages match this copy was not checked.
     needed_from_reviewer: false
   woods2018:
     cite: "Woods, J. (2018). Emptying a Paradox of Ground. Journal of Philosophical Logic 47(4): 631–648. doi:10.1007/s10992-017-9442-1"
@@ -4017,7 +4037,7 @@ bibliography:
     relevance: 'rejects Asymmetry stated with distinctness (= antisymmetry), by cases; no logical introduction rules; see F27 literature (b)'
   correia2024:
     cite: "Correia, F. (2024). The Logic of Grounding. Cambridge Elements in Philosophy and Logic. Cambridge University Press. doi:10.1017/9781009180504"
-    read: 'published Element supplied by the reviewer 2026-11-30 (sources/Correia-2024-The-logic-of-grounding-CUP-Element.pdf); sects. 1, 2.1 (to p. 15) and 4 read for F27; printed pages. Listed in F27 before 0.9.6-draft as "Correia 2025"'
+    read: 'published Element supplied by the reviewer 2026-11-30 (sources/Correia-2024-The-logic-of-grounding-CUP-Element.pdf); read in full for F27 (2026-11-30); printed pages. Listed in F27 before 0.9.6-draft as "Correia 2025"'
     relevance: 'survey; p. 71 prefers rejecting asymmetry for logics with existential grounding; pp. 72-73 restricted existential grounding for worldly logics; p. 74 schema (II) of two-member circles; see F27 literature (d). Not mined for registry entries beyond F27'
   correia2017:
     cite: "Correia, F. (2017). An Impure Logic of Representational Grounding. Journal of Philosophical Logic 46(5): 507-538. doi:10.1007/s10992-016-9409-7"

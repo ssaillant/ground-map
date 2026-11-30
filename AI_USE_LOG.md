@@ -723,8 +723,9 @@ AI-use disclosure. One entry per working session.
   Interdependence", draft; Correia 2014 "Logical Grounds", copy of 2017-01-12; Correia 2024
   "The Logic of Grounding") and the link of an ontology.co grounding bibliography page.
 - What the model did: copied the PDFs to the project's sources folder; read Rodriguez-Pereyra
-  and Thompson in full, Correia 2014 sects. 1, 4, 5 (rules) and 7.3-7.4, Correia 2024 sects. 1,
-  2.1 and 4, from pdftotext output (one page image checked for the page numbering of
+  and Thompson in full, and at first Correia 2014 sects. 1, 4, 5 (rules) and 7.3-7.4 and
+  Correia 2024 sects. 1, 2.1 and 4; at the reviewer's request (2026-11-30) read the rest of
+  both Correia texts in full (second commit); all from pdftotext output (one page image checked for the page numbering of
   Correia 2014); recorded the result in F27 (literature, fifth pass) with two hand
   derivations flagged as such (the "something is true" circle in Correia 2014's system; that
   F27 is not an instance of Correia 2024's schema (II)); added three bibliography entries and
