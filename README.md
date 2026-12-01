@@ -41,9 +41,10 @@ Every registry entry is standalone: a package contains exactly the entries liste
 | `scripts/driver.py` | The search: asks Sledgehammer for refutations and Nitpick for models, then propagates results along proved implications. |
 | `scripts/separations.py` | Finds finite models separating two entries that the registry ranks without a proved implication, and re-checks the stored ones (`results/separations.jsonl`). |
 | `results/` | Raw search output (`queries.jsonl`), replay and model-verification records. |
+| `scripts/tptp_mirror.py`, `tptp/problems/` | The first-order TPTP mirror: each registry entry with a first-order rendering, the problems it generates, and the runs of Vampire and E on them (`results/tptp_mirror.jsonl`). A cross-check of the Isabelle certificates, not a source of results. Method and fidelity: `docs/tptp-mirror.md`; results: `docs/tptp-mirror-results.md`. |
 | `docs/results.md` | The generated summary. Do not edit by hand. |
 | `AI_USE_LOG.md` | Prompts, models and human review, for AI-use disclosure. |
-| `TOOLS.md` | Pinned tool versions. |
+| `TOOLS.md` | Pinned tool versions, including the first-order provers. |
 
 ## Design decisions
 

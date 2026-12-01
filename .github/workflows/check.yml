@@ -34,3 +34,33 @@ jobs:
           python3 scripts/verify_models.py
           python3 scripts/summarize.py
           git diff --exit-code docs/results.md results/models_verified.jsonl
+  tptp-mirror:
+    # First-order cross-check of the puzzle refutations (docs/tptp-mirror.md). Not a required
+    # check: prover timings vary between runners.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ISABELLE_URL: https://dists.isabelle.cit.tum.de/dist/Isabelle2026_linux.tar.gz?token=Isabelle
+      ISABELLE_SHA256: 858c995b32216b3876bf395c3be843147d1f1eee404bc6c958d7534ee335e48d
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Isabelle tarball
+        uses: actions/cache@v4
+        with:
+          path: Isabelle2026_linux.tar.gz
+          key: isabelle-${{ env.ISABELLE_SHA256 }}
+      - name: Download and verify pinned Isabelle; extract Vampire and E
+        run: |
+          [ -f Isabelle2026_linux.tar.gz ] || curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o Isabelle2026_linux.tar.gz "$ISABELLE_URL"
+          echo "$ISABELLE_SHA256  Isabelle2026_linux.tar.gz" | sha256sum -c -
+          tar xzf Isabelle2026_linux.tar.gz -C "$RUNNER_TEMP" Isabelle2026/contrib/vampire-4.8-2 Isabelle2026/contrib/e-3.2
+      - name: Problems are generated from the script
+        run: |
+          python3 scripts/tptp_mirror.py write
+          git diff --exit-code tptp/problems
+      - name: Rerun the puzzles and Fritz's main result step by step
+        run: |
+          export ISABELLE_HOME="$RUNNER_TEMP/Isabelle2026"
+          python3 scripts/tptp_mirror.py run --only puzzles --timeout 60
+          python3 scripts/tptp_mirror.py run --only fritz_main --timeout 60
+          python3 scripts/tptp_mirror.py check

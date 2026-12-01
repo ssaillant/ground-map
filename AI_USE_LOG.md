@@ -734,3 +734,28 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; scripts/check_no_sorry.sh; scripts/summarize.py (docs/results.md
   regenerated); scripts/verify_models.py.
 - Human review: pending. Novelty is not claimed.
+
+## 2026-12-01 — Gap audit; first-order TPTP mirror
+
+- Tool: Claude Code (cloud session), project thread "Audit gaps and build TPTP mirror".
+  Model: claude-opus-5-5 (configured model id; the serving model was not independently
+  confirmed). Provers: Vampire 4.8 and E 3.2.5 from the Isabelle2026 tarball (TOOLS.md).
+- Prompt: the reviewer answered "Yes" to the coordinator's list of undelivered commitments,
+  which proposed auditing the list against the repository and then building the TPTP mirror
+  the project instructions require.
+- What the model did: checked the list against the repository and pull-request history (no
+  file change); wrote scripts/tptp_mirror.py, a hand translation of every registry entry that
+  has a first-order rendering, into TPTP TFF0 with a sort for sets of propositions, each entry
+  tagged exact / finite / witness / weakened / none; generated tptp/problems/ (the published
+  puzzles with controls, Fritz 2022 sect. 2.4 lemma by lemma, the 292 search refutations
+  replayed in Isabelle, and the maximal model packages whose entries are all exact); ran
+  Vampire and E on them (results/tptp_mirror.jsonl); wrote docs/tptp-mirror.md (method,
+  soundness of each direction, every loss of fidelity, Fritz) and the generated
+  docs/tptp-mirror-results.md; added the CI job tptp-mirror.
+- Reading choices made by the model: a sort of sets with named constructors instead of the
+  bounded ground predicates G1-G3 the brief of 2026-11-26 names (put to the reviewer); for
+  Fritz's results, comprehension instances read off the Isabelle proofs; premise selection in
+  the last step of Fritz's main result.
+- Checks: every problem regenerates from the script; scripts/tptp_mirror.py check; registry
+  parses (unchanged); no Isabelle theory changed.
+- Human review: pending.
