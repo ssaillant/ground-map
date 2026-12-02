@@ -753,7 +753,8 @@ AI-use disclosure. One entry per working session.
   soundness of each direction, every loss of fidelity, Fritz) and the generated
   docs/tptp-mirror-results.md; added the CI job tptp-mirror.
 - Reading choices made by the model: a sort of sets with named constructors instead of the
-  bounded ground predicates G1-G3 the brief of 2026-11-26 names (put to the reviewer); for
+  bounded ground predicates G1-G3 the brief of 2026-11-26 names (put to the reviewer, who
+  chose on 2026-12-02 to keep the set sort: decision D12, registry 0.9.7-draft); for
   Fritz's results, comprehension instances read off the Isabelle proofs; premise selection in
   the last step of Fritz's main result.
 - Checks: every problem regenerates from the script; scripts/tptp_mirror.py check; registry
