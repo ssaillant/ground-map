@@ -31,6 +31,11 @@ text \<open>
       model MV with a two-world valuation in which only "something is the case" holds at
       the second world. The clauses are restated for MV's types, as in every gsig
       certificate; they are not registry entries.
+  (D) The same with every world classical (negation, conjunction, disjunction and both
+      quantifiers evaluated world by world): model MI, propositions as sets of two
+      worlds (MI_F27_premises_classical, MI_conclusion). And model MV cannot have such
+      worlds: with universal instantiation at a world, every actual truth of MV is true
+      at every world (MV_no_classical_contingency).
 \<close>
 
 section \<open>(A) Fine's principle (*) closes the source form of the universal argument\<close>
@@ -268,6 +273,143 @@ proof -
     by (simp add: VV_def)
   show "\<exists>q w. VV True q \<and> \<not> VV w q"
     by (rule exI[of _ "(True, L 0)"], rule exI[of _ False]) (simp add: VV_def)
+qed
+
+
+section \<open>(D) F27 with classical worlds\<close>
+
+text \<open>Model MI: a proposition is a set of worlds, given as its characteristic function on
+  two worlds, True (actual) and False. The connectives and quantifiers are computed
+  world by world, so every world is classical. A proposition grounds another iff the
+  grounds form a non-empty set of truths and the grounded is true.\<close>
+
+type_synonym ip = "bool \<Rightarrow> bool"
+
+definition ngI :: "ip \<Rightarrow> ip" where "ngI p = (\<lambda>w. \<not> p w)"
+definition cjI :: "ip \<Rightarrow> ip \<Rightarrow> ip" where "cjI p q = (\<lambda>w. p w \<and> q w)"
+definition djI :: "ip \<Rightarrow> ip \<Rightarrow> ip" where "djI p q = (\<lambda>w. p w \<or> q w)"
+definition exqI :: "(ip \<Rightarrow> ip) \<Rightarrow> ip" where "exqI f = (\<lambda>w. \<exists>p. f p w)"
+definition allqI :: "(ip \<Rightarrow> ip) \<Rightarrow> ip" where "allqI f = (\<lambda>w. \<forall>p. f p w)"
+definition bigI :: "(ip \<Rightarrow> ip) \<Rightarrow> ip" where "bigI f = (\<lambda>w. \<forall>p. f p True \<longrightarrow> p w)"
+primrec dI :: "(nat \<Rightarrow> ip) \<Rightarrow> fm \<Rightarrow> ip" where
+  "dI v (Var n) = v n"
+| "dI v (Cst n) = (\<lambda>w. w)"
+| "dI v (Neg a) = ngI (dI v a)"
+| "dI v (Conj a b) = cjI (dI v a) (dI v b)"
+| "dI v (Disj a b) = djI (dI v a) (dI v b)"
+| "dI v (Tr a) = dI v a"
+| "dI v (Ex x a) = exqI (\<lambda>p. dI (v(x:=p)) a)"
+| "dI v (All x a) = allqI (\<lambda>p. dI (v(x:=p)) a)"
+| "dI v (BigC x a) = bigI (\<lambda>p. dI (v(x:=p)) a)"
+
+definition lamI :: "nat \<Rightarrow> fm \<Rightarrow> (nat \<Rightarrow> ip) \<Rightarrow> ip \<Rightarrow> ip" where
+  "lamI x a v = (\<lambda>p. dI (v(x:=p)) a)"
+definition GI :: "ip set \<Rightarrow> ip \<Rightarrow> bool" where
+  "GI \<Gamma> q \<longleftrightarrow> \<Gamma> \<noteq> {} \<and> q True \<and> (\<forall>p\<in>\<Gamma>. p True)"
+
+interpretation MI: gsig "\<lambda>p::ip. p True" "\<lambda>_. (\<lambda>w. w)" ngI cjI djI "\<lambda>p. p"
+  "\<lambda>(f :: ip \<Rightarrow> ip) p. f p" exqI allqI bigI lamI "\<lambda>_. True" GI "\<lambda>_. (\<lambda>w. w)" "\<lambda>_. True" .
+
+lemma quantI:
+  "exqI (lamI x a v) = exqI (\<lambda>p. dI (v(x:=p)) a)"
+  "allqI (lamI x a v) = allqI (\<lambda>p. dI (v(x:=p)) a)"
+  "bigI (lamI x a v) = bigI (\<lambda>p. dI (v(x:=p)) a)"
+  by (simp_all add: lamI_def)
+
+lemma MI_den: "MI.den v a = dI v a"
+  by (induction a) (simp_all add: quantI)
+
+text \<open>VI w p: p is true at world w. Every world is classical: negation, conjunction,
+  disjunction and both quantifiers are evaluated at w.\<close>
+definition VI :: "bool \<Rightarrow> ip \<Rightarrow> bool" where "VI w p \<longleftrightarrow> p w"
+
+theorem MI_F27_premises_classical:
+  "MI.W_ID \<and> MI.BETA_ID \<and> MI.FACT \<and> MI.CONJ_BIN \<and> MI.EX_PART"
+  "\<forall>w f p. VI w (f p) \<longrightarrow> VI w (exqI f)"                    (* M_EX *)
+  "\<forall>w. \<exists>p. VI w p"                                         (* M_SOME *)
+  "\<forall>w p q. VI w (cjI p q) \<longrightarrow> VI w q"                     (* M_CONJ *)
+  "\<forall>w p. VI w (ngI p) \<longrightarrow> \<not> VI w p"                        (* M_NEG *)
+  "\<forall>p. VI True p \<longleftrightarrow> p True"                              (* ACT *)
+  "\<exists>q w. VI True q \<and> \<not> VI w q"                             (* a contingent truth *)
+  "\<forall>w p. VI w (ngI p) \<longleftrightarrow> \<not> VI w p"                        (* classical negation *)
+  "\<forall>w p q. VI w (cjI p q) \<longleftrightarrow> VI w p \<and> VI w q"           (* classical conjunction *)
+  "\<forall>w p q. VI w (djI p q) \<longleftrightarrow> VI w p \<or> VI w q"           (* classical disjunction *)
+  "\<forall>w f. VI w (exqI f) \<longleftrightarrow> (\<exists>p. VI w (f p))"               (* classical existential *)
+  "\<forall>w f. VI w (allqI f) \<longleftrightarrow> (\<forall>p. VI w (f p))"               (* classical universal *)
+proof -
+  have "MI.W_ID" by (simp add: MI.W_ID_def)
+  moreover have "MI.BETA_ID" by (simp add: MI.BETA_ID_def MI_den lamI_def)
+  moreover have "MI.FACT" unfolding MI.FACT_def GI_def by blast
+  moreover have "MI.CONJ_BIN" by (simp add: MI.CONJ_BIN_def GI_def cjI_def)
+  moreover have "MI.EX_PART"
+    unfolding MI.EX_PART_def MI.PG_def GI_def exqI_def by (auto intro: exI[of _ "{_}"])
+  ultimately show "MI.W_ID \<and> MI.BETA_ID \<and> MI.FACT \<and> MI.CONJ_BIN \<and> MI.EX_PART" by blast
+  show "\<forall>w f p. VI w (f p) \<longrightarrow> VI w (exqI f)" by (auto simp: VI_def exqI_def)
+  show "\<forall>w. \<exists>p. VI w p" by (auto simp: VI_def intro: exI[of _ "\<lambda>_. True"])
+  show "\<forall>w p q. VI w (cjI p q) \<longrightarrow> VI w q" by (simp add: VI_def cjI_def)
+  show "\<forall>w p. VI w (ngI p) \<longrightarrow> \<not> VI w p" by (simp add: VI_def ngI_def)
+  show "\<forall>p. VI True p \<longleftrightarrow> p True" by (simp add: VI_def)
+  show "\<exists>q w. VI True q \<and> \<not> VI w q"
+    by (rule exI[of _ "\<lambda>w. w"], rule exI[of _ False]) (simp add: VI_def)
+  show "\<forall>w p. VI w (ngI p) \<longleftrightarrow> \<not> VI w p" by (simp add: VI_def ngI_def)
+  show "\<forall>w p q. VI w (cjI p q) \<longleftrightarrow> VI w p \<and> VI w q" by (simp add: VI_def cjI_def)
+  show "\<forall>w p q. VI w (djI p q) \<longleftrightarrow> VI w p \<or> VI w q" by (simp add: VI_def djI_def)
+  show "\<forall>w f. VI w (exqI f) \<longleftrightarrow> (\<exists>p. VI w (f p))" by (simp add: VI_def exqI_def)
+  show "\<forall>w f. VI w (allqI f) \<longleftrightarrow> (\<forall>p. VI w (f p))" by (simp add: VI_def allqI_def)
+qed
+
+text \<open>The conclusion, computed in MI: E = exq f_id is the necessary proposition, the
+  contingent truth q is the actual world's singleton, and E and E \<and> q help ground each
+  other while differing in modal status. In MI, E \<and> q is q itself, since propositions
+  are intensions. MI's ground is total on truths, so it is reflexive: no model of the
+  package can be irreflexive, by Krämer's argument (W.ID, BETA.ID, EX.PART).\<close>
+
+lemma MI_conclusion:
+  defines "E \<equiv> exqI MI.f_id" and "q \<equiv> (\<lambda>w::bool. w)"
+  shows "MI.PG E (cjI E q)" "MI.PG (cjI E q) E" "\<forall>w. VI w E" "\<not> (\<forall>w. VI w (cjI E q))"
+        "cjI E q \<noteq> E" "cjI E q = q" "MI.PG E E"
+proof -
+  have E: "E = (\<lambda>w. True)" unfolding E_def MI.f_id_def exqI_def lamI_def by auto
+  have cq: "cjI E q = q" unfolding cjI_def E q_def by simp
+  have pg: "\<And>a b. a True \<Longrightarrow> b True \<Longrightarrow> MI.PG a b"
+    unfolding MI.PG_def GI_def by blast
+  show "MI.PG E (cjI E q)" "MI.PG (cjI E q) E" "MI.PG E E"
+    using pg by (simp_all add: E q_def cjI_def)
+  show "\<forall>w. VI w E" by (simp add: VI_def E)
+  have "\<not> cjI E q False" by (simp add: cjI_def q_def)
+  thus "\<not> (\<forall>w. VI w (cjI E q))" by (auto simp: VI_def)
+  show "cjI E q \<noteq> E"
+  proof
+    assume "cjI E q = E"
+    hence "q = E" using cq by simp
+    hence "q False" using E by simp
+    thus False by (simp add: q_def)
+  qed
+  show "cjI E q = q" by (rule cq)
+qed
+
+section \<open>MV admits no classical world that falsifies an actual truth\<close>
+
+text \<open>In MV every true quantified proposition is the one proposition (True, Top 0), so
+  the universal closure of a constant function with a true value is E itself. With
+  universal instantiation at a world (part of classicality) and the premises M_EX and
+  M_SOME, every actual truth is true at every world.\<close>
+
+theorem MV_no_classical_contingency:
+  fixes V :: "bool \<Rightarrow> pv \<Rightarrow> bool"
+  assumes mex: "\<forall>w f p. V w (f p) \<longrightarrow> V w (exqV f)"
+      and msome: "\<forall>w. \<exists>p. V w p"
+      and mall: "\<forall>w f p. V w (allqV f) \<longrightarrow> V w (f p)"
+      and q: "fst q"
+  shows "V w q"
+proof -
+  obtain p where "V w p" using msome by blast
+  hence "V w (exqV (\<lambda>x. x))" using mex by (metis)
+  moreover have "exqV (\<lambda>x. x) = (True, Top 0)" by (auto simp: exqV_def)
+  ultimately have E: "V w (True, Top 0)" by simp
+  have "allqV (\<lambda>_. q) = (True, Top 0)" using q by (simp add: allqV_def)
+  hence "V w (allqV (\<lambda>_. q))" using E by simp
+  thus ?thesis using mall by blast
 qed
 
 end

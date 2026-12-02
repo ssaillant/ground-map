@@ -783,3 +783,18 @@ AI-use disclosure. One entry per working session.
   audited only internally.
 - Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh.
 - Human review: pending. The proposed fixes need the reviewer's decision.
+
+## 2026-12-02 — F27 with classical worlds (follow-up to the reconstruction audit; no registry change)
+
+- Tool: Claude Code (cloud session), project thread "Audit all argument reconstructions".
+  Model: to be filled in by the reviewer. Isabelle2026.
+- Prompt: the reviewer asked for an explanation of the F27 witness model, in which one of two
+  worlds makes only one proposition true, and asked for care; the coordinator asked to check in
+  Isabelle whether the premises stay satisfiable with classical worlds.
+- What the model did: added section (D) to isabelle/Audit_Reconstructions.thy - model MI
+  (propositions as sets of two worlds, every world classical) satisfying F27's one-world
+  package, its modal clauses and the classical clauses, with the conclusion computed in MI;
+  and MV_no_classical_contingency (MV admits no classical world that falsifies an actual
+  truth). Added an update to R3 of docs/audit-reconstructions-2026-12-02.md.
+- Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh.
+- Human review: pending.
