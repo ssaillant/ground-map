@@ -61,6 +61,6 @@ jobs:
       - name: Rerun the puzzles and Fritz's main result step by step
         run: |
           export ISABELLE_HOME="$RUNNER_TEMP/Isabelle2026"
-          python3 scripts/tptp_mirror.py run --only puzzles --timeout 60
+          python3 scripts/tptp_mirror.py run --only puzzles --timeout 150
           python3 scripts/tptp_mirror.py run --only fritz_main --timeout 60
           python3 scripts/tptp_mirror.py check

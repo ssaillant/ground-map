@@ -75,4 +75,4 @@ It checks no infinite model. The packages of interest that have only infinite mo
     python3 scripts/tptp_mirror.py report     # regenerates docs/tptp-mirror-results.md
     python3 scripts/tptp_mirror.py check      # fails if a puzzle or a Fritz step disagrees with Isabelle
 
-CI (job `tptp-mirror` in `.github/workflows/check.yml`) regenerates the problems and fails if they differ from the committed ones, reruns the puzzles and the Fritz steps, and runs `check`. The longer replay and model runs are run by hand and their records committed.
+CI (job `tptp-mirror` in `.github/workflows/check.yml`) runs the puzzles with a 150 s limit, since on a GitHub runner P.FRITZ.CANTOR once exceeded 60 s (16 s locally); it regenerates the problems and fails if they differ from the committed ones, reruns the puzzles and the Fritz steps, and runs `check`. The longer replay and model runs are run by hand and their records committed.
