@@ -734,3 +734,26 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; scripts/check_no_sorry.sh; scripts/summarize.py (docs/results.md
   regenerated); scripts/verify_models.py.
 - Human review: pending. Novelty is not claimed.
+
+## 2026-12-02 — Audit of the argument reconstructions (no registry change)
+
+- Tool: Claude Code (cloud session), project thread "Audit all argument reconstructions".
+  Model: to be filled in by the reviewer. Isabelle2026. The session's argument-reconstruction
+  skill set the report format.
+- Prompt: the reviewer asked for "an audit of all the reconstructions using /argument stress
+  test or reconstruction". The project coordinator read "reconstructions" as every place where
+  the repository turns a published argument or principle into formal form, and asked that the
+  report state that reading and its exclusions, change no registry content, and list proposed
+  fixes.
+- What the model did: re-read the passages behind each puzzle target and source package from
+  the project's PDFs (text layer; Fritz 2022 pp. 304-310 from page images); compared each
+  registry package and Isabelle statement with the source; checked that every theorem the
+  registry cites exists; wrote docs/audit-reconstructions-2026-12-02.md (findings R1-R11,
+  proposed fixes); added isabelle/Audit_Reconstructions.thy with Fine's (*) closing the source
+  form of the universal and particular arguments for propositions, Korbmacher's Lemma 1 under
+  a uniform reading of his truth predicate (two versions), the corollaries that model MK fails
+  both principles, and a two-world certificate for the hypotheses of F27's
+  mutual_ground_exists and not_antisymmetric. Woods 2018 is not in the project files and was
+  audited only internally.
+- Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh.
+- Human review: pending. The proposed fixes need the reviewer's decision.
