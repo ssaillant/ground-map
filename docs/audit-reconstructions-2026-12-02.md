@@ -102,6 +102,10 @@ The second world makes exactly one proposition true, MV's quantified truth (True
 
 Whether F27 keeps its intended force when worlds must be classical (exactly one of p and neg p true at each world) is not checked. The registry's corollary text already adds "with CL.PROP and consistency of truth at each world" for the collapse direction, so the gap concerns the non-antisymmetry direction only. JUDGMENT: for a paper titled "Grounding Cycles and Contingency", I would certify a classical-world version before relying on the modal reading.
 
+*Update, same day, after the reviewer asked about this point.* A classical-world version is now certified (ISABELLE-NEW `MI_F27_premises_classical`). In model MI a proposition is a set of two worlds. Negation, conjunction, disjunction and both quantifiers are computed world by world, so every world is classical. Ground is total on truths. MI satisfies W.ID, BETA.ID, FACT, CONJ.BIN and EX.PART, the five modal clauses, and the classical clauses at every world, and it has a contingent truth. `MI_conclusion` computes the theorem's conclusion in MI: E is the necessary proposition, E ∧ q is q itself (propositions are intensions), and the two help ground each other. MV cannot be repaired in the same way (ISABELLE-NEW `MV_no_classical_contingency`). In MV every true quantified proposition is one proposition, E. So the universal closure of a constant function with a true value is E, and universal instantiation at a world makes every actual truth true there.
+
+Two limits remain. First, MI's ground is total on truths, so it is reflexive. That is not a defect of MI: any model of F27's package has PG E E, by Krämer's argument from W.ID, BETA.ID and EX.PART. Second, MI is intensional, so it identifies necessarily equivalent propositions. Whether a hyperintensional model with classical worlds exists, one in which E ∧ q differs from q, is not checked.
+
 Not certified:
 
 - the hypotheses of `identity_or_strict_weak_collapse`, which the theory itself says are uncertified. INFERENCE: a two-element classical model with empty ground seems to satisfy them, because every truth is then identical with E.
@@ -329,7 +333,7 @@ See R6. Valid as transcribed (ISABELLE `donaldson_sp_W`). Attribution: reconstru
 
    Either way, restate the F20 caveat's sentence "the three arguments need truth introduction and are blocked without it".
 2. **R2.** Add `fine_universal_star` and `fine_particular_star` to F24(b) and to the two targets' `source_form_variant`. The variant is then "refuted with TS.FULL or with Fine's (*) (p. 104); modelled without both (MK)". In F22, replace the COST sentence's "Fine 2010 p. 104 rejects that in his principle (*)" with the theorem.
-3. **R3.** In F27, cite `MV_F27_premises` as the certificate for `mutual_ground_exists` and `not_antisymmetric`, and state that the modal clauses admit non-classical worlds. If the modal reading is to carry the paper, certify a variant with classical worlds. Certify or drop the claim about `identity_or_strict_weak_collapse` (a two-element model is the candidate).
+3. **R3.** In F27, cite `MV_F27_premises` as the certificate for `mutual_ground_exists` and `not_antisymmetric`, and `MI_F27_premises_classical` for the classical-world version, and state that the five modal clauses alone admit non-classical worlds (MV). Certify or drop the claim about `identity_or_strict_weak_collapse` (a two-element model is the candidate).
 4. **R4.** Add a limit to the registry header: Propositional Existence over an impredicative domain is built into the signature, so Fine's Russellian response (p. 104) has no entry.
 5. **R5.** Add a consequence line to BETA.GROUND's distinctness reading for packages without IRR.F.
 6. **R6.** In P.DONALDSON.SP's note, state the permutation (∨, ∀, λ in Donaldson's cycle; ∨, λ, ∀ in the registry's).
@@ -340,7 +344,7 @@ See R6. Valid as transcribed (ISABELLE `donaldson_sp_W`). Attribution: reconstru
 ## 5. What this audit did not establish
 
 - Whether Korbmacher intended either translation. His text uses one predicate and does not address the question.
-- Whether the F27 results survive classical worlds in the direction of non-antisymmetry.
+- Whether F27's premises have a hyperintensional model with classical worlds. The classical-world model MI is intensional.
 - Any claim about Woods 2018 against its text.
 - The page-level wording of Poggiolesi 2022 and of the Korbmacher 2015 slides, which I did not re-read.
 - That no other reconstruction contains an equivocation of R1's kind. I looked for one in each source where a single predicate or operator is translated by two registry symbols (Tr in Korbmacher; T in Fine, Krämer and Litland), and found it only in Korbmacher.
