@@ -1,6 +1,6 @@
 # Audit of the argument reconstructions, 2026-12-02
 
-An audit of every place where the repository turns a published argument into premise–conclusion form and then into Isabelle, made against main at `794241c` (registry 0.9.6-draft). It is a recommendation to the reviewer. No registry entry, target, status or result was changed. Section 4 lists the fixes I propose. The new checks are in `isabelle/Audit_Reconstructions.thy`, which defines two principles printed in sources (Fine's (*) and Korbmacher's G3 read with his truth predicate) and one variant reading of an axiom (EX_PART_A). None of the three is a registry entry. The file contains no `sorry`, `oops` or axioms.
+An audit of every place where the repository turns a published argument into premise–conclusion form and then into Isabelle, made against main at `794241c` (registry 0.9.6-draft). Main has since moved to registry 0.9.7-draft (pull request 19, decision D12, the TPTP mirror). That change touches no Isabelle theory and none of the entries audited here. It is a recommendation to the reviewer. No registry entry, target, status or result was changed. Section 4 lists the fixes I propose. The new checks are in `isabelle/Audit_Reconstructions.thy`, which defines two principles printed in sources (Fine's (*) and Korbmacher's G3 read with his truth predicate) and one variant reading of an axiom (EX_PART_A). None of the three is a registry entry. The file contains no `sorry`, `oops` or axioms.
 
 ## 1. Scope, method and evidence labels
 
