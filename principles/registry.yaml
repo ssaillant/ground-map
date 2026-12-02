@@ -22,12 +22,14 @@
 # 0.9.5-draft changes no entry: Correia 2017 is read in full and the theorem added in
 # 0.9.4-draft is corrected (its hypotheses were jointly inconsistent). Version
 # 0.9.6-draft changes no entry: it records the fifth literature pass for F27
-# (Rodriguez-Pereyra 2015, Thompson's draft, Correia 2014 sect. 7, Correia 2024). Reviewer
+# (Rodriguez-Pereyra 2015, Thompson's draft, Correia 2014 sect. 7, Correia 2024). Version
+# 0.9.7-draft changes no entry: it records decision D12 (the first-order TPTP mirror uses a
+# sort of sets, not bounded ground predicates) and updates the FIN.B3 note. Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.6-draft
-date: 2026-11-30
+registry_version: 0.9.7-draft
+date: 2026-12-02
 status: draft-for-review
 decisions:
   # Reviewer decisions, recorded with the version that implements them.
@@ -170,7 +172,21 @@ decisions:
       - TR.PART.A is added to P.KORBMACHER.2018B.TYPED, since Korbmacher's APU_T^1 has the antecedent Tr_1(x) (p. 207); MK satisfies it for every proposition, so the model and its record are extended rather than replaced.
       - P.DONALDSON.SP uses BETA.GROUND as the registry's predication-grounding rule; the circle goes through the instance app f_em s rather than through a λ-abstract applied to an individual, which the signature lacks. FLAGGED as a reconstruction.
       - TR.PART.A is added to driver.py ENTRIES (not LAMB); the search was not rerun.
+  - id: D12
+    date: 2026-12-02
+    decided_by: Said Saillant (reviewer), decision card ("Keep the set sort")
+    implemented_in: 0.9.7-draft
+    question: how the first-order TPTP mirror represents the set on the left of ground - bounded ground predicates G1, G2, G3 (grounds of at most three members), as the brief of 2026-11-26 planned, or a sort of sets
+    decision: a sort of sets (pset) with membership, extensionality and named constructors (empty set, singletons, pairs, inst f, sat f, union, insertion, removal), as built in scripts/tptp_mirror.py (pull request 19). A first-order refutation then refutes the package as stated, not the package with FIN.B3 added.
+    choices_made_in_applying_it:
+      - FIN.B3 keeps its statement; its reading note no longer describes it as the mirror's fragment.
+      - No G1-G3 variant is built.
+    rationale_and_limits: docs/tptp-mirror.md (sects. 1, 3-5). The sort contains only named sets, so a proof that needs another set (Fritz's diagonal sets) gets it as an explicit comprehension instance.
 changelog:
+  - version: 0.9.7-draft
+    date: 2026-12-02
+    changes:
+      - No entry, statement, target or theorem changed. Decision D12 (the TPTP mirror uses a sort of sets) recorded; the FIN.B3 reading note updated accordingly. The mirror's records in results/tptp_mirror.jsonl were computed under 0.9.6-draft, whose entries are the same.
   - version: 0.9.6-draft
     date: 2026-11-30
     changes:
@@ -1820,9 +1836,9 @@ families:
         sources: []
         readings:
           - point: purpose
-            chosen: exactly the fragment the first-order TPTP mirror (G1, G2, G3 predicates) represents
+            chosen: a switch for grounds of at most three members; originally planned as the fragment of a first-order mirror with predicates G1, G2, G3
             alternatives: []
-            why: mirror disagreements are findings only for packages that include FIN.B3; for others the mirror is incomplete by construction.
+            why: decision D12 (2026-12-02) - the mirror uses a sort of sets instead (docs/tptp-mirror.md), so FIN.B3 no longer marks the mirror's fragment and is an ordinary entry, exact in the mirror.
 
   # 16 -----------------------------------------------------------------------
   - id: COMP
