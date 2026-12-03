@@ -206,6 +206,23 @@ text \<open>Model MK satisfies every other premise of the two theorems, so it fa
   uniform reading of G3. These are the principles that MK's escape from the source form of
   the truth targets gives up (compare MK_neg_tr_grounds and MK_blocks).\<close>
 
+lemma K_EX_PART_A:
+  "K.EX_PART_A \<longleftrightarrow> (\<forall>f p. adm f \<longrightarrow> T (tr (app f p)) \<longrightarrow> PG (app f p) (exq f))"
+  unfolding K.EX_PART_A_def K_aux ..
+
+text \<open>Decision D13 (registry 0.9.8-draft): Korbmacher's Lemma 1 under the uniform reading,
+  for the registry's constants.\<close>
+theorem korbmacher_lemma1_uniformA_registry:
+  assumes "W_TR" "BETA_ID"
+      and ex: "\<forall>f p. adm f \<longrightarrow> T (tr (app f p)) \<longrightarrow> PG (app f p) (exq f)"
+      and "TR_PART_A"
+      and g3: "\<forall>\<Gamma> p. G \<Gamma> p \<longrightarrow> T (tr p) \<and> (\<forall>q\<in>\<Gamma>. T (tr q))"
+      and "TRANS_P" "IRR_F" "T (tr a)"
+  shows False
+  using K.korbmacher_lemma1_uniformA assms ex g3
+  unfolding K_EX_PART_A K_FACT_TR K_faithful K_faithful_more K_faithful_sep K_faithful_korb
+  by blast
+
 theorem fine_particular_star_registry:
   assumes "W_TEM" "BETA_ID" "CL_PROP" "EX_PART" "DISJ_PART" "TR_PART_A"
       and star: "\<forall>p. \<not> PG (neg (tr p)) p"

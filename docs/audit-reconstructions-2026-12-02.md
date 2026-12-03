@@ -37,6 +37,8 @@ Identifiers R1–R11 avoid a collision with the A-numbers of the 2026-11-27 audi
 
 **R1. Korbmacher's one truth predicate is translated two ways in one argument. Under either uniform translation, his Lemma 1 needs no truth introduction.** Severity: high. It affects the F20 caveat, F24(b), D11's rationale and the korbmacher2018b source of TR.PART.A.
 
+*Decided 2026-12-03 (D13, registry 0.9.8-draft).* The reviewer chose translation A: every asserted Tr(x) is T (tr x). The registry records FACT_TR and EX_PART_A as readings of G3 and U6 (not entries), and qualifies the F20 caveat, F24(b), and the notes of TR.PART.A, P.FINE.PARTICULAR and P.KORBMACHER.APF. The registry-level theorem is `korbmacher_lemma1_uniformA_registry`. The text below is left as written.
+
 *Source (TEXT).* Korbmacher 2018b, axioms of PG:
 
 - p. 196: "G3 ∀x∀y(x ◁ y → Tr(x) ∧ Tr(y))", and the upward axioms U1–U5, each with an antecedent Tr.
@@ -327,7 +329,7 @@ See R6. Valid as transcribed (ISABELLE `donaldson_sp_W`). Attribution: reconstru
 
 ## 4. Proposed fixes (not applied; each needs the reviewer's decision)
 
-1. **R1.** Choose one translation of Korbmacher's Tr and apply it to G3, U1–U6, APT and APF together.
+1. **R1.** (Done 2026-12-03 as D13, translation A.) Choose one translation of Korbmacher's Tr and apply it to G3, U1–U6, APT and APF together.
    - With translation B: move korbmacher2018b from TR.PART.A's sources to TR.PART's, and remove Korbmacher from the F20 caveat's list.
    - With translation A (recommended): record FACT_TR and EX_PART_A as the readings of G3 and U6, cite `korbmacher_lemma1_uniformA`, and add to F24(b) that the source form of Lemma 1 is refuted without truth introduction.
 

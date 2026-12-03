@@ -798,3 +798,19 @@ AI-use disclosure. One entry per working session.
   truth). Added an update to R3 of docs/audit-reconstructions-2026-12-02.md.
 - Checks: isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh.
 - Human review: pending.
+
+## 2026-12-03 — Decision D13: Korbmacher's truth predicate read uniformly (registry 0.9.8-draft)
+
+- Tool: Claude Code (cloud session), project thread "Audit all argument reconstructions".
+  Model: to be filled in by the reviewer. Isabelle2026.
+- Prompt: the reviewer asked for the options for reading Korbmacher's truth predicate (audit
+  finding R1) and whether R1 bears on F27; after the explanation he chose option A on a
+  decision card ("Tr as T(tr x) everywhere").
+- What the model did: recorded D13 in the registry (0.9.8-draft) with its choices; qualified
+  the notes of TR.PART.A (korbmacher2018b source), P.FINE.PARTICULAR, P.KORBMACHER.APF, F20 and
+  F24; added korbmacher_lemma1_uniformA_registry to isabelle/Audit_Reconstructions.thy; added
+  update notes to docs/audit-reconstructions-2026-12-02.md and docs/korbmacher-2018b.md;
+  regenerated docs/results.md. No entry statement, target package or result changed.
+- Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
+  scripts/summarize.py.
+- Human review: pending.
