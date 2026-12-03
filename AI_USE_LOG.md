@@ -846,4 +846,19 @@ AI-use disclosure. One entry per working session.
   updated, including a correction to R4 (the limit was already in the signature notes).
 - Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
   scripts/verify_models.py; scripts/summarize.py; scripts/index.py; tptp problems unchanged.
+
+## 2026-12-03 — F27: the Donaldson and Zanetti reconstructions machine-checked
+
+- Tool: Claude Code (cloud session), thread "Check new sources for F27 antecedents". Model: to
+  be filled in by the reviewer. Isabelle2026.
+- Prompt: the reviewer asked to "machine-check both reconstructions in Isabelle" (the two hand
+  reconstructions of the external priority-check note of 2026-11-30, recorded in F27, seventh
+  pass (c1), (c2)).
+- What the model did: added isabelle/F27_Reconstructions.thy (two lean-signature locales,
+  theorems donaldson_mixed_lam, donaldson_mixed_beta_id, zanetti_mixed, two-world model
+  certificates and instances) and added it to the session; recorded the machine check and its
+  limits in F27 (seventh pass). No entry, target, verdict or search result changed; registry
+  version unchanged.
+- Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
+  scripts/summarize.py.
 - Human review: pending.
