@@ -147,6 +147,10 @@ definition TR_FULL :: bool where
   "TR_FULL \<longleftrightarrow> (\<forall>p. T p \<longrightarrow> G {p} (tr p))"
 definition TR_NEG :: bool where
   "TR_NEG \<longleftrightarrow> (\<forall>p. T (neg p) \<longrightarrow> G {neg p} (neg (tr p)))"
+text \<open>TR.STAR (decision D15): Fine's principle (*), fine2010 p. 104 - a statement A is not
+  helped to be grounded by the non-truth of the proposition that A.\<close>
+definition TR_STAR :: bool where
+  "TR_STAR \<longleftrightarrow> (\<forall>p. \<not> PG (neg (tr p)) p)"
 
 section \<open>Empty and infinitary grounds\<close>
 
