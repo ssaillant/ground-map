@@ -27,11 +27,13 @@
 # sort of sets, not bounded ground predicates) and updates the FIN.B3 note. Version
 # 0.9.8-draft records decision D13 (Korbmacher 2018b's truth predicate read uniformly as
 # the truth of the truth ascription) and adds the entry TR.STAR, Fine's principle (*)
-# (decision D15). Reviewer
+# (decision D15). Version 0.9.10-draft changes no entry statement, target package or
+# verdict: it records decision D16 (the note fixes of the reconstruction audit, findings
+# R3-R10) and the checks in isabelle/Audit_Followups.thy. Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.8-draft
+registry_version: 0.9.10-draft
 date: 2026-12-03
 status: draft-for-review
 decisions:
@@ -224,7 +226,27 @@ decisions:
       - Theorems - fine_universal_TR_STAR (P.FINE.UNIVERSAL's source form with TR.STAR for TS.FULL) and fine_particular_props_TR_STAR (P.FINE.PARTICULAR.PROPS's source form likewise); faithfulness lemma K_faithful_star; MK fails it (MK_not_FINE_STAR); all in isabelle/Audit_Reconstructions.thy. The second theorem extends (*) to the particular argument, which Fine does not do - FLAGGED as a reconstruction.
       - P.FINE.PARTICULAR ("something is true") has no disjunction step, so TR.STAR gives no route there; its source_form_variant is unchanged.
       - TR.STAR is added to driver.py ENTRIES; the search was not rerun.
+  - id: D16
+    date: 2026-12-03
+    decided_by: Said Saillant (reviewer), decision card ("Notes plus the Isabelle checks")
+    implemented_in: 0.9.10-draft
+    question: >-
+      whether to apply the proposed fixes for findings R3-R10 of
+      docs/audit-reconstructions-2026-12-02.md (section 4, items 3-9), and whether to do the
+      Isabelle checks the audit left open (R3 - a model of the hypotheses of
+      identity_or_strict_weak_collapse, a hyperintensional classical-world model of F27's
+      package; R9 - whether EX.PART suffices for Fritz 2020's results).
+    decision: apply the note fixes for R3-R10, state the R4 limit, and do the open Isabelle checks. No entry statement, target package or verdict changes; the ranked proposition type that R4 would need is not built (left for later).
+    checks: isabelle/Audit_Followups.thy - MO_weak_collapse_premises, MO_conclusion (R3); MJ_F27_premises_classical, MJ_conclusion (R3); fritz2020_betaG_asym_part, fritz2020_betaG_trans_irr_part (R9); BETA_GROUND_G, fritz2020_betaG_asym_G, fritz2020_betaG_trans_irr_G, donaldson_sp_W_G, anti_ex_conj_beta_ground_G (R5); LEIBNIZ_Q, leibniz_reflsym, leibniz_resp_r, wilhelm_thm1_leibniz (R8)
+    choices_made_in_applying_it:
+      - R4 - the signature notes have stated since 0.1 that Propositional Existence holds trivially and that Fine's predicativism cannot be represented. The audit missed that note. The fix therefore extends that note (impredicativity, Krämer's notational-variant remark) and cross-references it from the two Fine targets, rather than adding a new limit.
+      - R10 - ALL.PART's source note already says that E(y) is trivial here; it now says why and records Fine's p. 101 remark.
+      - Version 0.9.10-draft, because 0.9.9-draft and D14 are used by the open pull request 22.
 changelog:
+  - version: 0.9.10-draft
+    date: 2026-12-03
+    changes:
+      - No entry statement, target package, verdict or search result changed. Decision D16 recorded (findings R3-R10 of docs/audit-reconstructions-2026-12-02.md). Notes changed - signature note on Propositional Existence (R4), ALL.PART (R10), BETA.GROUND distinctness reading (R5), P.FINE.UNIVERSAL source (R7) and note (R4), P.FINE.PARTICULAR.PROPS note (R4), P.DONALDSON.SP note (R6), P.FRITZ2020.BETAG mapping and note (R9), P.WILHELM.2021 note (R8), F27 proof (R3, R5). New theory isabelle/Audit_Followups.thy - models MO (the hypotheses of identity_or_strict_weak_collapse) and MJ (F27's package with classical worlds, hyperintensional); Fritz 2020's refutations with EX.PART; four results restated without BETA.GROUND's distinctness conjunct; Wilhelm's symmetry from reflexivity and Leibniz's law.
   - version: 0.9.8-draft
     date: 2026-12-03
     changes:
@@ -475,7 +497,19 @@ signature:
         (fine2010 p. 100). Fine's first option, predicativism, rejects exactly
         that principle (pp. 104, 109), so v1 cannot represent it; the
         comprehension family COMP restricts propositional functions, not
-        propositions. See the readings on EX.FULL.
+        propositions. See the readings on EX.FULL. EXTENDED 0.9.10 (D16, audit
+        finding R4) - the domain is also impredicative - exq, allq and tr apply to
+        every proposition, including those built with exq and allq, and no entry
+        restricts the range of the quantifiers. Fine names the assumption - "They
+        amount, in effect, to the supposition that one can have an impredicative
+        domain ... Russell wished to ban impredicative domains" (fine2010 p. 104).
+        Krämer 2013 notes that if sentential quantification abbreviates first-order
+        quantification over propositions, his argument is "a notational variant on
+        its Finean counterpart, tacitly relying on the same premises". So no result
+        of the form "blocked by banning impredicative domains" can be stated. EX.PRED
+        and EX.LEV restrict the existential rule, not the domain. Representing the
+        Russellian response needs a ranked proposition type or a domain predicate
+        (not in v1).
     - "`tot` is inert unless ALL.TOT is selected."
     - >-
         Convention (D3). A free variable f of type pfun in a family statement
@@ -1622,7 +1656,7 @@ families:
             locator: p. 100, Universal Grounding
             check: published-page
             quote: "∀x A(x), E(y)/A(y) ≺ ∀x A(x)"
-            note: partial ground of each instance; the existence premise E(y) is trivial here.
+            note: partial ground of each instance; the existence premise E(y) is trivial here, because the quantifiers range over the whole type prp (audit finding R10). Fine notes that some accept the version without E(y) (p. 101).
           - work: fine2010
             locator: p. 109
             check: published-page
@@ -2132,6 +2166,16 @@ families:
             chosen: stated, so that BETA.GROUND excludes BETA.ID
             alternatives: ['grounding without distinctness (then it contradicts IRR.F whenever BETA.ID also holds)']
             why: keeps the family a set of alternatives.
+            consequence: >-
+              ADDED 0.9.10 (D16, audit finding R5). None of the sources (goodman2023, fritz2020,
+              fine2012a) states distinctness. Where it is used, it is an identity premise beyond
+              them - in BETA_excl (BETA.ID and BETA.GROUND exclude each other), which is therefore
+              a consequence of this reading, not of the sources. The hand-written refutations and
+              theorems that use BETA.GROUND hold with its grounding conjunct alone
+              (BETA_GROUND_G - fritz2020_betaG_asym_G, fritz2020_betaG_trans_irr_G,
+              donaldson_sp_W_G, anti_ex_conj_beta_ground_G in isabelle/Audit_Followups.thy), so
+              they do not depend on it. Not checked for the search refutations replayed in
+              isabelle/Results_Refutations.thy.
 
   # 18 -----------------------------------------------------------------------
   - id: IMM
@@ -2298,7 +2342,7 @@ puzzles:
       target keeps FACT and EX.PART, from Fine and Krämer.
     witness: f_tr
   - id: P.FINE.UNIVERSAL
-    source: fine2010 pp. 102–103, Universal Argument for Propositions, steps (1)–(9)
+    source: fine2010 pp. 102–103, Universal Argument for Propositions, steps (1)–(9), in the registry's form - the package uses TR.PART; Fine's Propositional Grounding (p. 101), with the truth of p as premise, is TR.PART.A, and Fine's own form is the source_form_variant (audit finding R7)
     package: [W.TEM, BETA.ID, CL.PROP, CL.QUANT, ALL.PART, DISJ.PART, TR.PART, TRANS.P, IRR.F]
     expected: refuted
     theorem: fine_universal_noTS; with TS.FULL, fine_universal_W; with C1, fine_universal_package, and fine_universal_ALL_INST and fine_universal_ALL_TOT for the packages with a full-ground universal entry (isabelle/Puzzle_Packages.thy)
@@ -2328,7 +2372,10 @@ puzzles:
       sentence-position package, and its variant with TR.TYPED is a registry
       package with a model (finding F9). CHANGED 0.8.0 (D10, finding F20) -
       TS.FULL removed from the package; "T (tr s)" in the derivation comes from
-      PG s (tr s) by FACT.
+      PG s (tr s) by FACT. LIMIT, 0.9.10 (D16, audit finding R4) - Fine's
+      Propositional Existence over an impredicative domain is built into the
+      signature, so his first response, banning impredicative domains (p. 104),
+      cannot be stated (see the signature notes).
     witness: f_tem
   - id: P.FINE.PARTICULAR.PROPS
     source: fine2010 p. 103, Particular Argument for Propositions
@@ -2348,7 +2395,8 @@ puzzles:
       assumes only that f_tem is admissible (fine_particular_props_witness).
       RESOLVED 0.3.2 (D9) - the LIMIT held of the package with C1; with W.TEM it
       does not contain Krämer's package. CHANGED 0.8.0 (D10, finding F20) -
-      TS.FULL removed from the package.
+      TS.FULL removed from the package. LIMIT, 0.9.10 (D16, audit finding R4) -
+      as for P.FINE.UNIVERSAL, the Russellian response cannot be stated.
     witness: f_tem
   - id: P.FINE.UNIVERSAL.SP
     source: sentence-position variant of fine2010 p. 102, instance from woods2018 p. 645
@@ -2470,6 +2518,16 @@ puzzles:
       escape, and the package differs from P.FINE.UNIVERSAL.SP only in BETA.GROUND for
       BETA.ID (the two exclude each other, BETA_excl). Donaldson's own response, levels of
       properties (pp. 26-27), corresponds to restricting comprehension (no W.EM).
+      PERMUTATION, 0.9.10 (D16, audit finding R6) - with F the λ-predication and U the
+      universal, Donaldson's cycle runs F → F ∨ ¬F → U → F, taking the ∨, ∀ and λ steps
+      in that order, and his λ step goes from the universal to the predication. The
+      registry's runs s → s ∨ ¬s → app f_em s → s, taking the ∨, λ and ∀ steps in that
+      order; its λ step goes from the disjunction to the instance, and the universal is
+      its own disjunct. Same three kinds of step, different cyclic order; no individual
+      and no self-application of a property. The target is not Donaldson's derivation.
+      Donaldson's ∀ rule gives a full ground by all instances; ALL.PART is weaker,
+      which is harmless here. The result does not use BETA.GROUND's distinctness
+      conjunct (donaldson_sp_W_G).
     witness: f_em
   irr_w_tests:
     # Requested by the reviewer 2026-11-28. Each package is a registry target with
@@ -2684,12 +2742,12 @@ puzzles:
       source: 'fritz2020 sect. 4 (final draft pp. 4-5)'
       claim_in_source: 'with the non-schematic existential principle (EQ), T(ET) grounds ET; beta-grounding adds that ET grounds T(ET), so the two ground each other, against asymmetry, and with transitivity against irreflexivity. Beta-conversion instead gives T(ET) = ET, against irreflexivity.'
       package: [C1, BETA.GROUND, CL.QUANT, EX.FULL, ASYM.P]   # second version: TRANS.P + IRR.F in place of ASYM.P
-      registry_mapping: '(EQ) = EX.FULL over pfun; truth property = f_id; betaC = BETA.ID, betaG = BETA.GROUND (D3). "Some truth" assumed directly, as Fritz does. The betaC case is kramer_v2.'
+      registry_mapping: '(EQ) = EX.FULL over pfun (Fritz glosses ≺ as "holds (partly) in virtue of", pp. 1-2, and does not say partial or full; EX.PART suffices, see note); truth property = f_id; betaC = BETA.ID, betaG = BETA.GROUND (D3). "Some truth" assumed directly, as Fritz does. The betaC case is kramer_v2.'
       checked: 'isabelle/Fritz2020_Checks.thy: fritz2020_betaG_asym, fritz2020_betaG_trans_irr'
       status: checked
       result: refuted
       theorem: 'fritz2020_betaG_asym_package; fritz2020_betaG_trans_irr_package for the version with TRANS.P and IRR.F in place of ASYM.P'
-      note: 'fritz2020_betaG_asym and fritz2020_betaG_trans_irr assume that something is true, as Fritz does ("there is surely some truth"). The _package corollaries discharge that premise: the registry''s CL.QUANT includes the clause for arbitrary conjunction, and if nothing were true, bigconj f would be vacuously true (fritz2020_CL_QUANT_truth). The truth used is therefore an artefact of the bigconj clause, not Fritz''s premise; without that clause the result would be a refutation at N1 only.'
+      note: 'fritz2020_betaG_asym and fritz2020_betaG_trans_irr assume that something is true, as Fritz does ("there is surely some truth"). The _package corollaries discharge that premise: the registry''s CL.QUANT includes the clause for arbitrary conjunction, and if nothing were true, bigconj f would be vacuously true (fritz2020_CL_QUANT_truth). The truth used is therefore an artefact of the bigconj clause, not Fritz''s premise; without that clause the result would be a refutation at N1 only. ADDED 0.9.10 (D16, audit finding R9) - both refutations hold with EX.PART in place of EX.FULL (fritz2020_betaG_asym_part, fritz2020_betaG_trans_irr_part in isabelle/Audit_Followups.thy), so they do not depend on reading (EQ) as full ground. They also hold without the distinctness conjunct of BETA.GROUND (fritz2020_betaG_asym_G, fritz2020_betaG_trans_irr_G; finding R5).'
       open: 'Fritz''s positive claim, that (EQ) without beta-conversion or beta-grounding is not inconsistent "without more substantial additional assumptions", is a consistency target for step 4 ([C3s, CL.QUANT, EX.FULL, IRR.F] plus N1); his (T1)/(T2) and recovery principles (FR) have no registry entries yet.'
     - id: P.ELGIN.IDENTITY
       source: elgin2026 (a = b partially grounds itself)
@@ -2698,7 +2756,7 @@ puzzles:
       source: 'wilhelm2021 p. 2 (advance-article pagination, pp. 1-2; Analysis 81(1): 80-81); conditions p. 1'
       claim_in_source: '"Theorem 1. Conditions (1) and (4)–(7) are jointly inconsistent." and "Theorem 2. Conditions (2), (3), (5), (6) and (8) are jointly inconsistent. The proof of this theorem is analogous to the proof of Theorem 1." (p. 2)'
       checked: 'isabelle/Poggiolesi_Checks.thy: wilhelm_thm1 (Theorem 1 by Wilhelm''s route), wilhelm_thm2 (Theorem 2), both with Leibniz in the grounded place only; wilhelm_inconsistency (Theorem 1 by Poggiolesi''s p. 2 route, Leibniz in both places); wilhelm_prp (Theorem 1 for IPG with identity of propositions)'
-      note: 'Wilhelm''s route - p grounds p ∧ p by (1), so p grounds ¬(¬p ∨ ¬p) by (7), so p ≈ ¬¬p by (4); with (5), p grounds p. Poggiolesi''s (p. 2) - ¬¬p grounds ¬(¬p ∨ ¬p) by (4), so ¬¬p grounds p ∧ p by (7), so ¬¬p ≈ p by (1). Both use reflexivity and symmetry of ≈ and substitution only into the grounded place. That symmetry is needed is not shown (Nitpick cannot decide it here). Wilhelm cites (1)-(5) to fine2012a pp. 58-63, Correia 2017 (JPL 46: 507-38, not in the bibliography) pp. 511-12 and kramer2016 (Synthese 195, 2018) pp. 801-2, not checked; his fn. 1 cites Fritz MS "Ground and grain" (fritz2022; IMM.FRITZ7).'
+      note: 'Wilhelm''s route - p grounds p ∧ p by (1), so p grounds ¬(¬p ∨ ¬p) by (7), so p ≈ ¬¬p by (4); with (5), p grounds p. Poggiolesi''s (p. 2) - ¬¬p grounds ¬(¬p ∨ ¬p) by (4), so ¬¬p grounds p ∧ p by (7), so ¬¬p ≈ p by (1). Both use reflexivity and symmetry of ≈ and substitution only into the grounded place. Symmetry is not an extra assumption on the usual reading - Wilhelm says ≈ "is reflexive and conforms to a version of Leibniz''s law" (p. 1), and with Leibniz''s law in its usual form (substitution into any context) reflexivity gives symmetry (context z ≈ a) and substitution into the grounded place; wilhelm_thm1_leibniz in isabelle/Audit_Followups.thy (D16, audit finding R8). Whether symmetry is needed when Leibniz''s law is restricted to the grounded place is not shown (Nitpick cannot decide it here). Wilhelm cites (1)-(5) to fine2012a pp. 58-63, Correia 2017 (JPL 46: 507-38, not in the bibliography) pp. 511-12 and kramer2016 (Synthese 195, 2018) pp. 801-2, not checked; his fn. 1 cites Fritz MS "Ground and grain" (fritz2022; IMM.FRITZ7).'
       status: checked; pending review (proposed 0.6.0-draft)
     - id: P.POGGIOLESI.2022
       source: poggiolesi2022 pp. 3-5 (theorem p. 4, interpretation p. 5)
@@ -3687,8 +3745,18 @@ findings:
       Identity-or-strict form - identity_or_strict_inconsistent (strict conjunction rule);
       identity_or_strict_weak_collapse, identity_or_strict_weak_necessitation,
       identity_or_strict_weak_structured (both rules weak). The weak rules are hypotheses of
-      the theorems, not registry entries; no model of the hypotheses of
-      identity_or_strict_weak_collapse is certified.
+      the theorems, not registry entries. CERTIFIED 0.9.10 (D16, audit finding R3) - model MO
+      (truth values, empty ground) satisfies the hypotheses of identity_or_strict_weak_collapse
+      (MO_weak_collapse_premises in isabelle/Audit_Followups.thy); every truth is there the one
+      proposition True. MO has one world; no model of identity_or_strict_weak_necessitation's
+      hypotheses has a contingent truth, since its conclusion is that every truth is necessary.
+      Certificates for the structural and corollary forms - MV_F27_premises (model MV; its
+      second world makes only E true, so the modal clauses alone admit non-classical worlds),
+      MI_F27_premises_classical (model MI, classical worlds, intensional - E ∧ q is q) in
+      isabelle/Audit_Reconstructions.thy, and MJ_F27_premises_classical (model MJ, classical
+      worlds, hyperintensional - E ∧ q differs from q and has the same intension; MJ_conclusion)
+      in isabelle/Audit_Followups.thy. In each, ground is total on truths, so PG E E holds; every
+      model of the package has PG E E (Krämer's argument from W.ID, BETA.ID and EX.PART).
       One world - anti_ex_conj (the identity, now a corollary of mutual_ground), anti_ex_disj
       (E ∨ r = E for every r), anti_ex_conj_all_one. Worlds - NEC_E (E is necessary, from M_EX and
       M_SOME), anti_necessitation, anti_no_contingent_truth, anti_modal_collapse;
@@ -3697,7 +3765,8 @@ findings:
       and that package has the model MY of F16 at N5). Identity - anti_necessitation_rel. Other
       routes - anti_all_conj and anti_necessitation_all (through ∀p(p ∨ ¬p), with ALL.PART,
       DISJ.PART and TRANS.P, no existential entry); anti_ex_conj_beta_ground (BETA.GROUND for
-      BETA.ID, with TRANS.P). Non-factive rules - anti_nonfactive_refuted (False, no worlds).
+      BETA.ID, with TRANS.P; it holds without BETA.GROUND's distinctness conjunct,
+      anti_ex_conj_beta_ground_G, finding R5). Non-factive rules - anti_nonfactive_refuted (False, no worlds).
       Lean two-world models - LA_model (all premises but antisymmetry, a contingent truth,
       transitive, reflexive ground only where vacuous), LB_model (all but the unrestricted
       existential rule, ground asymmetric), LC_model (all but the conjunction rule), LD_model
