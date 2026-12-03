@@ -25,5 +25,6 @@ session Ground_Map_Checks = HOL +
     Woods_Models
     Rule_Generated
     Korbmacher_Lemma3
+    F27_Reconstructions
     Antisymmetry_Collapse
     Audit_Reconstructions
