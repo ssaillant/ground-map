@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generate docs/results.md from principles/registry.yaml and results/.
 
-Nothing in docs/ is written by hand. CI runs this script and fails if the committed
+docs/results.md is never written by hand. CI runs this script and fails if the committed
 docs/results.md differs from what the data produce.
 """
-import json, os, sys
+import json, os, re, sys
 import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import driver
@@ -175,16 +175,34 @@ def main():
         L.append(f"- **{f['id']}** ({f['status']}): {f['claim']} Proof: {f['proof'].split('.')[0]}.")
     L.append("")
     L.append("## 7. Candidate novel results\n")
-    L.append("None yet. A candidate needs (a) a checked refutation from a weaker set of principles than any "
+    L.append("A candidate needs (a) a checked refutation from a weaker set of principles than any "
              "published puzzle uses, or (b) a verified model of a non-trivial package that no source defends, "
-             "or (c) a non-classical package that escapes a published puzzle. Each will be listed here with its "
-             "evidence, what would falsify it, and the literature check, kept separate from interpretation. "
-             "By finding F1 most packages of interest have no finite model, so (b) and (c) wait on "
-             "infinite-model certificates.\n")
+             "or (c) a non-classical package that escapes a published puzzle, or (d) a new machine-checked "
+             "result about published work: an inconsistency or gap in a published result, the first model of "
+             "a package whose defender gave none, or a consequence of published principles not found in the "
+             "literature checked (decision D14). Each candidate is listed with its evidence, what would falsify "
+             "it, and the literature check, kept separate from interpretation. A candidate is not a claim of "
+             "novelty: each remains under review with the status of its finding (section 6).\n")
+    cands = [f for f in REG["findings"] if f.get("candidate")]
+    if not cands:
+        L.append("None yet.\n")
+    for f in cands:
+        c = f["candidate"]
+        L.append(f"- **{f['id']}**, criterion {c['criterion']} ({f['status']}). Evidence: {c['evidence']}. "
+                 f"Falsifiers: {c['falsifiers']}. Literature: {c['literature']}.")
+    L.append("")
+    evidence_of = {}
+    for f in cands:
+        for k in certs:
+            m = certs[k].get("model")
+            if m and re.search(rf"\b{re.escape(m)}\b", f["candidate"]["evidence"]):
+                evidence_of.setdefault(m, f["id"])
     for k in sorted(certs):
         c = certs[k]
         if c.get("novelty"):
-            L.append(f"- Checked and not a candidate: model `{c['model']}` ({c['theory']}). {c['novelty']}. "
+            label = (f"Evidence for candidate {evidence_of[c['model']]}" if c["model"] in evidence_of
+                     else "Checked and not a candidate")
+            L.append(f"- {label}: model `{c['model']}` ({c['theory']}). {c['novelty']}. "
                      f"Falsifiers: {c.get('falsifiers', 'none recorded')}.")
     L.append("")
 

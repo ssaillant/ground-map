@@ -6,64 +6,162 @@ The logic of ground has a family of paradoxes. Fine's puzzles (2010), Krämer's 
 
 This project treats the debate as a map. Every principle in the literature is stated once, precisely, with its source and page. Every *package* (a combination of principles) is then classified by machine: either Isabelle/HOL checks a proof that the package is inconsistent, or a model shows that it is consistent, or the package is marked unknown. The goal is to see exactly what each puzzle needs, which responses really escape it, and whether consistent, non-trivial packages exist that nobody has yet defended.
 
-**Current results: [docs/results.md](docs/results.md)**. That page is generated from the data and is provisional.
+Ground here is the relation the literature expresses with "in virtue of" or a non-causal "because": a true disjunction holds in virtue of a true disjunct, a true existential in virtue of a true instance. The primitive is strict, full, factive, mediate ground from a set of propositions to a proposition; partial ground is defined from it. This page is the entry point. It shows one package from start to finish, then says how to read every result, every identifier and every file.
+
+**Current results: [docs/results.md](docs/results.md)** (generated from the data; provisional). **Every identifier: [docs/index.md](docs/index.md)** (generated from the registry).
+
+## One package from start to finish
+
+Krämer's puzzle uses five principles. In the registry's identifiers:
+
+| Entry | Statement (informal) | Formal statement |
+|---|---|---|
+| `EX.PART` | a true instance of an existential proposition partially grounds it | `T (app f a) ⟶ PG (app f a) (ex f)` |
+| `IRR.F` | nothing partially grounds itself | `G Γ c ⟶ c ∉ Γ` |
+| `CL.QUANT` | truth is classical for the quantifiers, so ∃p p is true | `T (ex f) ⟷ (∃a. T (app f a))`, … |
+| `W.ID` | the function p ↦ p is in the range of the propositional quantifiers | `adm f_id` |
+| `BETA.ID` | applying a function to an argument gives the instance itself, so the instance of ∃p p at ∃p p *is* ∃p p | `app (lam x a v) p = den (v(x:=p)) a` |
+
+∃p p is true and is a true instance of itself, so by `EX.PART` it partially grounds itself, against `IRR.F`. Isabelle checks this as the theorem `kramer_W` in [`isabelle/Puzzle_Packages.thy`](isabelle/Puzzle_Packages.thy). The package {`W.ID`, `BETA.ID`, `CL.QUANT`, `EX.PART`, `IRR.F`} is therefore **refuted** (registry target `P.KRAMER`; results section 1).
+
+Now replace `IRR.F` by `IRR.W`, Woods's substantive irreflexivity, which allows a proposition among its own grounds when it occurs there only vacuously. The new package has a model, `MV`, built and checked in Isabelle ([`isabelle/Woods_Models.thy`](isabelle/Woods_Models.thy)). `MV` is infinite and reaches non-triviality level N5, so the package is **infinite-model at N5** (results section 9). The result carries a stated limit: vacuity is tested in one world (decision `D2`), which is easier to pass than Woods's modal test, so the model does not show that his own principle is satisfied.
+
+Every result in the repository has this shape: a package, a class, a certificate (a checked theorem or a checked model), a non-triviality level for models, and any limit of the encoding written beside it.
 
 ## How to read a result
 
-- **refuted**: Isabelle has checked a proof that the package is inconsistent. Each search refutation is replayed in `isabelle/Results_Refutations.thy`, and the published puzzles are proved in their own theories (see below).
-- **refuted at N1**: Isabelle has checked a proof that the package is inconsistent with at least one grounding fact, and no refutation of the package itself was found. This is not a consistency claim. The package is consistent (only in models where nothing grounds anything) where the results page also reports a verified model at N0. Until registry 0.3.0-draft this class was called trivial-only.
-- **finite-model**: a finite model was found by Nitpick and re-checked by a second, independent implementation of the semantics (`scripts/verify_models.py`), or, for principles about the formula layer, built and checked in Isabelle (`isabelle/Model_Certificates.thy`, `isabelle/Restricted_Models.thy`).
-- **infinite-model**: an infinite model built in Isabelle. Many packages of interest have no finite model (findings F1, F2), so this class matters. The first ones are in `isabelle/Model_Certificates.thy` (IMM.FRITZ7) and `isabelle/Models.thy` (term model M1, finding F3).
+**Classes.** The project's three statuses are refuted, modelled and unknown. The results use five classes, which refine them:
+
+- **refuted**: Isabelle has checked a proof that the package is inconsistent. Each search refutation is replayed in `isabelle/Results_Refutations.thy`, and the published puzzles are proved in their own theories.
+- **refuted at N1**: Isabelle has checked a proof that the package is inconsistent with at least one grounding fact, and no refutation of the package itself was found. This is not a consistency claim. The package is consistent (only in models where nothing grounds anything) where the results page also reports a verified model at N0.
+- **finite-model**: a finite model was found by Nitpick and re-checked by a second, independent implementation of the semantics (`scripts/verify_models.py`), or built and checked in Isabelle.
+- **infinite-model**: an infinite model built and checked in Isabelle (decision `D4`). Many packages of interest have no finite model (findings `F1`, `F2`), so this class matters.
 - **unknown**: no proof and no model within the time limits. Unknown never means consistent.
 
-Consistency is always tested together with a non-triviality floor (at least one grounding fact). Stronger floors N2–N5 are defined in the registry.
+Each model also records how it was certified (decision `D7`): *nitpick+python* or *isabelle-kernel*. The class does not depend on the kind.
 
-Every registry entry is standalone: a package contains exactly the entries listed. The only implications between entries are those proved in `isabelle/Order.thy` and listed in the registry section `implications`.
+**Non-triviality.** A model in which nothing grounds anything satisfies almost every principle, so a model counts only together with a level. The levels are cumulative:
 
-## Where things live
+- **N0**: nothing grounds anything.
+- **N1**: at least one grounding fact. Every consistency test includes at least N1.
+- **N2**: N1, and at least three distinct truths.
+- **N3**: N2, and every introduction principle in the package (for conjunction, disjunction, negation, the quantifiers and truth) has an instance with distinct relata whose grounded proposition is not among its grounds.
+- **N4**: N3, classical truth for the connectives (`CL.PROP`, decision `D8`), and some classically equivalent pair, such as p and ¬¬p, consists of distinct propositions with different full grounds.
+- **N5**: N4, and a chain of three steps of partial ground among distinct propositions.
+
+The exact statements are in the registry section `nontriviality` and in [docs/index.md](docs/index.md#non-triviality-levels).
+
+**Packages.** Every package contains factivity (`FACT`), and `LAM_CORE` when it mentions the formula layer. Every registry entry is standalone: a package contains exactly the entries listed. A refutation of a package refutes every stronger package and a model of a package is a model of every weaker one, where "stronger" uses only the implications proved in `isabelle/Order.thy` (registry section `implications`). An entry's rank within its family is a label, not an inclusion.
+
+## How to read the identifiers
+
+The pages use short identifiers throughout. [docs/index.md](docs/index.md) lists every one with a gloss and a link to the line of the registry that defines it.
+
+| Pattern | What it names | Examples |
+|---|---|---|
+| `FAMILY.VARIANT` | a principle (registry entry) in one strength or reading; 60 entries in 20 families | `IRR.F`, `EX.PART`, `TS.FULL` |
+| `C1`–`C3s`, `W.*` | comprehension: which propositional functions the quantifiers range over; `W.*` admits one named function | `C3s`, `W.ID` |
+| `N0`–`N5` | non-triviality level of a model | `N5` |
+| `P.*` | puzzle target: a published argument as a package | `P.KRAMER`, `P.FRITZ.MAIN` |
+| `M*` | a model built in Isabelle | `MV`, `MG`, `MK` |
+| `D1`–`D15` | reviewer decision on an encoding question | `D2` |
+| `F1`–`F27` | finding, with its status (checked, inference, pending review) | `F9`, `F27` |
+| `A*`, `R*` | item of an audit report, local to that report | `A3` |
+| `0.9.9-draft` | registry version; every result is tied to one | |
+
+The formal statements use a small signature (`isabelle/Signature.thy`): `T p` (p is true), `G Γ c` (the set Γ strictly and fully grounds c), `PG p c` (p is a strict partial ground of c), `tr p` (the proposition that p is true), `app f p`, `ex f`, `all f` (application and quantification of propositional functions) and `adm f` (f is in the range of the quantifiers). Propositions are a base type; a datatype of formulas with a denotation map lets the restricted principles, comprehension and β-conversion talk about how a proposition is presented (decision `D3`).
+
+## Where the results are
+
+[docs/results.md](docs/results.md), generated from `results/` and the registry, has nine sections:
+
+1. the published puzzles, each machine-checked against its expected outcome;
+2. the minimal refuted packages the search found;
+3. the largest packages with verified finite models;
+4. models built in Isabelle, with their carriers and levels;
+5. what remains unknown;
+6. the findings, in full;
+7. candidate novel results (`F9`, `F15`, `F22`, `F25`, `F26`, `F27`), each with the criterion it meets, its evidence, what would falsify it and the literature check;
+8. separating models, for entries ranked in a family without a proved implication;
+9. Woods's substantive irreflexivity in place of strict irreflexivity.
+
+The findings themselves are recorded in the registry (section `findings`), each with its claim, proof, readings and literature check. Findings `F10`–`F27` are pending the reviewer's assessment; each finding's status says which parts are machine-checked and which are by hand. The main groups:
+
+- **Packages without finite models**: `F1`, `F2`.
+- **Packages that escape a published puzzle, with a model**: typed grounding of truth ascriptions (`F9`, models `MT`, `MU`), Korbmacher's typed theory (`F22`, model `MK`), Woods's substantive irreflexivity (`F14`–`F19`, models `MV`, `MR`), restricted existential grounding (`F5`, model `MG`).
+- **Puzzles and variants refuted from fewer or different premises**: `F20`, `F21`, `F24`.
+- **Non-classical truth**: a model of Fine's strong Kleene compromise (`F11`), and refutations without bivalence (`F12`, `F13`).
+- **Problems in published results**: `F10` and `F26` (Poggiolesi 2022), `F25` (Korbmacher 2018b).
+- **Grounding cycles and contingency**: `F27`.
+
+The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the encoding and comparisons; [docs/index.md](docs/index.md#findings) gives the opening of every claim.
+
+## How the repository is organised
+
+**The registry and the generated pages**
 
 | Path | What it is |
 |---|---|
-| `principles/registry.yaml` | **The philosophical core.** About 45 principles in 18 families, each with a source quotation and page, a formal statement, and every reading choice made. Also the decisions D1–D4, the puzzle targets, the findings and the bibliography. |
-| `isabelle/Signature.thy` | The formal language: propositions as a base type, a truth predicate, strict full ground between a set of propositions and a proposition, and a formula layer for λ-terms. |
-| `isabelle/Principles.thy` | Every registry principle as an Isabelle definition. |
-| `isabelle/Order.thy` | Proved implications between principles, the only ones the search uses. |
-| `isabelle/Russell_Checks.thy`, `Fine_Checks.thy`, `Fritz_Main.thy`, `Fritz2020_Checks.thy`, `Korbmacher_Checks.thy` | The published puzzles, machine-checked. |
-| `isabelle/Puzzle_Packages.thy` | Krämer's and Fine's puzzles proved from the registry's own entries, with the partial-ground premises the sources use (registry 0.3.0), each also from the one comprehension witness it needs (finding F8). |
-| `isabelle/No_Finite_Models.thy` | Finding F1. |
-| `isabelle/Models.thy` | Term model M1 with hyperintensional application: a classical package of 20 registry entries (plus FACT and LAM_CORE) with transitive, irreflexive ground and impredicative comprehension (finding F3), and Goodman's negation variant of Krämer's puzzle (finding F4). |
-| `isabelle/Results_Refutations.thy` | Refutations found by the search, replayed and checked (generated). |
-| `isabelle/Model_Certificates.thy` | Models built in Isabelle: the signature as a locale with every constant a parameter, a proof that its definitions are the registry's, models for the principles the search could not settle, and finding F2. Records in `results/isabelle_models.jsonl`. |
-| `isabelle/Restricted_Models.thy` | Model MG: the restricted entries (EX.PRED, EX.LEV, TS.TYPED, TR.TYPED) hold together with classical truth while the unrestricted ones fail (finding F5). |
-| `isabelle/Separation_Models.thy` | Models MH (partial existential grounding without the restricted principles) and MS (the sentence-position universal package without classical negation; infinite, finding F7), the proof that the latter package has no finite model, and models MT and MU (the puzzles that involve truth, with typed grounding of truth ascriptions and one witness entry each; findings F8 and F9). |
-| `isabelle/Audit_Checks.thy` | Evidence for the audit of 2026-11-27: the 0.2.x definitions of the restricted entries collapsed into the unrestricted ones. |
-| `docs/audit-2026-11-27.md` | Independent audit of the registry against the sources, the repairs made in 0.3.0, and what 0.3.1 settled of the questions the repair left open. |
-| `scripts/driver.py` | The search: asks Sledgehammer for refutations and Nitpick for models, then propagates results along proved implications. |
-| `scripts/separations.py` | Finds finite models separating two entries that the registry ranks without a proved implication, and re-checks the stored ones (`results/separations.jsonl`). |
-| `results/` | Raw search output (`queries.jsonl`), replay and model-verification records. |
-| `scripts/tptp_mirror.py`, `tptp/problems/` | The first-order TPTP mirror: each registry entry with a first-order rendering, the problems it generates, and the runs of Vampire and E on them (`results/tptp_mirror.jsonl`). A cross-check of the Isabelle certificates, not a source of results. Method and fidelity: `docs/tptp-mirror.md`; results: `docs/tptp-mirror-results.md`. |
-| `docs/results.md` | The generated summary. Do not edit by hand. |
+| `principles/registry.yaml` | **The philosophical core and the single source of truth.** Each principle with a source quotation and page, a formal statement and every reading choice made; also the decisions, the puzzle targets, the proposed entries, the findings and the bibliography. |
+| `docs/results.md` | The results, generated by `scripts/summarize.py`. Do not edit by hand. |
+| `docs/index.md` | Every identifier with a gloss and a link to its definition, generated by `scripts/index.py`. Do not edit by hand. |
+
+**Isabelle theories** (session `Ground_Map_Checks`, `isabelle/ROOT`)
+
+| Path | What it is |
+|---|---|
+| `Signature.thy` | The formal language: propositions as a base type, truth, ground between a set of propositions and a proposition, propositional functions, and the formula layer. |
+| `Principles.thy`, `NonClassical.thy` | Every registry entry as an Isabelle definition; `NonClassical.thy` holds the strong Kleene entries and the proposed non-classical ones. |
+| `Order.thy` | The proved implications between entries, the only ones the search uses. |
+| `Puzzle_Packages.thy` | Krämer's, Fine's, Korbmacher's and Donaldson's puzzles proved from the registry's own entries. |
+| `Fritz_Main.thy`, `Fritz2020_Checks.thy`, `Korbmacher_Checks.thy`, `Russell_Checks.thy`, `Fine_Checks.thy` | Fritz's results, Korbmacher's 2015 puzzle, and the first (pre-`D3`) checks of Russell's and Fine's arguments. |
+| `No_Finite_Models.thy` | Finding `F1`. |
+| `Model_Certificates.thy`, `Restricted_Models.thy`, `Separation_Models.thy`, `Models.thy` | Models built in Isabelle for single principles and packages (`MA`–`MH`, `MS`, `MT`, `MU`, term model `M1`), with the proof (`K_faithful`, `fidelity`) that each model interprets the registry's own definitions. |
+| `Woods_Models.thy`, `Rule_Generated.thy` | Woods's substantive irreflexivity: models `MV`, `MW`, `MX`, `MY`, `MZ`, `MQ` and their variants, and the rule-generated model `MR` (findings `F14`–`F19`). |
+| `Korbmacher_Typed.thy`, `Korbmacher_Lemma3.thy` | Korbmacher 2018b: his typed theory (model `MK`, `F22`) and the inconsistency among printed results (`F25`). |
+| `Poggiolesi_Checks.thy`, `Kripke_Model.thy` | Poggiolesi 2022 (`F10`, `F26`) and a strong Kleene term model after Fine 2010 sect. 8 (`F11`). |
+| `Antisymmetry_Collapse.thy` | Finding `F27`. |
+| `Results_Refutations.thy` | The refutations the search found, replayed and checked (generated). |
+| `Audit_Checks.thy`, `Audit_Reconstructions.thy` | Evidence for the two audits below. |
+
+**The search and its data**
+
+| Path | What it is |
+|---|---|
+| `scripts/driver.py` | The search: asks Sledgehammer for refutations and Nitpick for models, and propagates results along proved implications. Runs as a GitHub Actions workflow (`.github/workflows/search.yml`) on `search/...` branches. |
+| `scripts/verify_models.py` | The independent re-check of every Nitpick model. |
+| `scripts/replay.py` | Turns each search refutation into a checked Isabelle proof. |
+| `scripts/separations.py` | Finds separating models for ranked entries without a proved implication. |
+| `scripts/woods_targets.py`, `scripts/woods_report.py` | The search set and classification for results section 9. |
+| `scripts/merge_results.py`, `scripts/publish_results.sh` | Merge a search run's output and open a pull request with it (see `results/README.md`). |
+| `results/` | Raw records: search queries, replays, model verifications, models built in Isabelle, separations. |
+
+**The first-order mirror**
+
+| Path | What it is |
+|---|---|
+| `scripts/tptp_mirror.py`, `tptp/problems/` | Each registry entry with a first-order rendering, the TPTP problems it generates, and the runs of Vampire and E on them. A cross-check of the Isabelle certificates, not a source of results. Method and fidelity: `docs/tptp-mirror.md`; results: `docs/tptp-mirror-results.md`. |
+
+**Reports and records** (hand-written; each states its date, the registry version it read and what was decided afterwards)
+
+| Path | What it is |
+|---|---|
+| `docs/audit-2026-11-27.md` | Independent audit of the registry against the sources, and the repairs of registry 0.3.0–0.3.2. |
+| `docs/audit-reconstructions-2026-12-02.md` | Audit of every place where a published argument is put in premise–conclusion form and then into Isabelle. |
+| `docs/korbmacher-2018b.md` | Korbmacher 2018b read against the registry (decision `D10`, findings `F20`–`F25`). |
 | `AI_USE_LOG.md` | Prompts, models and human review, for AI-use disclosure. |
 | `TOOLS.md` | Pinned tool versions, including the first-order provers. |
 
-## Design decisions
+## Status (2026-12-03)
 
-These are stated in full in the registry (`decisions`).
-
-- **D1**: immediate ground is defined from mediate ground.
-- **D2**: Woods's vacuity test is read by uniform substitution.
-- **D3**: λ-terms and β-principles form a family of their own, so schematic and quantified principles can be compared. Fritz 2020's analysis of Krämer's puzzle turns on exactly this.
-- **D4**: an infinite-model class, certified by models built in Isabelle.
+Registry 0.9.9-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1380 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Six findings are listed as candidate novel results (results section 7, decision `D14`); a candidate is not a claim of novelty.
 
 ## Rules
 
-Nothing reported as done contains `sorry`, `oops` or extra axioms. CI enforces this, builds every theory with the pinned Isabelle2026, and regenerates `docs/results.md`. Long searches run as GitHub Actions on `search/...` branches.
-
-## Status (2026-11-27)
-
-Registry v0.2.1-draft. Every published puzzle is reproduced except Woods's check, which stays open as a target. Search runs are just starting. The first infinite-model certificate (term model M1, finding F3) checks, but it is not a candidate novel result: Goodman 2023 already gives a consistent theory of this kind. No candidate novel result yet; see section 7 of the results page for what would count as one.
+Nothing reported as done contains `sorry`, `oops` or extra axioms. CI enforces this, builds every theory with the pinned Isabelle2026, and checks that `docs/results.md` and `docs/index.md` are what the data generate.
 
 ## Build locally
 
     isabelle build -v -D isabelle
     python3 scripts/summarize.py
+    python3 scripts/index.py
