@@ -206,6 +206,7 @@ ENTRIES = {
     "TR.PART.A": E("exact", ["! [P: prp] : (t(tr(P)) => pg(P, tr(P)))"], ["pg"]),
     "TR.FULL": E("exact", ["! [P: prp] : (t(P) => g(s1(P), tr(P)))"], ["s1", "ext"]),
     "TR.NEG": E("exact", ["! [P: prp] : (t(neg(P)) => g(s1(neg(P)), neg(tr(P))))"], ["s1", "ext"]),
+    "TR.STAR": E("exact", ["! [P: prp] : ~ pg(neg(tr(P)), P)"], ["pg"]),  # D15
     # empty and infinitary grounds
     "EMPTY.NONE": E("exact", ["! [P: prp] : ~ g(emp, P)"], ["emp", "ext"]),
     "EMPTY.SOME": E("exact", ["? [P: prp] : g(emp, P)"], ["emp", "ext"]),

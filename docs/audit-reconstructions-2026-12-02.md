@@ -37,6 +37,8 @@ Identifiers R1–R11 avoid a collision with the A-numbers of the 2026-11-27 audi
 
 **R1. Korbmacher's one truth predicate is translated two ways in one argument. Under either uniform translation, his Lemma 1 needs no truth introduction.** Severity: high. It affects the F20 caveat, F24(b), D11's rationale and the korbmacher2018b source of TR.PART.A.
 
+*Decided 2026-12-03 (D13, registry 0.9.8-draft).* The reviewer chose translation A: every asserted Tr(x) is T (tr x). The registry records FACT_TR and EX_PART_A as readings of G3 and U6 (not entries), and qualifies the F20 caveat, F24(b), and the notes of TR.PART.A, P.FINE.PARTICULAR and P.KORBMACHER.APF. The registry-level theorem is `korbmacher_lemma1_uniformA_registry`. The text below is left as written.
+
 *Source (TEXT).* Korbmacher 2018b, axioms of PG:
 
 - p. 196: "G3 ∀x∀y(x ◁ y → Tr(x) ∧ Tr(y))", and the upward axioms U1–U5, each with an antecedent Tr.
@@ -74,6 +76,8 @@ So the asserted Tr(x) is in effect translated as T x in G3 and U6, and as T (tr 
 *Judgment for the reviewer (JUDGMENT).* Which uniform translation is right is a question about transcribing a predicational theory into an operator signature. B treats Tr as the model's truth. A treats it like the registry's object-level tr, which the registry does for Fine and Krämer. I recommend A for consistency with the other sources, but either choice removes the equivocation.
 
 **R2. Fine's own text closes the universal argument without Truth Introduction. Every model that escapes the source form of P.FINE.UNIVERSAL or P.FINE.PARTICULAR.PROPS without TS.FULL violates Fine's (*).** Severity: medium-high. It affects F20's "need truth introduction" and F24(b).
+
+*Decided 2026-12-03 (D15, registry 0.9.8-draft).* The reviewer chose to add (*) as the entry TR.STAR. The two targets' source-form variants now read "refuted with TS.FULL or with TR.STAR" (`fine_universal_TR_STAR`, `fine_particular_props_TR_STAR`), and F20, F22 and F24(b) are restated. The text below is left as written.
 
 *Source (TEXT).* Fine 2010, p. 104: "The rules of Truth Introduction have been challenged under certain approaches to the semantic paradoxes. But it is worth noting that if we are prepared to accept Factivity for ground and the rule of Disjunctive Elimination, then it is possible to get by with the weaker assumption that a statement A cannot be grounded by the non-truth of the proposition that A or, more formally, p = |A|, ¬T(p) ≺ A/⊥. (*)". The proof follows: from (4), "T(p0) ∨ ¬T(p0) ≺ P0", the case ¬T(p0) gives "¬T(p0) ≺ T(p0) ∨ ¬T(p0) by Disjunctive Ground and so, by Transitivity, we get ¬T(p0) ≺ P0 … from which a contradiction follows by (*)".
 
@@ -327,12 +331,12 @@ See R6. Valid as transcribed (ISABELLE `donaldson_sp_W`). Attribution: reconstru
 
 ## 4. Proposed fixes (not applied; each needs the reviewer's decision)
 
-1. **R1.** Choose one translation of Korbmacher's Tr and apply it to G3, U1–U6, APT and APF together.
+1. **R1.** (Done 2026-12-03 as D13, translation A.) Choose one translation of Korbmacher's Tr and apply it to G3, U1–U6, APT and APF together.
    - With translation B: move korbmacher2018b from TR.PART.A's sources to TR.PART's, and remove Korbmacher from the F20 caveat's list.
    - With translation A (recommended): record FACT_TR and EX_PART_A as the readings of G3 and U6, cite `korbmacher_lemma1_uniformA`, and add to F24(b) that the source form of Lemma 1 is refuted without truth introduction.
 
    Either way, restate the F20 caveat's sentence "the three arguments need truth introduction and are blocked without it".
-2. **R2.** Add `fine_universal_star` and `fine_particular_star` to F24(b) and to the two targets' `source_form_variant`. The variant is then "refuted with TS.FULL or with Fine's (*) (p. 104); modelled without both (MK)". In F22, replace the COST sentence's "Fine 2010 p. 104 rejects that in his principle (*)" with the theorem.
+2. **R2.** (Done 2026-12-03 as D15, entry TR.STAR.) Add `fine_universal_star` and `fine_particular_star` to F24(b) and to the two targets' `source_form_variant`. The variant is then "refuted with TS.FULL or with Fine's (*) (p. 104); modelled without both (MK)". In F22, replace the COST sentence's "Fine 2010 p. 104 rejects that in his principle (*)" with the theorem.
 3. **R3.** In F27, cite `MV_F27_premises` as the certificate for `mutual_ground_exists` and `not_antisymmetric`, and `MI_F27_premises_classical` for the classical-world version, and state that the five modal clauses alone admit non-classical worlds (MV). Certify or drop the claim about `identity_or_strict_weak_collapse` (a two-element model is the candidate).
 4. **R4.** Add a limit to the registry header: Propositional Existence over an impredicative domain is built into the signature, so Fine's Russellian response (p. 104) has no entry.
 5. **R5.** Add a consequence line to BETA.GROUND's distinctness reading for packages without IRR.F.

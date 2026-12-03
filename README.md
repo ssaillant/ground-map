@@ -59,12 +59,12 @@ The pages use short identifiers throughout. [docs/index.md](docs/index.md) lists
 
 | Pattern | What it names | Examples |
 |---|---|---|
-| `FAMILY.VARIANT` | a principle (registry entry) in one strength or reading; 59 entries in 20 families | `IRR.F`, `EX.PART`, `TS.FULL` |
+| `FAMILY.VARIANT` | a principle (registry entry) in one strength or reading; 60 entries in 20 families | `IRR.F`, `EX.PART`, `TS.FULL` |
 | `C1`–`C3s`, `W.*` | comprehension: which propositional functions the quantifiers range over; `W.*` admits one named function | `C3s`, `W.ID` |
 | `N0`–`N5` | non-triviality level of a model | `N5` |
 | `P.*` | puzzle target: a published argument as a package | `P.KRAMER`, `P.FRITZ.MAIN` |
 | `M*` | a model built in Isabelle | `MV`, `MG`, `MK` |
-| `D1`–`D14` | reviewer decision on an encoding question | `D2` |
+| `D1`–`D15` | reviewer decision on an encoding question | `D2` |
 | `F1`–`F27` | finding, with its status (checked, inference, pending review) | `F9`, `F27` |
 | `A*`, `R*` | item of an audit report, local to that report | `A3` |
 | `0.9.9-draft` | registry version; every result is tied to one | |

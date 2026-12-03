@@ -216,3 +216,14 @@ Both PDFs are in `sources/`; the ground symbols were read from page images, beca
 - **Litland 2015, Figure 1, p. 488.** Non-circularity is φ ≺ φ / ⊥; Transitivity is for ≺; ∧-grounding is full; Truth-grounding is φ / φ ≺ T⌜φ⌝ (partial); Weak ∨-grounding is (φ < φ ∨ ψ) ∨ (ψ < φ ∨ ψ) and Weak ∃-grounding is ∃y(φ(y) < ∃xφ), both full. Internality is stated in §3.1, p. 485.
 - **Correction to the registry mapping.** It had named IRR.P, which is not an entry, and TR.FULL for both versions. For 2023 the mapping is IRR.F, TR.FULL (implied by the immediate reading), DISJ.ONE and DISJ.BOTH, and no entry for ∨-Internality. For 2015 it is TRANS.P, IRR.F, CONJ.BIN and TR.PART, with Weak ∨ and Weak ∃ as full-ground forms that imply DISJ.WEAK and EX.WEAK, and no entry for Internality. The status stays "not encoded; out of v1 signature (modal)", since both versions need □ and contingent self-reference.
 - **Bearing on F9.** Litland 2023, p. 12, lists rejecting Aristotle's Principle as one of three options and names one way to do it: "to reject that there is an untyped notion of propositional truth and rather adopt the predicativist line developed by Korbmacher (2018b, 2018a)". He objects that "such a predicativist line is unlikely to sit well with (∨-Internality)", because contingent self-reference "makes it hard to see how it can be an internal matter what the order of a given proposition is" (pp. 12–13). So rejecting the Aristotelian principle is a listed response in a second source, but only in Korbmacher's typed form. F9's form, with untyped truth and the principle kept for truth-free propositions, is not among his options. INFERENCE, flagged: in the registry signature, whether a proposition is truth-free is fixed by its structure and nothing is contingently self-referential, so MU and MK do not test Litland's objection. It would bear on F9 in a signature with contingent descriptions (proposed family SR).
+
+### A9. Decision D13: one reading of Tr (2026-12-03)
+
+The audit of 2026-12-02 (finding R1, `docs/audit-reconstructions-2026-12-02.md`) found that the registry read Korbmacher's G3 (p. 196) and U6 (p. 197) with T, and APT's antecedent (p. 198) with T (tr x). Those are two translations of one predicate in one proof. The reviewer chose to read every asserted Tr(x) as T (tr x) (decision D13, registry 0.9.8-draft). Under that reading:
+
+- G3 is FACT_TR and U6 is EX_PART_A.
+- Lemma 1 is refuted step by step with no truth schema (`korbmacher_lemma1_uniformA`).
+- Model MK fails FACT_TR (`MK_not_FACT_TR`).
+
+So Finding B of this report holds for the registry's packages, whose factivity is FACT, but not for Korbmacher's own form. The typed transcription (TS.T3, MK, F22) is unchanged.
+
