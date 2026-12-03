@@ -212,10 +212,13 @@ L.append("")
 L.append("The opening of each claim, cut at its first sentence or at 300 characters. The full claim, its proof, readings and "
          "literature check are at the linked line; `docs/results.md` section 6 prints the full claims.")
 L.append("")
-L.append("| Finding | Status | Claim (opening) |")
-L.append("|---|---|---|")
+L.append("*Candidate* gives the criterion of `docs/results.md` section 7 (decision D13) for findings listed there.")
+L.append("")
+L.append("| Finding | Status | Candidate | Claim (opening) |")
+L.append("|---|---|---|---|")
 for f in REG["findings"]:
-    L.append(f"| {link(f['id'], fnd_lines.get(f['id']))} | {cell(f.get('status', ''))} | {cell(opening(f.get('claim', '')))} |")
+    cand = (f.get("candidate") or {}).get("criterion", "")
+    L.append(f"| {link(f['id'], fnd_lines.get(f['id']))} | {cell(f.get('status', ''))} | {cand} | {cell(opening(f.get('claim', '')))} |")
 L.append("")
 
 OUT.write_text("\n".join(L), encoding="utf-8")

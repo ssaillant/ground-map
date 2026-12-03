@@ -64,10 +64,10 @@ The pages use short identifiers throughout. [docs/index.md](docs/index.md) lists
 | `N0`–`N5` | non-triviality level of a model | `N5` |
 | `P.*` | puzzle target: a published argument as a package | `P.KRAMER`, `P.FRITZ.MAIN` |
 | `M*` | a model built in Isabelle | `MV`, `MG`, `MK` |
-| `D1`–`D12` | reviewer decision on an encoding question | `D2` |
+| `D1`–`D13` | reviewer decision on an encoding question | `D2` |
 | `F1`–`F27` | finding, with its status (checked, inference, pending review) | `F9`, `F27` |
 | `A*`, `R*` | item of an audit report, local to that report | `A3` |
-| `0.9.7-draft` | registry version; every result is tied to one | |
+| `0.9.8-draft` | registry version; every result is tied to one | |
 
 The formal statements use a small signature (`isabelle/Signature.thy`): `T p` (p is true), `G Γ c` (the set Γ strictly and fully grounds c), `PG p c` (p is a strict partial ground of c), `tr p` (the proposition that p is true), `app f p`, `ex f`, `all f` (application and quantification of propositional functions) and `adm f` (f is in the range of the quantifiers). Propositions are a base type; a datatype of formulas with a denotation map lets the restricted principles, comprehension and β-conversion talk about how a proposition is presented (decision `D3`).
 
@@ -81,7 +81,7 @@ The formal statements use a small signature (`isabelle/Signature.thy`): `T p` (p
 4. models built in Isabelle, with their carriers and levels;
 5. what remains unknown;
 6. the findings, in full;
-7. candidate novel results, with the criteria a candidate must meet;
+7. candidate novel results (`F9`, `F15`, `F22`, `F25`, `F26`, `F27`), each with the criterion it meets, its evidence, what would falsify it and the literature check;
 8. separating models, for entries ranked in a family without a proved implication;
 9. Woods's substantive irreflexivity in place of strict irreflexivity.
 
@@ -154,7 +154,7 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 
 ## Status (2026-12-03)
 
-Registry 0.9.7-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1380 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Results section 7 lists no candidate novel result.
+Registry 0.9.8-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1380 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Six findings are listed as candidate novel results (results section 7, decision `D13`); a candidate is not a claim of novelty.
 
 ## Rules
 
