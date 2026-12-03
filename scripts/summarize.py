@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/results.md from principles/registry.yaml and results/.
 
-Nothing in docs/ is written by hand. CI runs this script and fails if the committed
+docs/results.md is never written by hand. CI runs this script and fails if the committed
 docs/results.md differs from what the data produce.
 """
 import json, os, sys
