@@ -25,8 +25,9 @@
 # (Rodriguez-Pereyra 2015, Thompson's draft, Correia 2014 sect. 7, Correia 2024). Version
 # 0.9.7-draft changes no entry: it records decision D12 (the first-order TPTP mirror uses a
 # sort of sets, not bounded ground predicates) and updates the FIN.B3 note. Version
-# 0.9.8-draft changes no statement: it records decision D13 (Korbmacher 2018b's truth
-# predicate read uniformly as the truth of the truth ascription). Reviewer
+# 0.9.8-draft records decision D13 (Korbmacher 2018b's truth predicate read uniformly as
+# the truth of the truth ascription) and adds the entry TR.STAR, Fine's principle (*)
+# (decision D15). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
@@ -207,10 +208,27 @@ decisions:
       - No target package changes. P.FINE.PARTICULAR is Fine's, Krämer's and Lovett's target and keeps FACT and EX.PART; its note's comparison with Korbmacher's factivity is qualified. P.KORBMACHER.APF keeps its package - it contains TS.FULL, under which T (tr (neg x)) and T (neg x) coincide, so APF read under D13 gives the same package.
       - The typed transcription (P.KORBMACHER.2018B.TYPED, F22, TS.T3) is unchanged. There Tr_1(x) asserted is T (tr x), as D13 requires; the higher predicates Tr_β, β ≥ 2, are played by T because the signature has one tr (reading on TS.T3). On truth-free x the two coincide by TS.TYPED (Lemma 3 at level 1, p. 210).
       - The source form of the falsity clause under D13 (APF with antecedent T (tr (neg x)), without TS.FULL) is not checked.
+  - id: D15
+    date: 2026-12-03
+    decided_by: Said Saillant (reviewer), decision card ("A - add (*) as an entry")
+    implemented_in: 0.9.8-draft
+    question: >-
+      how to record Fine's principle (*) (fine2010 p. 104), which Fine offers as a weaker
+      assumption than Truth Introduction for the Universal Argument for Propositions - finding
+      R2 of docs/audit-reconstructions-2026-12-02.md. With TR.PART.A, P.FINE.UNIVERSAL and
+      P.FINE.PARTICULAR.PROPS are refuted with (*) in place of TS.FULL, and model MK fails (*).
+    decision: add (*) as the entry TR.STAR, ∀p. ¬ PG (neg (tr p)) p; record in the two targets' source_form_variant that they are refuted with TS.FULL or with TR.STAR; restate F20, F22 and F24(b).
+    choices_made_in_applying_it:
+      - TR.STAR is standalone in the TR family, like TR.PART.A. It is not an Aristotelian principle but a restriction on what grounds a proposition, stated with the truth ascription; it neither implies nor is implied by any TR entry (not checked as a separation).
+      - Reading of Fine's "¬T(p) ≺ A" - the proposition neg (tr p) helps ground the proposition p, with p = |A|; partial ground, as Fine's ≺ is.
+      - Theorems - fine_universal_TR_STAR (P.FINE.UNIVERSAL's source form with TR.STAR for TS.FULL) and fine_particular_props_TR_STAR (P.FINE.PARTICULAR.PROPS's source form likewise); faithfulness lemma K_faithful_star; MK fails it (MK_not_FINE_STAR); all in isabelle/Audit_Reconstructions.thy. The second theorem extends (*) to the particular argument, which Fine does not do - FLAGGED as a reconstruction.
+      - P.FINE.PARTICULAR ("something is true") has no disjunction step, so TR.STAR gives no route there; its source_form_variant is unchanged.
+      - TR.STAR is added to driver.py ENTRIES; the search was not rerun.
 changelog:
   - version: 0.9.8-draft
     date: 2026-12-03
     changes:
+      - Decision D15 - new entry TR.STAR, Fine's principle (*) (TR family, standalone; isabelle/Principles.thy). source_form_variant of P.FINE.UNIVERSAL and P.FINE.PARTICULAR.PROPS - refuted with TS.FULL or with TR.STAR (fine_universal_TR_STAR, fine_particular_props_TR_STAR). F20, F22 and F24(b) restated. Added to driver.py ENTRIES; search not rerun. No target package changed.
       - No entry statement, target package or search result changed. Decision D13 recorded (Korbmacher 2018b's Tr read as T (tr x) throughout; finding R1 of docs/audit-reconstructions-2026-12-02.md). Notes changed - TR.PART.A (korbmacher2018b source), P.FINE.PARTICULAR, P.KORBMACHER.APF, F20 (consequence), F24 (consequence). New theorem korbmacher_lemma1_uniformA_registry in isabelle/Audit_Reconstructions.thy.
   - version: 0.9.7-draft
     date: 2026-12-02
@@ -1803,6 +1821,27 @@ families:
             chosen: partial
             alternatives: ['a full-ground version, the analogue of TR.FULL']
             why: all three sources state partial ground. MK satisfies the full version as well (MK_TR_A).
+      - id: TR.STAR
+        rank: standalone
+        name: Fine's (*) - the untruth of the truth ascription does not help ground the proposition
+        added: 0.9.8-draft (D15)
+        statement: |
+          ¬ PG (neg (tr p)) p
+        sources:
+          - work: fine2010
+            locator: p. 104, principle (*)
+            check: published-page
+            quote: "p = |A|, ¬T ( p) ≺ A/⊥"
+            note: 'Read from the text layer of the published PDF in the project files. Fine - "if we are prepared to accept Factivity for ground and the rule of Disjunctive Elimination, then it is possible to get by with the weaker assumption that a statement A cannot be grounded by the non-truth of the proposition that A" (p. 104), in place of Truth Introduction in the Universal Argument for Propositions.'
+        readings:
+          - point: what "¬T(p) ≺ A" is
+            chosen: the proposition neg (tr p) helps ground p (partial ground), with p the proposition that A
+            alternatives: ['full ground, G {neg (tr p)} p (weaker as a prohibition)']
+            why: Fine's ≺ is partial ground (pp. 100-101); prohibiting partial ground is what his derivation uses, since ¬T(p0) ≺ P0 is reached by Transitivity.
+          - point: relation to the other TR entries
+            chosen: standalone
+            alternatives: []
+            why: it restricts grounds rather than asserting a grounding; no implication with TR.PART, TR.PART.A, TR.FULL or TR.TYPED is proved.
 
   # 14 -----------------------------------------------------------------------
   - id: EMPTY
@@ -2264,7 +2303,7 @@ puzzles:
     expected: refuted
     theorem: fine_universal_noTS; with TS.FULL, fine_universal_W; with C1, fine_universal_package, and fine_universal_ALL_INST and fine_universal_ALL_TOT for the packages with a full-ground universal entry (isabelle/Puzzle_Packages.thy)
     consistent_variant: TR.TYPED in place of TR.PART - models MT and MU, finding F9
-    source_form_variant: TR.PART.A in place of TR.PART - refuted with TS.FULL added (fine_universal_A), modelled without it (MK, MK_truth_targets_source_form); D11, finding F20
+    source_form_variant: TR.PART.A in place of TR.PART - refuted with TS.FULL added (fine_universal_A) or with TR.STAR added, Fine's own alternative (fine_universal_TR_STAR, D15); modelled without both (MK, MK_truth_targets_source_form; MK fails TR.STAR, MK_not_FINE_STAR); D11, finding F20
     status: refuted (checked)
     derivation: |
       s = all f_tem is true; d = disj (tr s) (neg (tr s)) is an instance, so PG d s
@@ -2297,7 +2336,7 @@ puzzles:
     expected: refuted
     theorem: fine_particular_props_noTS; with TS.FULL, fine_particular_props_W; with C1, fine_particular_props_package (isabelle/Puzzle_Packages.thy)
     consistent_variant: TR.TYPED in place of TR.PART - model MU, finding F9
-    source_form_variant: TR.PART.A in place of TR.PART - refuted with TS.FULL added (fine_particular_props_A), modelled without it (MK, MK_truth_targets_source_form); D11, finding F20
+    source_form_variant: TR.PART.A in place of TR.PART - refuted with TS.FULL added (fine_particular_props_A) or with TR.STAR added (fine_particular_props_TR_STAR, D15; Fine applies (*) only to the universal argument, so this is a reconstruction); modelled without both (MK, MK_truth_targets_source_form; MK fails TR.STAR, MK_not_FINE_STAR); D11, finding F20
     status: refuted (checked)
     note: >-
       FLAGGED 0.3.0 (audit) - a reconstruction. Fine gives no steps for this
@@ -3408,9 +3447,13 @@ findings:
       Lemma 1 is refuted without truth introduction (korbmacher_lemma1_uniformA), and MK
       fails FACT_TR (MK_not_FACT_TR). So "with the sources' antecedent the three arguments
       need truth introduction" holds of Fine's and Krämer's forms, not of Korbmacher's; the
-      sentence just above is right for Korbmacher. Fine's own weaker alternative to Truth
-      Introduction, his principle (*) (fine2010 p. 104), is audit finding R2, not yet
-      decided. F9 is unaffected - its
+      sentence just above is right for Korbmacher. RESTATED 0.9.8 (D15) - for Fine's
+      Universal Argument and the particular argument for propositions, truth introduction
+      is not the only closing premise - Fine's own weaker alternative, his principle (*)
+      (fine2010 p. 104, entry TR.STAR), closes both (fine_universal_TR_STAR,
+      fine_particular_props_TR_STAR). So with the sources' antecedent these two need
+      TS.FULL or TR.STAR, and MK, which fails both, is the escape; P.FINE.PARTICULAR needs
+      truth introduction. F9 is unaffected - its
       models satisfy TS.FULL, so they also model the smaller packages' typed variants. Every
       refutation proved for the old packages still holds; only the targets' listed packages
       shrink. INTERACTION - the IRR.W tests (puzzles.irr_w_tests, 0.7.0-draft) copy the
@@ -3462,6 +3505,9 @@ findings:
       COST - the untruth of a truth ascription helps ground a
       truth - with s the universal closure of f_tem, neg (tr s) grounds tr s ∨ ¬tr s, which
       grounds s (MK_neg_tr_grounds). Fine 2010 p. 104 rejects that in his principle (*).
+      RESTATED 0.9.8 (D15) - the cost is forced, not a feature of MK - every model of the
+      source form of P.FINE.UNIVERSAL or P.FINE.PARTICULAR.PROPS without TS.FULL fails (*),
+      entry TR.STAR (fine_universal_TR_STAR, fine_particular_props_TR_STAR).
       INFERENCE, not checked - Korbmacher's own standard model (p. 214) appears to share the
       feature, through his upward ∨ and ∀ axioms (p. 205) at the instance ⌜s⌝ of
       ∀x(Tr_1(x) ∨ ¬Tr_1(x)), so it is a cost of T3 and not of the transcription. LIMITS -
@@ -3505,7 +3551,9 @@ findings:
       F9's typing of TR does not touch it, as it does not touch P.FINE.UNIVERSAL.SP. (b)
       What the truth targets need of truth is either the registry's TR.PART, which with
       FACT supplies truth introduction, or the sources' TR.PART.A together with truth
-      introduction (TS.FULL); this turns the F20 caveat into a result about registry
+      introduction (TS.FULL) or, for P.FINE.UNIVERSAL and P.FINE.PARTICULAR.PROPS, together
+      with Fine's (*) (TR.STAR, D15; fine_universal_TR_STAR, fine_particular_props_TR_STAR);
+      this turns the F20 caveat into a result about registry
       packages. QUALIFIED 0.9.8 (D13) - (b) is about the registry packages, whose
       factivity is FACT. Korbmacher's own source form, read uniformly, has FACT_TR and is
       refuted without TS.FULL (korbmacher_lemma1_uniformA); see D13. LIMITS - (a) is a reconstruction (see the target's note); (b) the models

@@ -232,6 +232,22 @@ theorem fine_particular_star_registry:
   unfolding K_FINE_STAR K_faithful K_faithful_more K_faithful_sep K_faithful_korb
   by blast
 
+text \<open>Decision D15 (registry 0.9.8-draft): (*) is the registry entry TR.STAR.\<close>
+lemma K_faithful_star: "K.FINE_STAR = TR_STAR"
+  unfolding K_FINE_STAR TR_STAR_def ..
+
+theorem fine_universal_TR_STAR:
+  assumes "W_TEM" "BETA_ID" "CL_PROP" "CL_QUANT" "ALL_PART" "DISJ_PART" "TR_PART_A" "TR_STAR"
+      "TRANS_P" "IRR_F"
+  shows False
+  using fine_universal_star_registry assms unfolding TR_STAR_def by blast
+
+theorem fine_particular_props_TR_STAR:
+  assumes "W_TEM" "BETA_ID" "CL_PROP" "EX_PART" "DISJ_PART" "TR_PART_A" "TR_STAR"
+      "TRANS_P" "IRR_F"
+  shows False
+  using fine_particular_star_registry assms unfolding TR_STAR_def by blast
+
 corollary MK_not_FINE_STAR: "\<not> MK.FINE_STAR"
   using MK.fine_universal_star MK_truth_targets_source_form by blast
 

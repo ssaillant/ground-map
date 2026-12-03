@@ -814,3 +814,19 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
   scripts/summarize.py.
 - Human review: pending.
+
+## 2026-12-03 — Decision D15: Fine's (*) as the entry TR.STAR (registry 0.9.8-draft)
+
+- Tool: Claude Code (cloud session), same thread. Model: to be filled in by the reviewer.
+  Isabelle2026.
+- Prompt: the reviewer asked to be told more about audit finding R2 and chose option A on a
+  decision card ("add (*) as an entry"). The identifier D15 (not D14) was chosen because D14 is
+  used by pull request 22.
+- What the model did: defined TR_STAR in isabelle/Principles.thy; added K_faithful_star,
+  fine_universal_TR_STAR and fine_particular_props_TR_STAR to isabelle/Audit_Reconstructions.thy;
+  added the entry TR.STAR (TR family, standalone) and D15 to the registry; restated the two
+  source-form variants, F20, F22 and F24(b); added TR.STAR to driver.py ENTRIES (search not
+  rerun) and to the TPTP mirror's entry map (scripts/tptp_mirror.py; generated problems unchanged); noted the decision in docs/audit-reconstructions-2026-12-02.md.
+- Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
+  scripts/summarize.py.
+- Human review: pending.
