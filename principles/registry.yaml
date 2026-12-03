@@ -25,12 +25,12 @@
 # (Rodriguez-Pereyra 2015, Thompson's draft, Correia 2014 sect. 7, Correia 2024). Version
 # 0.9.7-draft changes no entry: it records decision D12 (the first-order TPTP mirror uses a
 # sort of sets, not bounded ground predicates) and updates the FIN.B3 note. Version
-# 0.9.8-draft changes no entry: it records decision D13 (criterion (d) for candidate
+# 0.9.9-draft changes no entry: it records decision D14 (criterion (d) for candidate
 # results; findings F9, F15, F22, F25, F26, F27 are candidates). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.8-draft
+registry_version: 0.9.9-draft
 date: 2026-12-03
 status: draft-for-review
 decisions:
@@ -184,10 +184,10 @@ decisions:
       - FIN.B3 keeps its statement; its reading note no longer describes it as the mirror's fragment.
       - No G1-G3 variant is built.
     rationale_and_limits: docs/tptp-mirror.md (sects. 1, 3-5). The sort contains only named sets, so a proof that needs another set (Fritz's diagonal sets) gets it as an explicit comprehension instance.
-  - id: D13
+  - id: D14
     date: 2026-12-03
     decided_by: Said Saillant (reviewer), decision card ("Add criterion (d) and list all six"), after naming F9, F15, F22, F25-F27 as candidate findings
-    implemented_in: 0.9.8-draft
+    implemented_in: 0.9.9-draft
     question: how docs/results.md section 7 lists F9, F15, F22, F25, F26 and F27 as candidate results, given that only F9 met the criteria (a)-(c)
     decision: >-
       add criterion (d) - a new machine-checked result about published work: an
@@ -201,10 +201,10 @@ decisions:
       - The model notes of MV and MK, which say "not claimed", are kept; section 7 now prints them as evidence for the candidate findings F15 and F22, since what (d) counts there is the certificate, not the package.
       - Candidate status does not change a finding's review status; all six remain pending review where they were.
 changelog:
-  - version: 0.9.8-draft
+  - version: 0.9.9-draft
     date: 2026-12-03
     changes:
-      - No entry, statement, target or theorem changed. Decision D13 recorded; blocks `candidate` added to findings F9, F15, F22, F25, F26, F27; docs/results.md section 7 lists them.
+      - No entry, statement, target or theorem changed. Decision D14 recorded; blocks `candidate` added to findings F9, F15, F22, F25, F26, F27; docs/results.md section 7 lists them.
   - version: 0.9.7-draft
     date: 2026-12-02
     changes:
@@ -2920,7 +2920,7 @@ findings:
   - id: F9
     candidate:
       criterion: (b)
-      decided: D13
+      decided: D14
       evidence: "models MT and MU (isabelle/Separation_Models.thy - MT_package, MU_package, with their N3 and N4 lemmas), at N5"
       falsifiers: "W.EM (fine_universal_sp_W); TR.PART or TR.FULL (fine_universal_W, something_true_trans_W, something_true_asym_W, fine_particular_props_W); W.ID with an unrestricted existential entry, EX.PART or EX.FULL (kramer_W); a source that defends this package"
       literature: "not found in the sources read; not Korbmacher's typed solution (finding F23); unread sources that could anticipate it are listed in the finding"
@@ -3104,7 +3104,7 @@ findings:
   - id: F15
     candidate:
       criterion: (d)
-      decided: D13
+      decided: D14
       evidence: "model MV and its variants MV1-MV3 (isabelle/Woods_Models.thy - MV_package, MV_N3, MV_N3_more, MV_N4s), at N5; vacuity is tested in one world (decision D2), so the model does not show that Woods's modal principle is satisfied"
       falsifiers: "IRR.F or ASYM.P added (the theorems *_W and *_W_asym); a model of these packages in the literature"
       literature: "Woods proposes these packages and gives no model (woods2018); lovett2020 p. 2552 objects to Woods's solution on cases outside this signature; literature check limited to the project's sources"
@@ -3427,7 +3427,7 @@ findings:
   - id: F22
     candidate:
       criterion: (d)
-      decided: D13
+      decided: D14
       evidence: "model MK (isabelle/Korbmacher_Typed.thy - MK_package, MK_N3, MK_N4s), at N5"
       falsifiers: "TS.FULL (TS_T3_not_FULL); W.ID (kramer_W); TR.PART (MK_fails); a consistency proof in the literature that covers full ground, propositional quantifiers and BETA.ID"
       literature: "Korbmacher proves consistency for his first-order partial-ground theory (korbmacher2018b Cor. 3, p. 213); that proof does not cover this package"
@@ -3511,7 +3511,7 @@ findings:
   - id: F25
     candidate:
       criterion: (d)
-      decided: D13
+      decided: D14
       evidence: "isabelle/Korbmacher_Lemma3.thy - korbmacher_lemma3_APDF, korbmacher_lemma3_RP11 (instance level); the page readings are by hand"
       falsifiers: "a reading of the printed statements (pp. 203-210) under which one of the instances used is not a theorem or axiom of PGA_2; a published correction"
       literature: "no published correction found (one web search, 2026-11-28; not conclusive)"
@@ -3570,7 +3570,7 @@ findings:
   - id: F26
     candidate:
       criterion: (d)
-      decided: D13
+      decided: D14
       evidence: "isabelle/Poggiolesi_Checks.thy - poggiolesi_full_identity"
       falsifiers: "reading identity without congruence for single negation, as Poggiolesi's own reformulation does (poggiolesi_conditions_consistent); a reply in the literature that makes the point"
       literature: "not found in poggiolesi2022 and wilhelm2021; litland2022 at summary level only; no reply to Poggiolesi found (2026-11-27); a fuller search is open"
@@ -3608,7 +3608,7 @@ findings:
   - id: F27
     candidate:
       criterion: (d)
-      decided: D13
+      decided: D14
       evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
       falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
       literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available)"

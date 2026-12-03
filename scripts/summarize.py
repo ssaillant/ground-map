@@ -180,7 +180,7 @@ def main():
              "or (c) a non-classical package that escapes a published puzzle, or (d) a new machine-checked "
              "result about published work: an inconsistency or gap in a published result, the first model of "
              "a package whose defender gave none, or a consequence of published principles not found in the "
-             "literature checked (decision D13). Each candidate is listed with its evidence, what would falsify "
+             "literature checked (decision D14). Each candidate is listed with its evidence, what would falsify "
              "it, and the literature check, kept separate from interpretation. A candidate is not a claim of "
              "novelty: each remains under review with the status of its finding (section 6).\n")
     cands = [f for f in REG["findings"] if f.get("candidate")]
