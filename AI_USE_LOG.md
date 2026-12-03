@@ -830,3 +830,20 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
   scripts/summarize.py.
 - Human review: pending.
+
+## 2026-12-03 — Decision D16: audit findings R3-R10 (registry 0.9.10-draft)
+
+- Tool: Claude Code (cloud session), same thread. Model: to be filled in by the reviewer.
+  Isabelle2026.
+- Prompt: the reviewer asked what findings R3-R11 are ("What are 3 through or 11? Tell me more
+  about that.") and, after the explanation, chose "Notes plus the Isabelle checks" on a decision
+  card. Version 0.9.10-draft and D16 because pull request 22 used 0.9.9-draft and D14.
+- What the model did: new theory isabelle/Audit_Followups.thy - model MO for the hypotheses of
+  identity_or_strict_weak_collapse; model MJ, a hyperintensional classical-world model of F27's
+  package; Fritz 2020's refutations with EX.PART; four results restated without BETA.GROUND's
+  distinctness conjunct; Wilhelm's symmetry from reflexivity and Leibniz's law. Registry notes
+  changed for R3-R10 (no entry statement, target package or verdict); D16 recorded. Audit report
+  updated, including a correction to R4 (the limit was already in the signature notes).
+- Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
+  scripts/verify_models.py; scripts/summarize.py; scripts/index.py; tptp problems unchanged.
+- Human review: pending.

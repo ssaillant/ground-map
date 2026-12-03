@@ -113,6 +113,8 @@ Two limits remain. First, MI's ground is total on truths, so it is reflexive. Th
 Not certified:
 
 - the hypotheses of `identity_or_strict_weak_collapse`, which the theory itself says are uncertified. INFERENCE: a two-element classical model with empty ground seems to satisfy them, because every truth is then identical with E.
+
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* Both open points of R3 are now settled in `isabelle/Audit_Followups.thy`. (i) Model MO (truth values, empty ground, every function admissible) satisfies the hypotheses of `identity_or_strict_weak_collapse` (`MO_weak_collapse_premises`), confirming the inference above; every truth is there the one proposition True. MO has one world, and no model of `identity_or_strict_weak_necessitation`'s hypotheses can have a contingent truth, since its conclusion is that every truth is necessary. (ii) Model MJ refines MI: a proposition is an intension paired with a structure tag recording its main connective. MJ satisfies the same package and clauses as MI (`MJ_F27_premises_classical`), and in it E ∧ q differs from q although the two have the same intension (`MJ_conclusion`). So F27's structural form does not depend on identifying necessarily equivalent propositions. MJ's ground is still total on truths, hence reflexive, as every model of the package must be.
 - the hypothesis `wf` of `woods_classical_every_truth` (F14), which the theory says fails in the repository's models. The corollary is true but may be uninformative.
 
 **R4. Propositional Existence over an impredicative domain is built into the signature, so Fine's Russellian response cannot be stated.** Severity: medium. It is a structural limit, not an error.
@@ -128,6 +130,8 @@ Krämer 2013, in the discussion of his assumption (ii), says that if sentential 
 
 Proposed: say so in the registry header's limits and in the notes of the Fine targets. A v1.1 family would need a ranked proposition type or a domain predicate.
 
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* CORRECTION to this finding. The registry's signature notes have said since 0.1 that Fine's Propositional Existence "holds trivially" and that "Fine's first option, predicativism, rejects exactly that principle (pp. 104, 109), so v1 cannot represent it". I missed that note, so R4 overstated the gap: the limit was recorded, though not under the name of impredicativity and not in the Fine targets. Applied: the signature note is extended with the impredicativity point, Fine's p. 104 sentence and Krämer's notational-variant remark, and the notes of P.FINE.UNIVERSAL and P.FINE.PARTICULAR.PROPS point to it. The ranked type is not built.
+
 **R5. BETA.GROUND's distinctness conjunct does work in packages without IRR.F.** Severity: low.
 
 *Source.*
@@ -139,6 +143,8 @@ Proposed: say so in the registry header's limits and in the notes of the Fine ta
 None of them states distinctness. The registry's statement adds "app (lam x a v) p ≠ den (v(x:=p)) a" and flags the choice ("keeps the family a set of alternatives"). What the flag does not record is that, in packages without IRR.F (the IRR.W tests, and F27's forms, which use no order entry), the conjunct is an extra identity premise beyond what the sources state.
 
 I did not check which results use it (INFERENCE: `anti_ex_conj_beta_ground` is the place to look). Proposed: add a consequence line to the reading.
+
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* Checked for the hand-written results. With `BETA_GROUND_G`, the grounding conjunct alone, `fritz2020_betaG_asym_G`, `fritz2020_betaG_trans_irr_G`, `donaldson_sp_W_G` and `anti_ex_conj_beta_ground_G` all hold, so none of them uses distinctness, including `anti_ex_conj_beta_ground`, the place the inference above pointed to. Distinctness is used by `BETA_excl` (BETA.ID and BETA.GROUND exclude each other), which is therefore a consequence of the registry's reading, not of the sources. Not checked for the replayed search refutations in `Results_Refutations.thy`. The consequence line is added to BETA.GROUND's reading.
 
 **R6. P.DONALDSON.SP permutes Donaldson's cycle. The flag says the λ step moves but not how.** Severity: low.
 
@@ -152,11 +158,15 @@ The verdict, refuted, is about the transcription and is right (ISABELLE: `donald
 
 Two further points. Donaldson's ∀ rule gives a full ground by all instances, and the registry uses the weaker ALL.PART, which is harmless. Donaldson's first, existential cycle (p. 25), which he says can be avoided by weakening the second-order ∃ rule, has no target, which is acceptable.
 
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* Applied: P.DONALDSON.SP's note states the permutation and the ALL.PART point.
+
 **R7. P.FINE.UNIVERSAL's primary package uses the registry's TR.PART, not Fine's Propositional Grounding.** Severity: low, and already flagged through `source_form_variant` and F20.
 
 *Source (TEXT).* Fine 2010, p. 101: "Propositional Grounding T(p), p = |A|/A ≺ T(p)". The truth of p is the premise, which in the registry is TR.PART.A. Step (5) of the Universal Argument (p. 102) obtains "T(p0)" "by Truth Introduction".
 
 The target's `source` line ("steps (1)–(9)") reads as if the listed package were Fine's. Proposed: say in the source line that the package is the registry form and that Fine's form is the source-form variant, refuted with TS.FULL or with (*) (R2).
+
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* Applied to P.FINE.UNIVERSAL's `source`.
 
 **R8. Wilhelm 2021: the symmetry hypothesis follows from the standard form of Leibniz's law.** Severity: low.
 
@@ -166,15 +176,21 @@ The target's `source` line ("steps (1)–(9)") reads as if the listed package we
 
 Proposed: replace the sentence in the note.
 
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* Checked: `wilhelm_thm1_leibniz` derives `wilhelm_thm1`'s symmetry and substitution hypotheses from reflexivity and Leibniz's law in its usual form (`LEIBNIZ_Q`, substitution into any context), via `leibniz_reflsym` and `leibniz_resp_r`. The note is replaced. Whether symmetry is needed with Leibniz's law restricted to the grounded place remains open.
+
 **R9. Fritz 2020's existential principle does not say partial or full ground.** Severity: low.
 
 *Source (TEXT).* Fritz 2020, pp. 1–2, writes "≺" for ground, "explained by saying that one truth grounds another truth if the latter holds (partly) in virtue of the former", and states (∃S) "φ[ψ/p] → (φ[ψ/p] ≺ ∃pφ)".
 
 The registry maps his non-schematic (EQ) to EX.FULL, the stronger reading. INFERENCE: the β-grounding refutations use only that T(ET) helps ground ET, so EX.PART should suffice. This is not checked. The truth premise as an artefact of CL.QUANT's bigconj clause is already flagged.
 
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* Checked: `fritz2020_betaG_asym_part` and `fritz2020_betaG_trans_irr_part` refute the two packages with EX.PART in place of EX.FULL. Since EX.FULL implies EX.PART, they strengthen the existing results. Noted in P.FRITZ2020.BETAG; the package is unchanged.
+
 **R10. Fine's Universal Grounding carries an existence premise that the registry drops.** Severity: negligible.
 
 *Source (TEXT).* Fine 2010, p. 100: "Universal Grounding ∀xA(x), E(y)/A(y) ≺ ∀xA(x)". The registry's quantifiers range over the whole type prp, so E(y) is trivially true. Fine notes that some accept the version without E(y) (p. 101). This needs no fix beyond a note on ALL.PART.
+
+*Update 2026-12-03 (decision D16, registry 0.9.10-draft).* ALL.PART's source note already said that E(y) is trivial here; it now says why and records Fine's p. 101 remark.
 
 **R11. Names in the changelog that no longer exist.** Severity: none. `identity_or_strict_collapse` and `identity_or_strict_necessitation` were replaced in 0.9.5-draft (pull request 17). Only the changelog still mentions them, as a record of the correction. Every theorem cited elsewhere in the registry exists (checked by script against `isabelle/*.thy`).
 
@@ -337,18 +353,18 @@ See R6. Valid as transcribed (ISABELLE `donaldson_sp_W`). Attribution: reconstru
 
    Either way, restate the F20 caveat's sentence "the three arguments need truth introduction and are blocked without it".
 2. **R2.** (Done 2026-12-03 as D15, entry TR.STAR.) Add `fine_universal_star` and `fine_particular_star` to F24(b) and to the two targets' `source_form_variant`. The variant is then "refuted with TS.FULL or with Fine's (*) (p. 104); modelled without both (MK)". In F22, replace the COST sentence's "Fine 2010 p. 104 rejects that in his principle (*)" with the theorem.
-3. **R3.** In F27, cite `MV_F27_premises` as the certificate for `mutual_ground_exists` and `not_antisymmetric`, and `MI_F27_premises_classical` for the classical-world version, and state that the five modal clauses alone admit non-classical worlds (MV). Certify or drop the claim about `identity_or_strict_weak_collapse` (a two-element model is the candidate).
-4. **R4.** Add a limit to the registry header: Propositional Existence over an impredicative domain is built into the signature, so Fine's Russellian response (p. 104) has no entry.
-5. **R5.** Add a consequence line to BETA.GROUND's distinctness reading for packages without IRR.F.
-6. **R6.** In P.DONALDSON.SP's note, state the permutation (∨, ∀, λ in Donaldson's cycle; ∨, λ, ∀ in the registry's).
-7. **R7.** In P.FINE.UNIVERSAL's `source`, say that the package is the registry's form and that the source-form variant is Fine's.
-8. **R8.** In P.WILHELM.2021's note, replace "That symmetry is needed is not shown" with the derivation of symmetry from reflexivity and the usual Leibniz's law.
-9. **R9, R10.** Optional notes on EX.FULL for Fritz's (EQ) and on Fine's E(y).
+3. **R3.** (Done 2026-12-03, D16; models MO and MJ.) In F27, cite `MV_F27_premises` as the certificate for `mutual_ground_exists` and `not_antisymmetric`, and `MI_F27_premises_classical` for the classical-world version, and state that the five modal clauses alone admit non-classical worlds (MV). Certify or drop the claim about `identity_or_strict_weak_collapse` (a two-element model is the candidate).
+4. **R4.** (Done 2026-12-03, D16, as an extension of the existing signature note; see the correction under R4.) Add a limit to the registry header: Propositional Existence over an impredicative domain is built into the signature, so Fine's Russellian response (p. 104) has no entry.
+5. **R5.** (Done 2026-12-03, D16.) Add a consequence line to BETA.GROUND's distinctness reading for packages without IRR.F.
+6. **R6.** (Done 2026-12-03, D16.) In P.DONALDSON.SP's note, state the permutation (∨, ∀, λ in Donaldson's cycle; ∨, λ, ∀ in the registry's).
+7. **R7.** (Done 2026-12-03, D16.) In P.FINE.UNIVERSAL's `source`, say that the package is the registry's form and that the source-form variant is Fine's.
+8. **R8.** (Done 2026-12-03, D16.) In P.WILHELM.2021's note, replace "That symmetry is needed is not shown" with the derivation of symmetry from reflexivity and the usual Leibniz's law.
+9. **R9, R10.** (Done 2026-12-03, D16.) Optional notes on EX.FULL for Fritz's (EQ) and on Fine's E(y).
 
 ## 5. What this audit did not establish
 
 - Whether Korbmacher intended either translation. His text uses one predicate and does not address the question.
-- Whether F27's premises have a hyperintensional model with classical worlds. The classical-world model MI is intensional.
+- ~~Whether F27's premises have a hyperintensional model with classical worlds. The classical-world model MI is intensional.~~ Settled 2026-12-03: model MJ (R3 update).
 - Any claim about Woods 2018 against its text.
 - The page-level wording of Poggiolesi 2022 and of the Korbmacher 2015 slides, which I did not re-read.
 - That no other reconstruction contains an equivocation of R1's kind. I looked for one in each source where a single predicate or operator is translated by two registry symbols (Tr in Korbmacher; T in Fine, Krämer and Litland), and found it only in Korbmacher.
