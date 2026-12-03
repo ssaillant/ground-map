@@ -33,7 +33,8 @@ jobs:
         run: |
           python3 scripts/verify_models.py
           python3 scripts/summarize.py
-          git diff --exit-code docs/results.md results/models_verified.jsonl
+          python3 scripts/index.py
+          git diff --exit-code docs/results.md docs/index.md results/models_verified.jsonl
   tptp-mirror:
     # First-order cross-check of the puzzle refutations (docs/tptp-mirror.md). Not a required
     # check: prover timings vary between runners.

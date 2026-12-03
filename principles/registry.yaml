@@ -27,11 +27,13 @@
 # sort of sets, not bounded ground predicates) and updates the FIN.B3 note. Version
 # 0.9.8-draft records decision D13 (Korbmacher 2018b's truth predicate read uniformly as
 # the truth of the truth ascription) and adds the entry TR.STAR, Fine's principle (*)
-# (decision D15). Reviewer
+# (decision D15). Version
+# 0.9.9-draft changes no entry: it records decision D14 (criterion (d) for candidate
+# results; findings F9, F15, F22, F25, F26, F27 are candidates). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.8-draft
+registry_version: 0.9.9-draft
 date: 2026-12-03
 status: draft-for-review
 decisions:
@@ -208,6 +210,22 @@ decisions:
       - No target package changes. P.FINE.PARTICULAR is Fine's, Krämer's and Lovett's target and keeps FACT and EX.PART; its note's comparison with Korbmacher's factivity is qualified. P.KORBMACHER.APF keeps its package - it contains TS.FULL, under which T (tr (neg x)) and T (neg x) coincide, so APF read under D13 gives the same package.
       - The typed transcription (P.KORBMACHER.2018B.TYPED, F22, TS.T3) is unchanged. There Tr_1(x) asserted is T (tr x), as D13 requires; the higher predicates Tr_β, β ≥ 2, are played by T because the signature has one tr (reading on TS.T3). On truth-free x the two coincide by TS.TYPED (Lemma 3 at level 1, p. 210).
       - The source form of the falsity clause under D13 (APF with antecedent T (tr (neg x)), without TS.FULL) is not checked.
+  - id: D14
+    date: 2026-12-03
+    decided_by: Said Saillant (reviewer), decision card ("Add criterion (d) and list all six"), after naming F9, F15, F22, F25-F27 as candidate findings
+    implemented_in: 0.9.9-draft
+    question: how docs/results.md section 7 lists F9, F15, F22, F25, F26 and F27 as candidate results, given that only F9 met the criteria (a)-(c)
+    decision: >-
+      add criterion (d) - a new machine-checked result about published work: an
+      inconsistency or gap in a published result, the first model of a package whose
+      defender gave none, or a consequence of published principles not found in the
+      literature checked. Each candidate finding carries a block `candidate` with its
+      criterion, evidence, falsifiers and literature check, and section 7 is generated
+      from those blocks. F9 is listed under (b), the other five under (d).
+    choices_made_in_applying_it:
+      - The evidence, falsifiers and literature text of each block is condensed from the finding and from the model records (results/isabelle_models.jsonl, fields novelty and falsifiers); nothing new is claimed.
+      - The model notes of MV and MK, which say "not claimed", are kept; section 7 now prints them as evidence for the candidate findings F15 and F22, since what (d) counts there is the certificate, not the package.
+      - Candidate status does not change a finding's review status; all six remain pending review where they were.
   - id: D15
     date: 2026-12-03
     decided_by: Said Saillant (reviewer), decision card ("A - add (*) as an entry")
@@ -225,6 +243,10 @@ decisions:
       - P.FINE.PARTICULAR ("something is true") has no disjunction step, so TR.STAR gives no route there; its source_form_variant is unchanged.
       - TR.STAR is added to driver.py ENTRIES; the search was not rerun.
 changelog:
+  - version: 0.9.9-draft
+    date: 2026-12-03
+    changes:
+      - No entry, statement, target or theorem changed. Decision D14 recorded; blocks `candidate` added to findings F9, F15, F22, F25, F26, F27; docs/results.md section 7 lists them.
   - version: 0.9.8-draft
     date: 2026-12-03
     changes:
@@ -2969,6 +2991,12 @@ findings:
     consequence: "Under the present COMP entries the map classifies the puzzle packages correctly and cannot say what one puzzle needs beyond another: which principles Fine's particular arguments need that Krämer's does not, or whether typing truth blocks Fine's universal argument once f_em is not admissible. Both questions need comprehension entries weaker than C1, for example one per witness. SETTLED by a model - model MT (isabelle/Separation_Models.thy; MT_package, MT_N3, MT_N4, MT_not_TR_PART). In MT the admissible functions are f_id, f_tr and f_tem, and f_em is not admissible. BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F and ASYM.P hold together, with N1, N2, N3 instances for the DISJ, ALL and TR entries, an N4 pair and a four-step chain. TR.PART fails at the universal closure of f_tem, which is true and does not ground its own truth ascription. So typing the grounding of truth ascriptions blocks Fine's own route once f_em is not admissible, and the truth schema can stay unrestricted. In 0.3.1 MT's comprehension clause (C1 without f_em) was not a registry entry. Since 0.3.2 (D9) the result is a registry package with the witness entries W.ID, W.TR and W.TEM (finding F9). LIMITS - one model; its propositional functions are closures (a variable, a formula and an environment), not functions on propositions; the rank of a quantified proposition is fixed by whether its body is truth-free, which is a stipulation of the model; ranks have two tiers (ω + n); no EX, CONJ or NEG entry was checked."
     status: checked
   - id: F9
+    candidate:
+      criterion: (b)
+      decided: D14
+      evidence: "models MT and MU (isabelle/Separation_Models.thy - MT_package, MU_package, with their N3 and N4 lemmas), at N5"
+      falsifiers: "W.EM (fine_universal_sp_W); TR.PART or TR.FULL (fine_universal_W, something_true_trans_W, something_true_asym_W, fine_particular_props_W); W.ID with an unrestricted existential entry, EX.PART or EX.FULL (kramer_W); a source that defends this package"
+      literature: "not found in the sources read; not Korbmacher's typed solution (finding F23); unread sources that could anticipate it are listed in the finding"
     date: 2026-11-28
     claim: "With TR.TYPED in place of TR.PART, each of the three targets that involve truth is consistent: 'something is true' (P.FINE.PARTICULAR, in both versions), Fine's universal argument for propositions (P.FINE.UNIVERSAL) and his particular argument for propositions (P.FINE.PARTICULAR.PROPS). The truth schema stays unrestricted (TS.FULL), and so do the existential and universal entries (EX.FULL, ALL.INST). Two packages have models - [W.ID, W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F, ASYM.P] (model MT) and [W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, EX.FULL, EX.PART, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F, ASYM.P] (model MU). The three variants are sub-packages of the second."
     proof: "isabelle/Separation_Models.thy - MT_package, MT_W, MT_N3, MT_N4, MT_not_TR_PART; MU_package, MU_N3, MU_N4, MU_not_TR_PART. Both models have N1, N2, N3 instances for their DISJ, ALL, TR and (in MU) EX entries, an N4 pair and a four-step chain. A proposition is a truth value with a rank in one of two tiers; a truth ascription has the lowest rank of the upper tier; an existential or universal proposition has upper-tier rank exactly when its body is not truth-free; a truth grounds every truth of higher rank. In MU 'something is true' is grounded in its own truth ascription, which is one of its instances, and does not ground that ascription (MU_not_TR_PART)."
@@ -3147,6 +3175,12 @@ findings:
       vacuous quantification over it). The models of F15 do not use such presentations;
       woods_classical does not exclude them, which is why its last clause is conditional.
   - id: F15
+    candidate:
+      criterion: (d)
+      decided: D14
+      evidence: "model MV and its variants MV1-MV3 (isabelle/Woods_Models.thy - MV_package, MV_N3, MV_N3_more, MV_N4s), at N5; vacuity is tested in one world (decision D2), so the model does not show that Woods's modal principle is satisfied"
+      falsifiers: "IRR.F or ASYM.P added (the theorems *_W and *_W_asym); a model of these packages in the literature"
+      literature: "Woods proposes these packages and gives no model (woods2018); lovett2020 p. 2552 objects to Woods's solution on cases outside this signature; literature check limited to the project's sources"
     date: 2026-11-28
     status: checked; pending review (0.7.0-draft)
     claim: >-
@@ -3476,6 +3510,12 @@ findings:
       this argument, which runs through TR.NEG; the registry has no typed TR.NEG, so whether
       F9's strategy extends to falsity is open.
   - id: F22
+    candidate:
+      criterion: (d)
+      decided: D14
+      evidence: "model MK (isabelle/Korbmacher_Typed.thy - MK_package, MK_N3, MK_N4s), at N5"
+      falsifiers: "TS.FULL (TS_T3_not_FULL); W.ID (kramer_W); TR.PART (MK_fails); a consistency proof in the literature that covers full ground, propositional quantifiers and BETA.ID"
+      literature: "Korbmacher proves consistency for his first-order partial-ground theory (korbmacher2018b Cor. 3, p. 213); that proof does not cover this package"
     date: 2026-11-28
     status: checked; pending review (0.8.0-draft, D10)
     claim: >-
@@ -3561,6 +3601,12 @@ findings:
       are not truth-free are untrue. NOVELTY - (a) not claimed, it is Donaldson's
       argument in transcription; (b) not claimed, an observation about the encoding.
   - id: F25
+    candidate:
+      criterion: (d)
+      decided: D14
+      evidence: "isabelle/Korbmacher_Lemma3.thy - korbmacher_lemma3_APDF, korbmacher_lemma3_RP11 (instance level); the page readings are by hand"
+      falsifiers: "a reading of the printed statements (pp. 203-210) under which one of the instances used is not a theorem or axiom of PGA_2; a published correction"
+      literature: "no published correction found (one web search, 2026-11-28; not conclusive)"
     date: 2026-11-28
     status: checked (instance level); the reading of the page is by hand; pending review (0.9.1-draft)
     claim: >-
@@ -3614,6 +3660,12 @@ findings:
       ch. 2 (not read), or the author.
 
   - id: F26
+    candidate:
+      criterion: (d)
+      decided: D14
+      evidence: "isabelle/Poggiolesi_Checks.thy - poggiolesi_full_identity"
+      falsifiers: "reading identity without congruence for single negation, as Poggiolesi's own reformulation does (poggiolesi_conditions_consistent); a reply in the literature that makes the point"
+      literature: "not found in poggiolesi2022 and wilhelm2021; litland2022 at summary level only; no reply to Poggiolesi found (2026-11-27); a fuller search is open"
     date: 2026-11-28
     status: checked; pending review (0.9.2-draft)
     claim: >-
@@ -3646,6 +3698,12 @@ findings:
       literature check of 2026-11-27 found no reply to Poggiolesi. A fuller search is open.
 
   - id: F27
+    candidate:
+      criterion: (d)
+      decided: D14
+      evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
+      falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
+      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available)"
     date: 2026-11-28
     status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft)
     claim: >-
