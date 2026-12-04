@@ -28,3 +28,4 @@ session Ground_Map_Checks = HOL +
     F27_Reconstructions
     Antisymmetry_Collapse
     Audit_Reconstructions
+    Audit_Followups
