@@ -32,12 +32,13 @@
 # results; findings F9, F15, F22, F25, F26, F27 are candidates). Version 0.9.10-draft
 # changes no entry statement, target package or verdict: it records decision D16 (the
 # note fixes of the reconstruction audit, findings R3-R10) and the checks in
-# isabelle/Audit_Followups.thy. Reviewer
+# isabelle/Audit_Followups.thy. Version 0.9.11-draft changes no entry: it records
+# decision D17 (model MG, through finding F5, is a candidate under (d); MW is not). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.10-draft
-date: 2026-12-03
+registry_version: 0.9.11-draft
+date: 2026-12-04
 status: draft-for-review
 decisions:
   # Reviewer decisions, recorded with the version that implements them.
@@ -261,7 +262,23 @@ decisions:
       - R4 - the signature notes have stated since 0.1 that Propositional Existence holds trivially and that Fine's predicativism cannot be represented. The audit missed that note. The fix therefore extends that note (impredicativity, Krämer's notational-variant remark) and cross-references it from the two Fine targets, rather than adding a new limit.
       - R10 - ALL.PART's source note already says that E(y) is trivial here; it now says why and records Fine's p. 101 remark.
       - Version 0.9.10-draft, because 0.9.9-draft and D14 were used by pull request 22.
+  - id: D17
+    date: 2026-12-04
+    decided_by: Said Saillant (reviewer), "agree" (2026-12-04) to the recommendation of 2026-12-03 - leave MW unlisted, since F15 carries Woods's position with the stronger model MV; list MG under (d) only after a literature check for an existing consistency proof of Krämer's restriction
+    implemented_in: 0.9.11-draft
+    question: whether the models MW and MG are candidate results under criterion (d) (decision D14)
+    decision: >-
+      MW is not listed. MG is listed through finding F5, the finding it certifies, because the
+      literature check found no consistency proof or model of Krämer's restriction of existential
+      grounding (search recorded in F5's block `candidate`).
+    choices_made_in_applying_it:
+      - The literature check was a targeted text search of the project's sources and uploads plus two web searches, not a full reading; the block says so.
+      - MG's note in results/isabelle_models.jsonl ("Not new as a proposal ... was not checked") is left as written; section 7 prints it as evidence for F5.
 changelog:
+  - version: 0.9.11-draft
+    date: 2026-12-04
+    changes:
+      - No entry, statement, target or theorem changed. Decision D17 recorded; block `candidate` added to finding F5 (model MG, criterion (d)).
   - version: 0.9.10-draft
     date: 2026-12-03
     changes:
@@ -3026,6 +3043,12 @@ findings:
     status: checked
 
   - id: F5
+    candidate:
+      criterion: (d)
+      decided: D17
+      evidence: "model MG (isabelle/Restricted_Models.thy - MG_package, MG_N3, MG_N4, MG_N4s), at N5: Krämer's restriction of existential grounding to instances free of sentential quantifiers (EX.PRED) and its level-hierarchy variant (EX.LEV), with typed truth (TS.TYPED, TR.TYPED), classical truth, IRR.F, ASYM.P, TRANS.P, BETA.ID and C1. LIMITS - one finite model; comprehension is C1, so the quantifiers range over the four named witnesses only; no ALL, DISJ, CONJ or NEG grounding entry"
+      falsifiers: "adding EX.PART or EX.FULL (kramer_package); a comprehension level above C1 or a further grounding entry under which the restricted package is refuted; a consistency proof or model of the restriction in the literature"
+      literature: "targeted search, 2026-12-04, of the project's sources and uploads, not a full reading: kramer2013 (section 'Can we give reasons to reject (X)') suggests the restriction and gives no model; fine2010 pp. 108-110 names the predicativist option and gives fixed-point models only for the impredicativist options (chart p. 115); donaldson_arith appendix pp. 26-27 sketches a levelled version and says 'the reader can easily check that these new rules block the derivation of cycles', without a proof or model; korbmacher2018b proves consistency of a typed-truth theory of partial ground (first-order, predicational), not of a restriction on existential grounding over sentential quantifiers; kramer2020 (section on typing) says the extension to sentential quantification is unproblematic, without proof; lovett2020 p. 2551 mentions ramified type theory for higher-order quantification, without a model. Two web searches found nothing further"
     date: 2026-11-27
     claim: "Under registry 0.2.x the restricted entries EX.PRED, TS.TYPED and TR.TYPED were equivalent to EX.FULL, TS.FULL and TR.FULL, and EX.LEV gave EX.FULL for every admissible lam-term. Under 0.3.0, where they quantify over closed formulas, all four are strictly weaker: a classical finite model satisfies the four together and fails the three unrestricted entries."
     proof: "isabelle/Audit_Checks.thy for the collapse of the 0.2.x definitions, kept there as copies (EX_PRED_v021_iff_FULL, TS_TYPED_v021_iff_FULL, TR_TYPED_v021_iff_FULL, EX_LEV_v021_FULL, kramer_not_blocked_v021). isabelle/Restricted_Models.thy for the separation (MG_package, MG_N3, MG_N4). MG has ten propositions, a truth value paired with one of five ranks, and every function on them as a propositional function; a truth grounds each truth of higher rank. It satisfies FACT, LAM.T, LAM.ENV, C1, BETA.ID, CL.PROP, CL.QUANT, TS.TYPED, TR.TYPED, EX.PRED, EX.LEV, IRR.F, ASYM.P and TRANS.P, with N1, N2, N3 instances for the EX and TR entries, one N4 pair (p and its double negation) and a four-step chain."
