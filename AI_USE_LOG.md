@@ -938,7 +938,7 @@ AI-use disclosure. One entry per working session.
   inside q (stated as an inference); that down_pvac needs amalgamation (no countermodel).
 - Human review: pending.
 
-## 2026-12-05 - Finding F27: Woods's uniform substitution, and decision D19 (registry 0.9.17-draft)
+## 2026-12-05 - Finding F27: Woods's uniform substitution, decision D19, and Torza 2020 (registry 0.9.17-draft)
 
 - Tool: Claude Code (cloud session). Model: to be filled in by the reviewer.
 - Prompt (reviewer, 2026-12-05, on the two questions put to him with the check of 0.9.14):
@@ -963,6 +963,12 @@ AI-use disclosure. One entry per working session.
   isabelle/Vacuity_Antisymmetry.thy.
 - Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
   verify_models.py, summarize.py, index.py and fidelity_dossier.py regenerated.
+- Also in this version, at the reviewer's request through the project chat (he supplied the
+  article): Torza 2020, "Ground and modality", read in full and recorded as the tenth
+  literature pass of F27. The whole text was read from a text extraction; page images were
+  checked for the symbols on pp. 564-573 and 580-583; pp. 574-579 were read as text only.
+  The modal classification of the cycle on p. 581 is the model's inference, not Torza's,
+  and is not machine-checked. The article is not open access and is not committed.
 - Not checked: occurrences that are only embedded (Woods p. 640 counts them); simultaneous
   substitution (Woods fn. 29); whether up_pvac_cut has a general analogue on the uniform
   reading (it holds in LU for q without E inside); the models are of the lean signature.

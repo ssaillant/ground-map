@@ -331,6 +331,7 @@ changelog:
     changes:
       - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Decision D19 recorded.
       - F27 proof - the LIMITS of the part RESTRICTED ANTISYMMETRY restated with the scope of substitution by membership; new part UNIFORM SUBSTITUTION from the new theory isabelle/Vacuity_Uniform.thy (locale vsub; agree, udown_vac, udown_pvac, uup_vac_cut, usecond_circle, uboth_identifies, uboth_psi_collapse, embedded_defeats; lean models LU and LW; LR_uniform, LT_uniform). F27 readings - the point on vacuity records D19 and the scope. F27 consequence - way out (3) qualified ("with PSI"), the second circle stated as a conditional result with the reviewer's proof, the assumption mINT of up_pvac_cut stated.
+      - F27 literature - tenth pass, torza2020 read in full from the article supplied by the reviewer (the first open check since the seventh pass); bibliography entry updated. Not an antecedent of the direct derivation or of the collapse; p. 581 has a three-member cycle which, on an inference of this project, has a necessary and a contingent member.
       - The inference recorded in 0.9.14 as not checked (with E inside q, E need not be vacuous in E, q < E ∧ q even with Cut) is now checked, in a stronger form due to the reviewer (by factivity, for q = □E → r).
   - version: 0.9.14-draft
     date: 2026-12-05
@@ -3905,7 +3906,7 @@ findings:
       decided: D14
       evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
       falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
-      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule pattern; no antecedent found for the mixed modal status or the collapse"
+      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 read in full 0.9.17 (tenth pass - a different inconsistency of the existential rule with modality; not an antecedent); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule pattern; no antecedent found for the mixed modal status or the collapse; 0.9.17 - torza2020 p. 581 displays a three-member cycle which on this project''s inference has a necessary and a contingent member, unremarked by its author and used against a rule he rejects"
       fidelity: "D18 (2026-12-05) - faithful; readings and literature extended (existence premise; fine2012a p. 59; woods2018 fn. 4, p. 633, Objection 3)"
     date: 2026-11-28
     status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft)
@@ -4397,7 +4398,8 @@ findings:
       modal difference, and antisymmetry is not named. INFERENCE, flagged - it is a second
       case, besides correia2014, in which the ∃ and ∧ rules jointly close a circle. Leads
       located 2026-11-30 in the ontology.co annotated bibliography supplied by the reviewer,
-      known only from its abstracts and NOT READ - Torza 2020 "Ground and modality"
+      known only from its abstracts and NOT READ (Torza 2020 has since been read in full, see
+      TENTH PASS) - Torza 2020 "Ground and modality"
       (Inquiry 63, pp. 563-585; abstract - a subset of the logical postulates of ground "is
       incompatible with a minimal characterization of metaphysical modality"; the closest
       lead); Zanetti 2021 "Grounding and auto-abstraction" (Synthese 198, pp. 10187-10205;
@@ -4472,7 +4474,7 @@ findings:
       distinct relata of different modal status. VERDICT ON THE SEVENTH PASS - checked; no
       published antecedent of F27's direct two-rule derivation, its modal difference or the
       antisymmetry corollary. torza2020 remains NOT READ (no full text available) and is the
-      first open check.
+      first open check (CLOSED 0.9.17 by the TENTH PASS).
       WHAT WOULD FALSIFY A NOVELTY CLAIM - the E, E ∧ q circle, or any mutual
       partial ground between a necessary and a contingent truth derived from the logical
       introduction rules, with the remark that antisymmetry or identification then fails, in
@@ -4527,6 +4529,60 @@ findings:
       applies to fn. 4 without translation; ∃p p is "trivially necessitated by anything"
       (p. 636), so Woods agrees that E is necessary. The restricted antisymmetries that his
       vacuity suggests are checked in isabelle/Vacuity_Antisymmetry.thy (see proof).
+      TENTH PASS 2026-12-05 - torza2020 read in full from the published article supplied by
+      the reviewer (sources/Torza-2020-Ground-and-modality-Inquiry.pdf, pp. 563-585; the
+      whole text read from the extraction, page images checked for the symbols on
+      pp. 564-573 and 580-583; pp. 574-579, on parsimony, naturalness and functorese, read as
+      text only). This was the first open check since the seventh pass. Quotation is kept
+      to one short phrase because the article is not open access; the rest is paraphrase
+      with pages. WHAT IT HAS - (a) a reductio (p. 565) - the objectual existential rule
+      (from Pa, the fact that Pa fully grounds the fact that something is P), R-factivity
+      (if necessarily Γ grounds the fact that p, then necessarily p), Contingentism (it is
+      not necessary that everything is necessarily something) and the normality of
+      metaphysical modality are jointly inconsistent; the proof necessitates the instance
+      of the rule at a = a and applies R-factivity. Fine's related argument from
+      necessitarianism is restated on pp. 565-566 (fine2012a p. 59, already in the reading
+      on the existence premise). Torza's remedy is negative free logic with predicate
+      abstraction (sect. 3); sects. 4-5 reject revisions of the rule - Fine's existence
+      premise (pp. 570-580), a premise that a has some existence-entailing property
+      (pp. 580-581), a totality premise (p. 581), strict partial ground without full ground
+      (pp. 582-583). (b) Reflexive ground obtained from revised rules and used against them
+      by irreflexivity - p. 570 (the existence premise with existence analysed by the
+      quantifier), p. 573 with fn. 8 (a second-order existential rule; kramer2013 p. 88 is
+      cited for the impredicativity), and p. 581. (c) The derivation on p. 581 displays
+      three claims - S ≺ U; U together with another fact ≺ X; and X together with the fact
+      that a = a fully grounds S - where S is the fact that a is something, U the fact that
+      everything Q is something, and X the second-order premise of the revised rule. Torza
+      concludes S ≺ S by the transitivity of partial ground, "against the irreflexivity of
+      partial ground". INFERENCE, this project's and not in Torza - U is a theorem of free
+      logic with quantifiers over each world's domain, so it is necessary given Normality,
+      while S is contingent for a contingent a given Contingentism; so the displayed lines,
+      with the one use of transitivity that Torza makes, give mutual partial ground between
+      a contingent fact and a necessary one. Torza does not classify the members modally,
+      does not speak of mutual ground, and takes the cycle as a refutation of the revised
+      rule. Not machine-checked; the second-order ground rules he relies on are not stated.
+      NOT FOUND - the word antisymmetry or any principle identifying mutual grounders (the
+      related terms are irreflexivity, pp. 570, 571, 573 and 581, and one remark that
+      grounding is asymmetric, p. 577); a conjunction rule used with the existential rule to
+      close a circle; propositional quantification (quantification is first-order, with
+      second-order variables in sects. 4-5); the pair E, E ∧ q; any consequence that every
+      truth is necessary - the modal conclusion of the reductio is necessitism about
+      objects. woods2018 is cited once (fn. 4, p. 571), for the challenge to irreflexivity;
+      nothing is said of Woods's fn. 4 or of vacuity. VERDICT - torza2020 is not an
+      antecedent of F27's direct two-rule derivation or of the collapse under antisymmetry.
+      For the mixed modal status it is a further near case, of the kind recorded for
+      Fine's fn. 15 and for the Donaldson and Zanetti reconstructions - a circle with a
+      contingent and a necessary member that follows from displayed lines, under a rule its
+      author rejects, with the modal difference unremarked. It supports the earlier
+      verdict that a claim to the first mixed-modality circle is not defensible. JUDGMENT -
+      it is the nearest published work on the existential rule and contingency and should
+      be cited and distinguished. ALSO - Torza defines partial ground as belonging to some
+      full ground (p. 564), calls it partial strict ground and separates it from Fine's
+      strict partial ground (p. 582, citing fine2012a p. 53) - the registry's PG and the
+      distinction of the reading "which partial ground". INFERENCE, not checked - his
+      remedy does not reach F27 as it stands, since F27's quantifier is sentential and E is
+      necessary; it would only if propositions exist contingently (the reading "existence
+      premise").
 
 # ---------------------------------------------------------------------------
 # Bibliography and access status
@@ -4739,8 +4795,8 @@ bibliography:
     relevance: 'candidate P.MELAMEDOFF'
   torza2020:
     cite: "Torza, A. (2020). Ground and Modality. Inquiry 63(6): 563-585. doi:10.1080/0020174X.2020.1758769"
-    read: 'NOT READ - abstract only (ontology.co bibliography, reviewer''s note); no full text available to the project'
-    relevance: 'abstract - some logical postulates of ground incompatible with a minimal characterization of metaphysical modality; first open F27 check'
+    read: 'published article supplied by the reviewer 2026-12-05 (sources/Torza-2020-Ground-and-modality-Inquiry.pdf, pp. 563-585); read in full for F27 (2026-12-05) - whole text from the extraction, page images checked for symbols on pp. 564-573 and 580-583'
+    relevance: 'F27 literature, tenth pass - the existential rule, R-factivity, Contingentism and normality are inconsistent (p. 565); p. 581 has a three-member cycle of partial ground; not an antecedent of F27; partial ground defined as PG (p. 564, p. 582)'
   correia2017:
     cite: "Correia, F. (2017). An Impure Logic of Representational Grounding. Journal of Philosophical Logic 46(5): 507-538. doi:10.1007/s10992-016-9409-7"
     read: 'author manuscript supplied by the reviewer 2026-11-29 (31 pp., own pagination; sources/Correia-2017-Impure-logic-of-representational-grounding-JPL-author-ms.pdf); read in full for F27 (2026-11-29); journal pages not checked'

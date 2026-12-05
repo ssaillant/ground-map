@@ -26,179 +26,179 @@ Rank orders a family by strength as a label only; the implications actually used
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`IRR.W`](../principles/registry.yaml#L803) | 1 | Substantive irreflexivity (Woods) | `G Γ c ∧ c ∈ Γ ⟶ vacW c Γ c` |
-| [`IRR.F`](../principles/registry.yaml#L843) | 2 | Irreflexivity (no proposition partially grounds itself) | `G Γ c ⟶ c ∉ Γ` |
-| [`IRR.MEM`](../principles/registry.yaml#L883) | 1 | Membership irreflexivity (control, not a source principle) | `vacM Γ a c ≡ a ∈ Γ ∧ (∀b. T b ⟶ G (insert b (Γ - {a})) c)` |
+| [`IRR.W`](../principles/registry.yaml#L804) | 1 | Substantive irreflexivity (Woods) | `G Γ c ∧ c ∈ Γ ⟶ vacW c Γ c` |
+| [`IRR.F`](../principles/registry.yaml#L844) | 2 | Irreflexivity (no proposition partially grounds itself) | `G Γ c ⟶ c ∉ Γ` |
+| [`IRR.MEM`](../principles/registry.yaml#L884) | 1 | Membership irreflexivity (control, not a source principle) | `vacM Γ a c ≡ a ∈ Γ ∧ (∀b. T b ⟶ G (insert b (Γ - {a})) c)` |
 
 ### ASYM: Asymmetry of partial ground
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`ASYM.ANTI`](../principles/registry.yaml#L903) | 1 | Antisymmetry | `PG p q ∧ PG q p ⟶ p = q` |
-| [`ASYM.P`](../principles/registry.yaml#L919) | 2 | Asymmetry | `PG p q ⟶ ¬ PG q p` |
+| [`ASYM.ANTI`](../principles/registry.yaml#L904) | 1 | Antisymmetry | `PG p q ∧ PG q p ⟶ p = q` |
+| [`ASYM.P`](../principles/registry.yaml#L920) | 2 | Asymmetry | `PG p q ⟶ ¬ PG q p` |
 
 ### TRANS: Transitivity and Cut
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`TRANS.P`](../principles/registry.yaml#L941) | 1 | Transitivity of partial ground | `PG p q ∧ PG q r ⟶ PG p r` |
-| [`TRANS.CUT`](../principles/registry.yaml#L972) | 2 | Cut for strict full ground (mediacy) | `G Γ q ∧ Δ ⊆ Γ ∧ (∀p∈Δ. G (H p) p) ⟶ G ((Γ - Δ) ∪ (⋃p∈Δ. H p)) q` |
+| [`TRANS.P`](../principles/registry.yaml#L942) | 1 | Transitivity of partial ground | `PG p q ∧ PG q r ⟶ PG p r` |
+| [`TRANS.CUT`](../principles/registry.yaml#L973) | 2 | Cut for strict full ground (mediacy) | `G Γ q ∧ Δ ⊆ Γ ∧ (∀p∈Δ. G (H p) p) ⟶ G ((Γ - Δ) ∪ (⋃p∈Δ. H p)) q` |
 
 ### AMALG: Amalgamation
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`AMALG.FIN`](../principles/registry.yaml#L1007) | 1 | Binary amalgamation | `G Γ p ∧ G Δ p ⟶ G (Γ ∪ Δ) p` |
-| [`AMALG.INF`](../principles/registry.yaml#L1041) | 2 | Infinitary amalgamation | `F ≠ {} ∧ (∀Γ∈F. G Γ p) ⟶ G (⋃F) p` |
+| [`AMALG.FIN`](../principles/registry.yaml#L1008) | 1 | Binary amalgamation | `G Γ p ∧ G Δ p ⟶ G (Γ ∪ Δ) p` |
+| [`AMALG.INF`](../principles/registry.yaml#L1042) | 2 | Infinitary amalgamation | `F ≠ {} ∧ (∀Γ∈F. G Γ p) ⟶ G (⋃F) p` |
 
 ### CL: Classical behaviour of truth
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`CL.PROP`](../principles/registry.yaml#L1062) | 1 | Classical truth for the connectives | `T (neg p) ⟷ ¬ T p` |
-| [`CL.QUANT`](../principles/registry.yaml#L1075) | 2 | Classical truth for quantifiers and infinitary conjunction | `T (ex f) ⟷ (∃a. T (app f a))` |
+| [`CL.PROP`](../principles/registry.yaml#L1063) | 1 | Classical truth for the connectives | `T (neg p) ⟷ ¬ T p` |
+| [`CL.QUANT`](../principles/registry.yaml#L1076) | 2 | Classical truth for quantifiers and infinitary conjunction | `T (ex f) ⟷ (∃a. T (app f a))` |
 
 ### SK: Strong Kleene truth (gaps, no gluts)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`SK.PROP`](../principles/registry.yaml#L1116) | 1 | Strong Kleene clauses for the connectives | `¬ (T p ∧ T (neg p))` |
-| [`SK.QUANT`](../principles/registry.yaml#L1142) | 2 | Strong Kleene clauses for the propositional quantifiers | `T (exq f) ⟷ (∃a. T (app f a)) T (neg (exq f)) ⟷ (∀a. T (neg (app f a)))` |
+| [`SK.PROP`](../principles/registry.yaml#L1117) | 1 | Strong Kleene clauses for the connectives | `¬ (T p ∧ T (neg p))` |
+| [`SK.QUANT`](../principles/registry.yaml#L1143) | 2 | Strong Kleene clauses for the propositional quantifiers | `T (exq f) ⟷ (∃a. T (app f a)) T (neg (exq f)) ⟷ (∀a. T (neg (app f a)))` |
 
 ### TS: Truth schema and transparency for tr
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`TS.TYPED`](../principles/registry.yaml#L1172) | 1 | Typed truth schema | `tfree a ∧ fv a = {} ⟶ (T (tr (den v a)) ⟷ T (den v a))` |
-| [`TS.T3`](../principles/registry.yaml#L1221) | standalone | Korbmacher's typing restriction (truth ascriptions to semantic propositions are untrue) | `¬ tfree a ∧ fv a = {} ⟶ ¬ T (tr (den v a))` |
-| [`TS.FULL`](../principles/registry.yaml#L1251) | 2 | Truth schema | `T (tr p) ⟷ T p` |
-| [`TS.KF`](../principles/registry.yaml#L1272) | 3 | Two-sided truth schema (Kripke-Feferman) | `(T (tr p) ⟷ T p) ∧ (T (neg (tr p)) ⟷ T (neg p))` |
-| [`TS.ID`](../principles/registry.yaml#L1288) | 4 | Transparency (tr p = p) | `tr p = p` |
+| [`TS.TYPED`](../principles/registry.yaml#L1173) | 1 | Typed truth schema | `tfree a ∧ fv a = {} ⟶ (T (tr (den v a)) ⟷ T (den v a))` |
+| [`TS.T3`](../principles/registry.yaml#L1222) | standalone | Korbmacher's typing restriction (truth ascriptions to semantic propositions are untrue) | `¬ tfree a ∧ fv a = {} ⟶ ¬ T (tr (den v a))` |
+| [`TS.FULL`](../principles/registry.yaml#L1252) | 2 | Truth schema | `T (tr p) ⟷ T p` |
+| [`TS.KF`](../principles/registry.yaml#L1273) | 3 | Two-sided truth schema (Kripke-Feferman) | `(T (tr p) ⟷ T p) ∧ (T (neg (tr p)) ⟷ T (neg p))` |
+| [`TS.ID`](../principles/registry.yaml#L1289) | 4 | Transparency (tr p = p) | `tr p = p` |
 
 ### ID: Identities between propositions (Boolean)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`ID.AC`](../principles/registry.yaml#L1305) | 1 | Associativity, commutativity, idempotence | `conj p q = conj q p disj p q = disj q p` |
-| [`ID.DN`](../principles/registry.yaml#L1328) | 2 | Double negation identity | `neg (neg p) = p` |
+| [`ID.AC`](../principles/registry.yaml#L1306) | 1 | Associativity, commutativity, idempotence | `conj p q = conj q p disj p q = disj q p` |
+| [`ID.DN`](../principles/registry.yaml#L1329) | 2 | Double negation identity | `neg (neg p) = p` |
 
 ### CONJ: Conjunction (binary and infinitary)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`CONJ.BIN`](../principles/registry.yaml#L1345) | 1 | Binary conjunction introduction | `T p ∧ T q ⟶ G {p, q} (conj p q)` |
-| [`CONJ.INF`](../principles/registry.yaml#L1370) | 2 | Infinitary conjunction introduction | `sat f ≠ {} ∧ (∀q∈sat f. T q) ⟶ G (sat f) (bigconj f)` |
-| [`CONJ.GRAIN`](../principles/registry.yaml#L1398) | 3 | Grain of true conjunctions (stipulated; control for IMM.CONJ since D1) | `T (conj p q) ∧ conj p q = conj p' q' ⟶ {p, q} = {p', q'}` |
+| [`CONJ.BIN`](../principles/registry.yaml#L1346) | 1 | Binary conjunction introduction | `T p ∧ T q ⟶ G {p, q} (conj p q)` |
+| [`CONJ.INF`](../principles/registry.yaml#L1371) | 2 | Infinitary conjunction introduction | `sat f ≠ {} ∧ (∀q∈sat f. T q) ⟶ G (sat f) (bigconj f)` |
+| [`CONJ.GRAIN`](../principles/registry.yaml#L1399) | 3 | Grain of true conjunctions (stipulated; control for IMM.CONJ since D1) | `T (conj p q) ∧ conj p q = conj p' q' ⟶ {p, q} = {p', q'}` |
 
 ### DISJ: Disjunction
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`DISJ.ONE`](../principles/registry.yaml#L1433) | 1 | Each true disjunct grounds the disjunction | `T p ⟶ G {p} (disj p q)` |
-| [`DISJ.BOTH`](../principles/registry.yaml#L1468) | 2 | Both true disjuncts jointly ground the disjunction | `T p ∧ T q ⟶ G {p, q} (disj p q)` |
-| [`DISJ.WEAK`](../principles/registry.yaml#L1488) | 0 | Weak disjunctive grounding (some true disjunct grounds) | `T (disj p q) ⟶ PG p (disj p q) ∨ PG q (disj p q)` |
-| [`DISJ.PART`](../principles/registry.yaml#L1509) | 0 | Each true disjunct partially grounds the disjunction | `T p ⟶ PG p (disj p q)` |
+| [`DISJ.ONE`](../principles/registry.yaml#L1434) | 1 | Each true disjunct grounds the disjunction | `T p ⟶ G {p} (disj p q)` |
+| [`DISJ.BOTH`](../principles/registry.yaml#L1469) | 2 | Both true disjuncts jointly ground the disjunction | `T p ∧ T q ⟶ G {p, q} (disj p q)` |
+| [`DISJ.WEAK`](../principles/registry.yaml#L1489) | 0 | Weak disjunctive grounding (some true disjunct grounds) | `T (disj p q) ⟶ PG p (disj p q) ∨ PG q (disj p q)` |
+| [`DISJ.PART`](../principles/registry.yaml#L1510) | 0 | Each true disjunct partially grounds the disjunction | `T p ⟶ PG p (disj p q)` |
 
 ### NEG: Negation
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`NEG.DN`](../principles/registry.yaml#L1538) | 1 | Double negation | `T p ⟶ G {p} (neg (neg p))` |
-| [`NEG.DM`](../principles/registry.yaml#L1563) | 2 | Negated conjunction and disjunction | `T (neg p) ⟶ G {neg p} (neg (conj p q))` |
-| [`NEG.ALL`](../principles/registry.yaml#L1586) | 3 | Negated universal | `adm f ∧ T (neg (app f a)) ⟶ G {neg (app f a)} (neg (all f))` |
+| [`NEG.DN`](../principles/registry.yaml#L1539) | 1 | Double negation | `T p ⟶ G {p} (neg (neg p))` |
+| [`NEG.DM`](../principles/registry.yaml#L1564) | 2 | Negated conjunction and disjunction | `T (neg p) ⟶ G {neg p} (neg (conj p q))` |
+| [`NEG.ALL`](../principles/registry.yaml#L1587) | 3 | Negated universal | `adm f ∧ T (neg (app f a)) ⟶ G {neg (app f a)} (neg (all f))` |
 
 ### EX: Existential grounding
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`EX.PRED`](../principles/registry.yaml#L1622) | 1 | Predicative existential grounding (instance free of quantifiers) | `lvl a = 0 ∧ fv a = {} ∧ T (app f (den w a)) ⟶ G {app f (den w a)} (ex f)` |
-| [`EX.LEV`](../principles/registry.yaml#L1649) | 2 | Level-restricted existential grounding | `lvl a < lvl (Ex x b) ∧ fv a = {} ∧ T (app (lam x b v) (den w a))` |
-| [`EX.FULL`](../principles/registry.yaml#L1673) | 3 | Existential grounding (unrestricted) | `T (app f a) ⟶ G {app f a} (ex f)` |
-| [`EX.WEAK`](../principles/registry.yaml#L1712) | 0 | Weak existential grounding (some instance grounds) | `T (ex f) ⟶ (∃a. PG (app f a) (ex f))` |
-| [`EX.PART`](../principles/registry.yaml#L1733) | 0 | Existential grounding (partial, unrestricted) | `T (app f a) ⟶ PG (app f a) (ex f)` |
+| [`EX.PRED`](../principles/registry.yaml#L1623) | 1 | Predicative existential grounding (instance free of quantifiers) | `lvl a = 0 ∧ fv a = {} ∧ T (app f (den w a)) ⟶ G {app f (den w a)} (ex f)` |
+| [`EX.LEV`](../principles/registry.yaml#L1650) | 2 | Level-restricted existential grounding | `lvl a < lvl (Ex x b) ∧ fv a = {} ∧ T (app (lam x b v) (den w a))` |
+| [`EX.FULL`](../principles/registry.yaml#L1674) | 3 | Existential grounding (unrestricted) | `T (app f a) ⟶ G {app f a} (ex f)` |
+| [`EX.WEAK`](../principles/registry.yaml#L1713) | 0 | Weak existential grounding (some instance grounds) | `T (ex f) ⟶ (∃a. PG (app f a) (ex f))` |
+| [`EX.PART`](../principles/registry.yaml#L1734) | 0 | Existential grounding (partial, unrestricted) | `T (app f a) ⟶ PG (app f a) (ex f)` |
 
 ### ALL: Universal grounding
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`ALL.PART`](../principles/registry.yaml#L1762) | 0 | Each instance partially grounds the universal truth | `(∀b. T (app f b)) ⟶ PG (app f a) (all f)` |
-| [`ALL.INST`](../principles/registry.yaml#L1784) |  | Instances alone | `(∀a. T (app f a)) ⟶ G (inst f) (all f)` |
-| [`ALL.TOT`](../principles/registry.yaml#L1809) |  | Instances plus a totality fact | `(∀a. T (app f a)) ⟶ T (tot f) ∧ G (insert (tot f) (inst f)) (all f)` |
+| [`ALL.PART`](../principles/registry.yaml#L1763) | 0 | Each instance partially grounds the universal truth | `(∀b. T (app f b)) ⟶ PG (app f a) (all f)` |
+| [`ALL.INST`](../principles/registry.yaml#L1785) |  | Instances alone | `(∀a. T (app f a)) ⟶ G (inst f) (all f)` |
+| [`ALL.TOT`](../principles/registry.yaml#L1810) |  | Instances plus a totality fact | `(∀a. T (app f a)) ⟶ T (tot f) ∧ G (insert (tot f) (inst f)) (all f)` |
 
 ### TR: Grounding of truth ascriptions (Aristotelian principle)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`TR.TYPED`](../principles/registry.yaml#L1838) | 1 | Typed Aristotelian principle | `tfree a ∧ fv a = {} ∧ T (den v a) ⟶ G {den v a} (tr (den v a))` |
-| [`TR.FULL`](../principles/registry.yaml#L1868) | 2 | Aristotelian principle | `T p ⟶ G {p} (tr p)` |
-| [`TR.NEG`](../principles/registry.yaml#L1893) | 3 | Aristotelian principle with the falsity clause | `T (neg p) ⟶ G {neg p} (neg (tr p))` |
-| [`TR.PART`](../principles/registry.yaml#L1913) | 0 | Propositional grounding (partial) | `T p ⟶ PG p (tr p)` |
-| [`TR.PART.A`](../principles/registry.yaml#L1941) | standalone | Propositional grounding (partial), with the sources' antecedent | `T (tr p) ⟶ PG p (tr p)` |
-| [`TR.STAR`](../principles/registry.yaml#L1972) | standalone | Fine's (*) - the untruth of the truth ascription does not help ground the proposition | `¬ PG (neg (tr p)) p` |
+| [`TR.TYPED`](../principles/registry.yaml#L1839) | 1 | Typed Aristotelian principle | `tfree a ∧ fv a = {} ∧ T (den v a) ⟶ G {den v a} (tr (den v a))` |
+| [`TR.FULL`](../principles/registry.yaml#L1869) | 2 | Aristotelian principle | `T p ⟶ G {p} (tr p)` |
+| [`TR.NEG`](../principles/registry.yaml#L1894) | 3 | Aristotelian principle with the falsity clause | `T (neg p) ⟶ G {neg p} (neg (tr p))` |
+| [`TR.PART`](../principles/registry.yaml#L1914) | 0 | Propositional grounding (partial) | `T p ⟶ PG p (tr p)` |
+| [`TR.PART.A`](../principles/registry.yaml#L1942) | standalone | Propositional grounding (partial), with the sources' antecedent | `T (tr p) ⟶ PG p (tr p)` |
+| [`TR.STAR`](../principles/registry.yaml#L1973) | standalone | Fine's (*) - the untruth of the truth ascription does not help ground the proposition | `¬ PG (neg (tr p)) p` |
 
 ### EMPTY: Empty grounds (zero-grounding)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`EMPTY.NONE`](../principles/registry.yaml#L1999) |  | No zero-grounding | `¬ G {} p` |
-| [`EMPTY.SOME`](../principles/registry.yaml#L2010) |  | Some truth is zero-grounded | `∃p. G {} p` |
+| [`EMPTY.NONE`](../principles/registry.yaml#L2000) |  | No zero-grounding | `¬ G {} p` |
+| [`EMPTY.SOME`](../principles/registry.yaml#L2011) |  | Some truth is zero-grounded | `∃p. G {} p` |
 
 ### FIN: Finitary grounds
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`FIN.FIN`](../principles/registry.yaml#L2036) | 1 | Every full ground is finite | `G Γ p ⟶ finite Γ` |
-| [`FIN.B3`](../principles/registry.yaml#L2047) | 2 | Every full ground has at most three members | `G Γ p ⟶ finite Γ ∧ card Γ ≤ 3` |
+| [`FIN.FIN`](../principles/registry.yaml#L2037) | 1 | Every full ground is finite | `G Γ p ⟶ finite Γ` |
+| [`FIN.B3`](../principles/registry.yaml#L2048) | 2 | Every full ground has at most three members | `G Γ p ⟶ finite Γ ∧ card Γ ≤ 3` |
 
 ### COMP: Comprehension - which propositional functions the principles quantify over
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`C1`](../principles/registry.yaml#L2065) | 1 | Named witnesses only | `f_id ≡ lam 0 (Var 0) e0` |
-| [`C2`](../principles/registry.yaml#L2106) | 2 | Level-bounded definable comprehension | `adm f ⟷ (∃x a v. lvl a ≤ k ∧ f = lam x a v)` |
-| [`C3d`](../principles/registry.yaml#L2122) | 3 | Definable comprehension (impredicative) | `adm f ⟷ (∃x a v. f = lam x a v)` |
-| [`C3s`](../principles/registry.yaml#L2134) | 4 | Full comprehension (standard semantics) | `(∀f. adm f) ∧ (∀h :: prop ⇒ prop. ∃f. app f = h)` |
+| [`C1`](../principles/registry.yaml#L2066) | 1 | Named witnesses only | `f_id ≡ lam 0 (Var 0) e0` |
+| [`C2`](../principles/registry.yaml#L2107) | 2 | Level-bounded definable comprehension | `adm f ⟷ (∃x a v. lvl a ≤ k ∧ f = lam x a v)` |
+| [`C3d`](../principles/registry.yaml#L2123) | 3 | Definable comprehension (impredicative) | `adm f ⟷ (∃x a v. f = lam x a v)` |
+| [`C3s`](../principles/registry.yaml#L2135) | 4 | Full comprehension (standard semantics) | `(∀f. adm f) ∧ (∀h :: prop ⇒ prop. ∃f. app f = h)` |
 
 ### WIT: Admissible witnesses - lower bounds on comprehension (D9)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`W.ID`](../principles/registry.yaml#L2161) | 0 | The witness p is admissible | `adm f_id` |
-| [`W.TR`](../principles/registry.yaml#L2177) | 0 | The witness T(p) is admissible | `adm f_tr` |
-| [`W.EM`](../principles/registry.yaml#L2198) | 0 | The witness p ∨ ¬p is admissible | `adm f_em` |
-| [`W.TEM`](../principles/registry.yaml#L2214) | 0 | The witness T(p) ∨ ¬T(p) is admissible | `adm f_tem` |
+| [`W.ID`](../principles/registry.yaml#L2162) | 0 | The witness p is admissible | `adm f_id` |
+| [`W.TR`](../principles/registry.yaml#L2178) | 0 | The witness T(p) is admissible | `adm f_tr` |
+| [`W.EM`](../principles/registry.yaml#L2199) | 0 | The witness p ∨ ¬p is admissible | `adm f_em` |
+| [`W.TEM`](../principles/registry.yaml#L2215) | 0 | The witness T(p) ∨ ¬T(p) is admissible | `adm f_tem` |
 
 ### BETA: β-conversion for lam-terms (D3)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`BETA.ID`](../principles/registry.yaml#L2237) |  | β-identity (redex and reduct identical) | `app (lam x a v) p = den (v(x:=p)) a` |
-| [`BETA.GROUND`](../principles/registry.yaml#L2257) |  | β-grounding (reduct strictly grounds the distinct redex) | `T (den (v(x:=p)) a) ⟶ app (lam x a v) p ≠ den (v(x:=p)) a` |
+| [`BETA.ID`](../principles/registry.yaml#L2238) |  | β-identity (redex and reduct identical) | `app (lam x a v) p = den (v(x:=p)) a` |
+| [`BETA.GROUND`](../principles/registry.yaml#L2258) |  | β-grounding (reduct strictly grounds the distinct redex) | `T (den (v(x:=p)) a) ⟶ app (lam x a v) p ≠ den (v(x:=p)) a` |
 
 ### IMM: Immediate ground, defined from mediate ground (D1)
 
 | Entry | Rank | Name | Statement (first line) |
 |---|---|---|---|
-| [`IMM.CONJ`](../principles/registry.yaml#L2299) | 1 | Only its conjuncts (Fritz's (⋀≺) for the defined immediate ground) | `(∀r∈sat f. T r) ⟶ (∀p. IPG p (bigconj f) ⟷ p ∈ sat f)` |
-| [`IMM.FRITZ7`](../principles/registry.yaml#L2328) | 2 | Fritz's seven principles of immediate partial ground | `(∧1) T p ∧ T q ⟶ IPG p (conj p q) ∧ IPG q (conj p q)` |
+| [`IMM.CONJ`](../principles/registry.yaml#L2300) | 1 | Only its conjuncts (Fritz's (⋀≺) for the defined immediate ground) | `(∀r∈sat f. T r) ⟶ (∀p. IPG p (bigconj f) ⟷ p ∈ sat f)` |
+| [`IMM.FRITZ7`](../principles/registry.yaml#L2329) | 2 | Fritz's seven principles of immediate partial ground | `(∧1) T p ∧ T q ⟶ IPG p (conj p q) ∧ IPG q (conj p q)` |
 
 ### Proposed entries (not adopted)
 
 | Entry | Name | Status |
 |---|---|---|
-| [`GEN.RULES`](../principles/registry.yaml#L2898) | Only rule-generated grounds | proposed 2026-11-28 (finding F19); NOT adopted; not in scripts/driver.py; realised only in the model MR (isabelle/Rule_Generated.thy) |
-| [`SR.LIAR`](../principles/registry.yaml#L2921) | A liar proposition (identity version) | pending review (see `proposed.status`) |
-| [`SR.FINE15`](../principles/registry.yaml#L2945) | Fine's self-including disjunction | pending review (see `proposed.status`) |
-| [`DIAG.K`](../principles/registry.yaml#L2959) | Korbmacher's diagonal proposition | pending review (see `proposed.status`) |
-| [`EX.BOLZANO`](../principles/registry.yaml#L2979) | Something is the case is ungrounded; other existentials are grounded by each true instance | pending review (see `proposed.status`) |
-| [`DISJ.GRD`](../principles/registry.yaml#L3006) | Disjunction grounding restricted to grounded disjuncts | pending review (see `proposed.status`) |
-| [`FOUND.ATOM`](../principles/registry.yaml#L3031) | Foundation (every truth is fundamental or partially grounded) | pending review (see `proposed.status`) |
-| [`W.1-8`](../principles/registry.yaml#L3074) | Wilhelm's identity conditions and Poggiolesi's repair (formula level) | pending review (see `proposed.status`) |
-| [`P.2'4'7'8'`](../principles/registry.yaml#L3096) | Wilhelm's identity conditions and Poggiolesi's repair (formula level) | pending review (see `proposed.status`) |
+| [`GEN.RULES`](../principles/registry.yaml#L2899) | Only rule-generated grounds | proposed 2026-11-28 (finding F19); NOT adopted; not in scripts/driver.py; realised only in the model MR (isabelle/Rule_Generated.thy) |
+| [`SR.LIAR`](../principles/registry.yaml#L2922) | A liar proposition (identity version) | pending review (see `proposed.status`) |
+| [`SR.FINE15`](../principles/registry.yaml#L2946) | Fine's self-including disjunction | pending review (see `proposed.status`) |
+| [`DIAG.K`](../principles/registry.yaml#L2960) | Korbmacher's diagonal proposition | pending review (see `proposed.status`) |
+| [`EX.BOLZANO`](../principles/registry.yaml#L2980) | Something is the case is ungrounded; other existentials are grounded by each true instance | pending review (see `proposed.status`) |
+| [`DISJ.GRD`](../principles/registry.yaml#L3007) | Disjunction grounding restricted to grounded disjuncts | pending review (see `proposed.status`) |
+| [`FOUND.ATOM`](../principles/registry.yaml#L3032) | Foundation (every truth is fundamental or partially grounded) | pending review (see `proposed.status`) |
+| [`W.1-8`](../principles/registry.yaml#L3075) | Wilhelm's identity conditions and Poggiolesi's repair (formula level) | pending review (see `proposed.status`) |
+| [`P.2'4'7'8'`](../principles/registry.yaml#L3097) | Wilhelm's identity conditions and Poggiolesi's repair (formula level) | pending review (see `proposed.status`) |
 
 ## Non-triviality levels
 
-Cumulative: a model at N3 satisfies N1–N3. Parameters: k = 3, d = 3. Defined in the registry at [line 2367](../principles/registry.yaml#L2367). N0 is the level of a model in which nothing grounds anything.
+Cumulative: a model at N3 satisfies N1–N3. Parameters: k = 3, d = 3. Defined in the registry at [line 2368](../principles/registry.yaml#L2368). N0 is the level of a model in which nothing grounds anything.
 
 - **N1**: `∃Γ p. G Γ p`
 - **N2**: `N1 ∧ ∃ k pairwise distinct p with T p`
@@ -210,24 +210,24 @@ Cumulative: a model at N3 satisfies N1–N3. Parameters: k = 3, d = 3. Defined i
 
 | Target | Source | Package | Status |
 |---|---|---|---|
-| [`P.KRAMER`](../principles/registry.yaml#L2411) | kramer2013 (1)–(2) | `W.ID`, `BETA.ID`, `CL.QUANT`, `EX.PART`, `IRR.F` | refuted (checked) |
-| [`P.FINE.PARTICULAR`](../principles/registry.yaml#L2424) | fine2010 p. 106 ("something is true", facts read as true propositions), which uses Transitivity and Irreflexivity; kramer2013 (F1)–(F4) and … | `W.TR`, `BETA.ID`, `CL.QUANT`, `TR.PART`, `EX.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
-| [`P.FINE.UNIVERSAL`](../principles/registry.yaml#L2458) | fine2010 pp. 102–103, Universal Argument for Propositions, steps (1)–(9), in the registry's form - the package uses TR.PART; Fine's … | `W.TEM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `ALL.PART`, `DISJ.PART`, `TR.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
-| [`P.FINE.PARTICULAR.PROPS`](../principles/registry.yaml#L2494) | fine2010 p. 103, Particular Argument for Propositions | `W.TEM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `EX.PART`, `DISJ.PART`, `TR.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
-| [`P.FINE.UNIVERSAL.SP`](../principles/registry.yaml#L2515) | sentence-position variant of fine2010 p. 102, instance from woods2018 p. 645 | `W.EM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `ALL.PART`, `DISJ.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
-| [`P.FRITZ.CANTOR`](../principles/registry.yaml#L2536) | fritz2022 pp. 306–307 (sect. 2.3, arbitrary conjunction); main result sect. 2.4 pp. 308–310 | `C3s`, `CL.PROP`, `CL.QUANT`, `IMM.CONJ` | refuted (checked) |
-| [`P.FRITZ.MAIN`](../principles/registry.yaml#L2542) | fritz2022 §2.4, pp. 308–310 | `C3s`, `CL.PROP`, `CL.QUANT`, `IMM.FRITZ7` | refuted (checked) |
-| [`P.WOODS.CHECK`](../principles/registry.yaml#L2547) | woods2018 (Krämer's package with substantive irreflexivity, which Woods states as no package and gives no model for) | `C1`, `BETA.ID`, `CL.QUANT`, `EX.FULL`, `IRR.W`, `TRANS.P` | finite-model at N5 (checked); one-world vacuity test |
-| [`P.KORBMACHER.APF`](../principles/registry.yaml#L2569) | korbmacher2018b p. 199 (APF, "we can perform an analogous derivation, which is left to the interested reader"); reconstruction | `W.TR`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `TS.FULL`, `TR.NEG`, `NEG.ALL`, `TRANS.P`, `IRR.F` | refuted (checked) |
-| [`P.KORBMACHER.2018B.TYPED`](../principles/registry.yaml#L2592) | korbmacher2018b pp. 204-207 (Defs. 1-2 and T3) and p. 223 (two levels suffice); a transcription of PGA_2 into the registry's one truth … | `W.TR`, `W.TEM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `TS.TYPED`, `TS.T3`, `TR.TYPED`, `TR.PART.A`, `EX.FULL`, `ALL.INST`, `DISJ.ONE`, `NEG.DN`, `CONJ.BIN`, `TRANS.P`, `IRR.F`, `ASYM.P` | modelled (checked, infinite-model at N5) |
-| [`P.DONALDSON.SP`](../principles/registry.yaml#L2612) | donaldson_arith appendix pp. 25-26 (draft pagination), the "puzzle of property grounding"; propositional transcription | `W.EM`, `BETA.GROUND`, `CL.PROP`, `CL.QUANT`, `ALL.PART`, `DISJ.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
+| [`P.KRAMER`](../principles/registry.yaml#L2412) | kramer2013 (1)–(2) | `W.ID`, `BETA.ID`, `CL.QUANT`, `EX.PART`, `IRR.F` | refuted (checked) |
+| [`P.FINE.PARTICULAR`](../principles/registry.yaml#L2425) | fine2010 p. 106 ("something is true", facts read as true propositions), which uses Transitivity and Irreflexivity; kramer2013 (F1)–(F4) and … | `W.TR`, `BETA.ID`, `CL.QUANT`, `TR.PART`, `EX.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
+| [`P.FINE.UNIVERSAL`](../principles/registry.yaml#L2459) | fine2010 pp. 102–103, Universal Argument for Propositions, steps (1)–(9), in the registry's form - the package uses TR.PART; Fine's … | `W.TEM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `ALL.PART`, `DISJ.PART`, `TR.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
+| [`P.FINE.PARTICULAR.PROPS`](../principles/registry.yaml#L2495) | fine2010 p. 103, Particular Argument for Propositions | `W.TEM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `EX.PART`, `DISJ.PART`, `TR.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
+| [`P.FINE.UNIVERSAL.SP`](../principles/registry.yaml#L2516) | sentence-position variant of fine2010 p. 102, instance from woods2018 p. 645 | `W.EM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `ALL.PART`, `DISJ.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
+| [`P.FRITZ.CANTOR`](../principles/registry.yaml#L2537) | fritz2022 pp. 306–307 (sect. 2.3, arbitrary conjunction); main result sect. 2.4 pp. 308–310 | `C3s`, `CL.PROP`, `CL.QUANT`, `IMM.CONJ` | refuted (checked) |
+| [`P.FRITZ.MAIN`](../principles/registry.yaml#L2543) | fritz2022 §2.4, pp. 308–310 | `C3s`, `CL.PROP`, `CL.QUANT`, `IMM.FRITZ7` | refuted (checked) |
+| [`P.WOODS.CHECK`](../principles/registry.yaml#L2548) | woods2018 (Krämer's package with substantive irreflexivity, which Woods states as no package and gives no model for) | `C1`, `BETA.ID`, `CL.QUANT`, `EX.FULL`, `IRR.W`, `TRANS.P` | finite-model at N5 (checked); one-world vacuity test |
+| [`P.KORBMACHER.APF`](../principles/registry.yaml#L2570) | korbmacher2018b p. 199 (APF, "we can perform an analogous derivation, which is left to the interested reader"); reconstruction | `W.TR`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `TS.FULL`, `TR.NEG`, `NEG.ALL`, `TRANS.P`, `IRR.F` | refuted (checked) |
+| [`P.KORBMACHER.2018B.TYPED`](../principles/registry.yaml#L2593) | korbmacher2018b pp. 204-207 (Defs. 1-2 and T3) and p. 223 (two levels suffice); a transcription of PGA_2 into the registry's one truth … | `W.TR`, `W.TEM`, `BETA.ID`, `CL.PROP`, `CL.QUANT`, `TS.TYPED`, `TS.T3`, `TR.TYPED`, `TR.PART.A`, `EX.FULL`, `ALL.INST`, `DISJ.ONE`, `NEG.DN`, `CONJ.BIN`, `TRANS.P`, `IRR.F`, `ASYM.P` | modelled (checked, infinite-model at N5) |
+| [`P.DONALDSON.SP`](../principles/registry.yaml#L2613) | donaldson_arith appendix pp. 25-26 (draft pagination), the "puzzle of property grounding"; propositional transcription | `W.EM`, `BETA.GROUND`, `CL.PROP`, `CL.QUANT`, `ALL.PART`, `DISJ.PART`, `TRANS.P`, `IRR.F` | refuted (checked) |
 
 Other source arguments, checked and listed in `puzzles.candidates`:
 
 | Argument | Source | Result |
 |---|---|---|
-| [`P.KORBMACHER.2015`](../principles/registry.yaml#L2843) | korbmacher2015 slides 8-9 (SOPhiA 2015 slides; the Kriterion 29(2) paper itself not received) | refuted |
-| [`P.FRITZ2020.BETAG`](../principles/registry.yaml#L2855) | fritz2020 sect. 4 (final draft pp. 4-5) | refuted |
+| [`P.KORBMACHER.2015`](../principles/registry.yaml#L2844) | korbmacher2015 slides 8-9 (SOPhiA 2015 slides; the Kriterion 29(2) paper itself not received) | refuted |
+| [`P.FRITZ2020.BETAG`](../principles/registry.yaml#L2856) | fritz2020 sect. 4 (final draft pp. 4-5) | refuted |
 
 ## Models built in Isabelle
 
@@ -295,30 +295,30 @@ The opening of each claim, cut at its first sentence or at 300 characters. The f
 
 | Finding | Status | Candidate | Claim (opening) |
 |---|---|---|---|
-| [`F1`](../principles/registry.yaml#L3121) | checked |  | No package containing CL.PROP, TRANS.P and IRR.F together with any of CONJ.BIN, DISJ.ONE or TR.FULL (+ TS.FULL) has a finite model. |
-| [`F2`](../principles/registry.yaml#L3127) | checked |  | IMM.FRITZ7 (with FACT) has no finite model, though it has an infinite one; so no package containing it has a finite model. |
-| [`F3`](../principles/registry.yaml#L3133) | checked |  | The package FACT, LAM_CORE, C3d, CL.PROP, CL.QUANT, TS.FULL, IRR.F, ASYM.P, TRANS.P, TRANS.CUT, AMALG.INF, EMPTY.NONE, CONJ.BIN, CONJ.GRAIN, DISJ.ONE, DISJ.BOTH, NEG.DN, NEG.DM, EX.FULL, ALL.INST, TR.FULL, TR.NEG is consistent at non-triviality N5: N1, N2, N3 (an instance for each of its nine … |
-| [`F4`](../principles/registry.yaml#L3139) | checked |  | CL.PROP, CL.QUANT, EX.FULL, NEG.DN and ASYM.P are jointly inconsistent once some admissible propositional function f applies as negation (app f p = neg p for all p). Neither FACT nor N1 is needed. |
-| [`F5`](../principles/registry.yaml#L3146) | checked | (d) | Under registry 0.2.x the restricted entries EX.PRED, TS.TYPED and TR.TYPED were equivalent to EX.FULL, TS.FULL and TR.FULL, and EX.LEV gave EX.FULL for every admissible lam-term. |
-| [`F6`](../principles/registry.yaml#L3159) | checked |  | CL.QUANT alone yields a truth. Three of the five packages that 0.2.x classed trivial-only are refuted outright; the other two are consistent, but only in models with no grounding fact. |
-| [`F7`](../principles/registry.yaml#L3165) | checked |  | The sentence-position universal package as registry 0.2.x listed it, FACT, LAM.T, LAM.ENV, C1, BETA.ID, CL.QUANT, ALL.INST, DISJ.ONE, TRANS.P and IRR.F without CL.PROP, is consistent. |
-| [`F8`](../principles/registry.yaml#L3171) | checked |  | Each published puzzle among the targets uses exactly one of the four C1 witnesses - Krämer's f_id, 'something is true' f_tr, Fine's universal and particular arguments for propositions f_tem, the sentence-position universal argument f_em. |
-| [`F9`](../principles/registry.yaml#L3177) | checked | (b) | With TR.TYPED in place of TR.PART, each of the three targets that involve truth is consistent: 'something is true' (P.FINE.PARTICULAR, in both versions), Fine's universal argument for propositions (P.FINE.UNIVERSAL) and his particular argument for propositions (P.FINE.PARTICULAR.PROPS). |
-| [`F10`](../principles/registry.yaml#L3191) | checked; pending review (proposed 0.6.0-draft) |  | The interpretation Poggiolesi gives to prove her consistency theorem (poggiolesi2022 p. 5) violates her condition (1) and makes a falsehood a ground. |
-| [`F11`](../principles/registry.yaml#L3220) | checked; pending review (proposed 0.6.0-draft) |  | Fine's strong Kleene "compromise" package with beta identity is consistent at N2, with a chain of three steps of partial ground among four distinct truths (the chain condition of N5; N3 is not checked, and N4 and so N5 are out of reach because they need CL.PROP, decision D8; corrected 0.9.3-draft, … |
-| [`F12`](../principles/registry.yaml#L3280) | checked; pending review (proposed 0.6.0-draft) |  | Under strong Kleene truth, DISJ.ONE is refuted twice without bivalence - (a) with C3d, BETA.ID, SK.PROP, SK.QUANT, ALL.INST, TRANS.P, IRR.F and N1 (positive_universal), and (b) with Fine's fn. 15 sentence, TS.FULL, TR.FULL, TRANS.P, IRR.F (fine_fn15). |
-| [`F13`](../principles/registry.yaml#L3295) | checked; pending review (proposed 0.6.0-draft) |  | Korbmacher's untyped repair (DISJ.GRD, slide 12) is refuted again by the left-to-right half of his slide-3 formula read as foundation (FOUND.ATOM), given a non-atomic diagonal proposition (DIAG.K) and FACT. |
-| [`F14`](../principles/registry.yaml#L3318) | checked; pending review (0.7.0-draft) |  | Under classical truth, IRR.W lets a truth help ground itself only if any truth can take its place. |
-| [`F15`](../principles/registry.yaml#L3362) | checked; pending review (0.7.0-draft) | (d) | Each of the five Krämer and Fine targets is consistent with IRR.W in place of IRR.F, with classical truth, at level N5; so is the package of Woods's Objection 3 and the union of all of them. |
-| [`F16`](../principles/registry.yaml#L3424) | checked; pending review (0.7.0-draft) |  | With antisymmetry (ASYM.ANTI), which Woods adopts in place of asymmetry (fn. 4), the sentence-position package forces ∀p(p ∨ ¬p) to be the same proposition as its own instance, (∀p(p ∨ ¬p)) ∨ ¬∀p(p ∨ ¬p). |
-| [`F17`](../principles/registry.yaml#L3449) | checked where a theorem or model is named; pending review (0.7.0-draft) |  | Outcome for the search set of puzzles.irr_w_tests (229 packages). 201 have a model built in Isabelle, 14 are refuted, 14 are unknown. |
-| [`F18`](../principles/registry.yaml#L3505) | theorems checked; the reading of the totality fact and the assessment of Woods's reply are pending review (0.7.0-draft) |  | On the reading below, Woods's reply to Objection 5 (p. 645) holds, but vacuously, in the reflexive case. |
-| [`F19`](../principles/registry.yaml#L3551) | theorems checked; the constraint, the choice of rules and the assessment of Woods's proposal are pending review (0.7.0-draft) |  | Requested by the reviewer 2026-11-28 - test Woods's proposal without totality facts. |
-| [`F20`](../principles/registry.yaml#L3637) | checked; pending review (0.8.0-draft, D10) |  | The three targets that involve truth - P.FINE.PARTICULAR (both versions), P.FINE.UNIVERSAL and P.FINE.PARTICULAR.PROPS - are refuted without TS.FULL. |
-| [`F21`](../principles/registry.yaml#L3687) | checked; pending review (0.8.0-draft, D10) |  | The falsity version of "something is true" - "not everything is true", with the untyped falsity clause TR.NEG and the negated-universal rule NEG.ALL - is refuted: [W.TR, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TR.NEG, NEG.ALL, TRANS.P, IRR.F] (target P.KORBMACHER.APF). |
-| [`F22`](../principles/registry.yaml#L3703) | checked; pending review (0.8.0-draft, D10) | (d) | Korbmacher's typed solution, transcribed into the registry at two levels, is consistent at N5 with full ground, impredicative propositional quantification and BETA.ID - model MK; REWORDED 0.9.12 (D18) - the quantifier truth clauses range over all propositions, but the grounding rules for the … |
-| [`F23`](../principles/registry.yaml#L3753) | inference; pending review (0.8.0-draft, D10) |  | F9 (MT, MU) and Korbmacher's typed theory are different solutions to Fine's puzzles, and neither result implies the other. |
-| [`F24`](../principles/registry.yaml#L3771) | checked; pending review (0.8.0-draft, D11) |  | (a) Donaldson's puzzle of property grounding, transcribed, is refuted - [W.EM, BETA.GROUND, CL.PROP, CL.QUANT, ALL.PART, DISJ.PART, TRANS.P, IRR.F] (target P.DONALDSON.SP). |
-| [`F25`](../principles/registry.yaml#L3799) | checked (instance level); the reading of the page is by hand; pending review (0.9.1-draft) | (d) | Four printed results of korbmacher2018b are jointly inconsistent at level 2 (PGA_2) - Lemma 3 (p. 210, the typed T-scheme 'for all sentences φ ∈ L<γ', 0 < γ ≤ β < α), T3 (p. 204, '∀x(Trβ(x) → Sent<β(x))') with T1 (p. 204), APD_F (p. 207, '∀x(Trβ(¬Trγ(ẋ)) → ¬x ◁ ¬Trγ(ẋ))', γ < β ≤ α) and G3a (p. … |
-| [`F26`](../principles/registry.yaml#L3859) | checked; pending review (0.9.2-draft) | (d) | RESTATED 0.9.12 (D18). Poggiolesi's restriction of Leibniz's law (poggiolesi2022 p. 4, "Here we thus understand Leibniz's law to apply to the reformulation of formulas in terms of pairs of negations (¬)²ⁿ and *") is necessary for her consistency theorem: with identity closed under negation (an … |
-| [`F27`](../principles/registry.yaml#L3902) | checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft) | (d) | STRUCTURAL FORM (stated first since the reviewer's note of 2026-11-28). With the conjunction entry and the unrestricted existential entry, "something is the case" and its conjunction with any truth help ground each other. |
+| [`F1`](../principles/registry.yaml#L3122) | checked |  | No package containing CL.PROP, TRANS.P and IRR.F together with any of CONJ.BIN, DISJ.ONE or TR.FULL (+ TS.FULL) has a finite model. |
+| [`F2`](../principles/registry.yaml#L3128) | checked |  | IMM.FRITZ7 (with FACT) has no finite model, though it has an infinite one; so no package containing it has a finite model. |
+| [`F3`](../principles/registry.yaml#L3134) | checked |  | The package FACT, LAM_CORE, C3d, CL.PROP, CL.QUANT, TS.FULL, IRR.F, ASYM.P, TRANS.P, TRANS.CUT, AMALG.INF, EMPTY.NONE, CONJ.BIN, CONJ.GRAIN, DISJ.ONE, DISJ.BOTH, NEG.DN, NEG.DM, EX.FULL, ALL.INST, TR.FULL, TR.NEG is consistent at non-triviality N5: N1, N2, N3 (an instance for each of its nine … |
+| [`F4`](../principles/registry.yaml#L3140) | checked |  | CL.PROP, CL.QUANT, EX.FULL, NEG.DN and ASYM.P are jointly inconsistent once some admissible propositional function f applies as negation (app f p = neg p for all p). Neither FACT nor N1 is needed. |
+| [`F5`](../principles/registry.yaml#L3147) | checked | (d) | Under registry 0.2.x the restricted entries EX.PRED, TS.TYPED and TR.TYPED were equivalent to EX.FULL, TS.FULL and TR.FULL, and EX.LEV gave EX.FULL for every admissible lam-term. |
+| [`F6`](../principles/registry.yaml#L3160) | checked |  | CL.QUANT alone yields a truth. Three of the five packages that 0.2.x classed trivial-only are refuted outright; the other two are consistent, but only in models with no grounding fact. |
+| [`F7`](../principles/registry.yaml#L3166) | checked |  | The sentence-position universal package as registry 0.2.x listed it, FACT, LAM.T, LAM.ENV, C1, BETA.ID, CL.QUANT, ALL.INST, DISJ.ONE, TRANS.P and IRR.F without CL.PROP, is consistent. |
+| [`F8`](../principles/registry.yaml#L3172) | checked |  | Each published puzzle among the targets uses exactly one of the four C1 witnesses - Krämer's f_id, 'something is true' f_tr, Fine's universal and particular arguments for propositions f_tem, the sentence-position universal argument f_em. |
+| [`F9`](../principles/registry.yaml#L3178) | checked | (b) | With TR.TYPED in place of TR.PART, each of the three targets that involve truth is consistent: 'something is true' (P.FINE.PARTICULAR, in both versions), Fine's universal argument for propositions (P.FINE.UNIVERSAL) and his particular argument for propositions (P.FINE.PARTICULAR.PROPS). |
+| [`F10`](../principles/registry.yaml#L3192) | checked; pending review (proposed 0.6.0-draft) |  | The interpretation Poggiolesi gives to prove her consistency theorem (poggiolesi2022 p. 5) violates her condition (1) and makes a falsehood a ground. |
+| [`F11`](../principles/registry.yaml#L3221) | checked; pending review (proposed 0.6.0-draft) |  | Fine's strong Kleene "compromise" package with beta identity is consistent at N2, with a chain of three steps of partial ground among four distinct truths (the chain condition of N5; N3 is not checked, and N4 and so N5 are out of reach because they need CL.PROP, decision D8; corrected 0.9.3-draft, … |
+| [`F12`](../principles/registry.yaml#L3281) | checked; pending review (proposed 0.6.0-draft) |  | Under strong Kleene truth, DISJ.ONE is refuted twice without bivalence - (a) with C3d, BETA.ID, SK.PROP, SK.QUANT, ALL.INST, TRANS.P, IRR.F and N1 (positive_universal), and (b) with Fine's fn. 15 sentence, TS.FULL, TR.FULL, TRANS.P, IRR.F (fine_fn15). |
+| [`F13`](../principles/registry.yaml#L3296) | checked; pending review (proposed 0.6.0-draft) |  | Korbmacher's untyped repair (DISJ.GRD, slide 12) is refuted again by the left-to-right half of his slide-3 formula read as foundation (FOUND.ATOM), given a non-atomic diagonal proposition (DIAG.K) and FACT. |
+| [`F14`](../principles/registry.yaml#L3319) | checked; pending review (0.7.0-draft) |  | Under classical truth, IRR.W lets a truth help ground itself only if any truth can take its place. |
+| [`F15`](../principles/registry.yaml#L3363) | checked; pending review (0.7.0-draft) | (d) | Each of the five Krämer and Fine targets is consistent with IRR.W in place of IRR.F, with classical truth, at level N5; so is the package of Woods's Objection 3 and the union of all of them. |
+| [`F16`](../principles/registry.yaml#L3425) | checked; pending review (0.7.0-draft) |  | With antisymmetry (ASYM.ANTI), which Woods adopts in place of asymmetry (fn. 4), the sentence-position package forces ∀p(p ∨ ¬p) to be the same proposition as its own instance, (∀p(p ∨ ¬p)) ∨ ¬∀p(p ∨ ¬p). |
+| [`F17`](../principles/registry.yaml#L3450) | checked where a theorem or model is named; pending review (0.7.0-draft) |  | Outcome for the search set of puzzles.irr_w_tests (229 packages). 201 have a model built in Isabelle, 14 are refuted, 14 are unknown. |
+| [`F18`](../principles/registry.yaml#L3506) | theorems checked; the reading of the totality fact and the assessment of Woods's reply are pending review (0.7.0-draft) |  | On the reading below, Woods's reply to Objection 5 (p. 645) holds, but vacuously, in the reflexive case. |
+| [`F19`](../principles/registry.yaml#L3552) | theorems checked; the constraint, the choice of rules and the assessment of Woods's proposal are pending review (0.7.0-draft) |  | Requested by the reviewer 2026-11-28 - test Woods's proposal without totality facts. |
+| [`F20`](../principles/registry.yaml#L3638) | checked; pending review (0.8.0-draft, D10) |  | The three targets that involve truth - P.FINE.PARTICULAR (both versions), P.FINE.UNIVERSAL and P.FINE.PARTICULAR.PROPS - are refuted without TS.FULL. |
+| [`F21`](../principles/registry.yaml#L3688) | checked; pending review (0.8.0-draft, D10) |  | The falsity version of "something is true" - "not everything is true", with the untyped falsity clause TR.NEG and the negated-universal rule NEG.ALL - is refuted: [W.TR, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TR.NEG, NEG.ALL, TRANS.P, IRR.F] (target P.KORBMACHER.APF). |
+| [`F22`](../principles/registry.yaml#L3704) | checked; pending review (0.8.0-draft, D10) | (d) | Korbmacher's typed solution, transcribed into the registry at two levels, is consistent at N5 with full ground, impredicative propositional quantification and BETA.ID - model MK; REWORDED 0.9.12 (D18) - the quantifier truth clauses range over all propositions, but the grounding rules for the … |
+| [`F23`](../principles/registry.yaml#L3754) | inference; pending review (0.8.0-draft, D10) |  | F9 (MT, MU) and Korbmacher's typed theory are different solutions to Fine's puzzles, and neither result implies the other. |
+| [`F24`](../principles/registry.yaml#L3772) | checked; pending review (0.8.0-draft, D11) |  | (a) Donaldson's puzzle of property grounding, transcribed, is refuted - [W.EM, BETA.GROUND, CL.PROP, CL.QUANT, ALL.PART, DISJ.PART, TRANS.P, IRR.F] (target P.DONALDSON.SP). |
+| [`F25`](../principles/registry.yaml#L3800) | checked (instance level); the reading of the page is by hand; pending review (0.9.1-draft) | (d) | Four printed results of korbmacher2018b are jointly inconsistent at level 2 (PGA_2) - Lemma 3 (p. 210, the typed T-scheme 'for all sentences φ ∈ L<γ', 0 < γ ≤ β < α), T3 (p. 204, '∀x(Trβ(x) → Sent<β(x))') with T1 (p. 204), APD_F (p. 207, '∀x(Trβ(¬Trγ(ẋ)) → ¬x ◁ ¬Trγ(ẋ))', γ < β ≤ α) and G3a (p. … |
+| [`F26`](../principles/registry.yaml#L3860) | checked; pending review (0.9.2-draft) | (d) | RESTATED 0.9.12 (D18). Poggiolesi's restriction of Leibniz's law (poggiolesi2022 p. 4, "Here we thus understand Leibniz's law to apply to the reformulation of formulas in terms of pairs of negations (¬)²ⁿ and *") is necessary for her consistency theorem: with identity closed under negation (an … |
+| [`F27`](../principles/registry.yaml#L3903) | checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft) | (d) | STRUCTURAL FORM (stated first since the reviewer's note of 2026-11-28). With the conjunction entry and the unrestricted existential entry, "something is the case" and its conjunction with any truth help ground each other. |
