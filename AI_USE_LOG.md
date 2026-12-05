@@ -862,3 +862,32 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
   scripts/summarize.py.
 - Human review: pending.
+
+## 2026-12-05 — Fidelity review packet for the candidate results
+
+- Tool: Claude Code (cloud session), thread "Prepare fidelity review of candidate results".
+  Model: to be filled in by the reviewer. No Isabelle run (no theory changed).
+- Prompt: the reviewer asked to set up the review of "whether each formalization is faithful
+  to its source" for the candidates of section 7 of docs/results.md (F5/MG, F9, F15, F22, F25,
+  F26, F27), with every entry and formal statement each depends on, the verbatim source
+  passage with page, each reading chosen with its alternatives, and what changes if a reading
+  is rejected.
+- What the model did: wrote docs/fidelity-review.md (a decision per candidate, with source
+  passages read today on page images of Fine 2010, Fine 2012a, Korbmacher 2018b and in the
+  text of Poggiolesi 2022, Wilhelm 2021, Krämer 2013 and Fine and deRosset 2024) and
+  scripts/fidelity_dossier.py, which generates docs/fidelity-review-dossier.md from the
+  registry and the theories. No entry, target, verdict, candidate listing or registry version
+  changed.
+- Checks: registry parses; the dossier regenerates identically (--check).
+- Human review: pending (decisions F5-F27 in docs/fidelity-review.md section 10).
+- Addendum (same day): the reviewer supplied Woods 2018 (published version); F15's source
+  passages and issues and F27's item 4 were checked against it (text layer; pp. 641 and 644
+  also on page images). The reviewer pointed to fn. 4 (p. 632), the thesis on p. 633 and
+  Objection 3 (p. 643) for F27; these were verified and the modal contrast is recorded as an
+  inference.
+- Decisions applied (same day): the reviewer chose "F5 A, F9 B, F15 A, F22 B, F25 A, F26 B,
+  F27 B". Recorded as decision D18, registry 0.9.12-draft: claims of F9, F22, F26 reworded,
+  F15 limits quote Woods fn. 27, F27 readings and literature extended, three Woods quotes
+  corrected, field `fidelity` on each candidate block (printed by scripts/summarize.py).
+  No entry statement, target, theorem or verdict changed. Checks: registry parses;
+  summarize.py, index.py and fidelity_dossier.py regenerated; check_no_sorry.

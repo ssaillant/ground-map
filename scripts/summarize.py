@@ -189,7 +189,8 @@ def main():
     for f in cands:
         c = f["candidate"]
         L.append(f"- **{f['id']}**, criterion {c['criterion']} ({f['status']}). Evidence: {c['evidence']}. "
-                 f"Falsifiers: {c['falsifiers']}. Literature: {c['literature']}.")
+                 f"Falsifiers: {c['falsifiers']}. Literature: {c['literature']}."
+                 + (f" Fidelity: {c['fidelity']}." if c.get("fidelity") else ""))
     L.append("")
     evidence_of = {}
     for f in cands:
