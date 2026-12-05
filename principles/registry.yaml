@@ -42,11 +42,16 @@
 # Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Version 0.9.14-draft
 # changes no entry, target or verdict: it extends finding F27 with the check of antisymmetry
 # restricted by Woods's vacuity (isabelle/Vacuity_Antisymmetry.thy) and a full reading of
-# Woods 2018. Version 0.9.17-draft changes no entry, target or verdict: it records decision
+# Woods 2018. Version 0.9.15-draft changes only the bibliography (Kment's DOI and
+# erratum). Version 0.9.16-draft changes no adopted entry, target or verdict: from a reading
+# of Fritz 2021 ("Structure by Proxy") and Fritz 2023 ("Operands and Instances") it adds the
+# proposed entries ID.COMM, ID.ASSOC and ID.IDEM (isabelle/Fritz_Leads.thy) and a sixth way
+# out of F27. Version 0.9.17-draft changes no entry, target or verdict: it records decision
 # D19 (substitution by membership is kept and its scope labelled; the second circle is a
-# conditional result; "only the weaker restriction survives" is qualified) and adds the
-# check of Woods's uniform substitution (isabelle/Vacuity_Uniform.thy). The numbers 0.9.15
-# and 0.9.16 belong to a change open at the same time (pull request 29). Reviewer
+# conditional result; "only the weaker restriction survives" is qualified), adds the
+# check of Woods's uniform substitution (isabelle/Vacuity_Uniform.thy), and records
+# decision D20 (Torza 2020 p. 581 is an implicit antecedent of F27's mixed-modality pair,
+# by a reconstruction checked in isabelle/F27_Reconstructions.thy, Part 4). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
@@ -324,15 +329,26 @@ decisions:
       - The reviewer's test is proved for any proposition b and worlds w, v with b true at w, b false at v, v accessible from w and r false at w; his instance (b the negation of r, two mutually accessible worlds) is the case checked in model LU.
       - The models LU and LW add negation and necessity to the language of LP and LQ, so that the reviewer's instance exists in the model in which the package is certified. Negations and necessity formulas have no grounds there, since the package has no rules for them.
       - The uniform notions treat only occurrences that include an occurrence as a member; substitution is one pass.
-      - The version is 0.9.17 because 0.9.15 and 0.9.16 are used by pull request 29, open at the same time.
+      - The version is 0.9.17 because 0.9.15 and 0.9.16 are used by pull request 29, which was open at the same time and merged first (2026-12-05 20:19Z).
 changelog:
   - version: 0.9.17-draft
     date: 2026-12-05
     changes:
       - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Decision D19 recorded.
       - F27 proof - the LIMITS of the part RESTRICTED ANTISYMMETRY restated with the scope of substitution by membership; new part UNIFORM SUBSTITUTION from the new theory isabelle/Vacuity_Uniform.thy (locale vsub; agree, udown_vac, udown_pvac, uup_vac_cut, usecond_circle, uboth_identifies, uboth_psi_collapse, embedded_defeats; lean models LU and LW; LR_uniform, LT_uniform). F27 readings - the point on vacuity records D19 and the scope. F27 consequence - way out (3) qualified ("with PSI"), the second circle stated as a conditional result with the reviewer's proof, the assumption mINT of up_pvac_cut stated.
-      - F27 literature - tenth pass, torza2020 read in full from the article supplied by the reviewer (the first open check since the seventh pass); bibliography entry updated. Not an antecedent of the direct derivation or of the collapse; p. 581 has a three-member cycle which, on an inference of this project, has a necessary and a contingent member.
+      - F27 literature - eleventh pass (numbered tenth until pull request 29, merged first, took that number for the Fritz pass), torza2020 read in full from the article supplied by the reviewer (the first open check since the seventh pass); bibliography entry updated. Not an antecedent of the direct derivation or of the collapse; p. 581 has a three-member cycle which, on an inference of this project, has a necessary and a contingent member.
       - The inference recorded in 0.9.14 as not checked (with E inside q, E need not be vacuous in E, q < E ∧ q even with Cut) is now checked, in a stronger form due to the reviewer (by factivity, for q = □E → r).
+  - version: 0.9.16-draft
+    date: 2026-12-05
+    changes:
+      - No adopted entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 (option "All four" on the proposal card after the reading of the two Fritz papers he uploaded).
+      - New proposed entries ID.COMM, ID.ASSOC, ID.IDEM (section `proposed`, family ID) - ID.AC split into its three identities, after fritz2023 pp. 193, 206-207. New theory isabelle/Fritz_Leads.thy - ID_AC_split; idem_grain, idem_grain_one_truth, idem_grain_refutes; assoc_idem_on_truths and assoc_grain_one_truth (CONJ.GRAIN's binary clause, ID.ASSOC and "conjunctions of truths are true" leave at most one truth; no ground entry; the reviewer's derivation, checked by him in Z3); assoc_grain_refutes (with CONJ.BIN, IRR.F and CL.PROP, inconsistent outright). ID.AC's idempotence note points to the proposal.
+      - F27 consequence - WAY OUT (6) proxies (t-complexes, fritz2021proxy ms pp. 11-14), not encodable in v1. F27 literature - tenth pass (fritz2021proxy and fritz2023 read in full; no antecedent). F27 existence-premise reading - Fritz's contingentist self-ground (ms pp. 13-14) noted.
+      - Bibliography - fritz2021proxy added; fritz2023 now read in full (pp. 188-209), PDF in sources.
+  - version: 0.9.15-draft
+    date: 2026-12-05
+    changes:
+      - Bibliography only - kment gets its DOI (10.1093/analys/anab028, confirmed by the reviewer) and an erratum field (Analysis 82(2) 298, section-number cross-references; the erratum's own citation of the article DOI, anaa068, is wrong). No registry reference to Kment uses a section number, so nothing else changes.
   - version: 0.9.14-draft
     date: 2026-12-05
     changes:
@@ -1325,7 +1341,7 @@ families:
           - point: idempotence
             chosen: included
             alternatives: ['AC without idempotence']
-            why: INFERENCE - idempotence plus CONJ.BIN gives G {p} p for true p, refuting IRR.F; included so the map shows it. Split into its own rank if that result swamps the family.
+            why: INFERENCE - idempotence plus CONJ.BIN gives G {p} p for true p, refuting IRR.F; included so the map shows it. Split into its own rank if that result swamps the family. 0.9.16 - the split into ID.COMM, ID.ASSOC and ID.IDEM is proposed (section `proposed`), after fritz2023 pp. 193, 206-207; not adopted.
       - id: ID.DN
         rank: 2
         name: Double negation identity
@@ -3001,6 +3017,53 @@ proposed:
             - point: what it blocks
               chosen: recorded, not claimed for every variant
               why: INFERENCE, not checked in the registry signature - the first conjunct blocks Krämer's puzzle in the form ∃p p ≺ ∃p p and the step E ∧ q ≺ E of F27 (lean model LE_model, isabelle/Handbook_Leads.thy). Variants with other bodies keep the second conjunct; e.g. ∃p(p ∨ p) with DISJ.PART would still give a two-member circle between ∃p(p ∨ p) and its instance (∃p(p ∨ p)) ∨ (∃p(p ∨ p)), as in Woods's Objection 3. Whether Krämer's package with EX.BOLZANO in place of EX.PART is consistent is not checked.
+    - id: ID
+      note: proposed split of the existing entry ID.AC (0.9.16-draft); NOT adopted; not in scripts/driver.py. ID_AC_split (isabelle/Fritz_Leads.thy) - ID.AC is the conjunction of the three.
+      entries:
+        - id: ID.COMM
+          rank: standalone
+          name: Commutativity of conjunction and disjunction
+          statement: |
+            conj p q = conj q p       disj p q = disj q p
+          sources:
+            - work: fritz2023
+              locator: p. 193
+              check: published-page
+              quote: "O∧ is immediately inconsistent with the commutativity of conjunction"
+              note: Fritz then weakens O∧ to the unordered O–∧ ("putting conjuncts into a conjunctive bag", after Dorr and Williamson), which is designed to allow commutativity. O–∧ is CONJ.GRAIN's binary clause without the truth restriction.
+          readings:
+            - point: compatibility with CONJ.GRAIN
+              chosen: recorded, not checked in the registry signature
+              why: INFERENCE - in Fritz's operand models (pp. 197, 199-200) conjunction is interpreted through the set {[[φ]], [[ψ]]}, so they validate commutativity with O–∧. No registry model of ID.COMM with CONJ.GRAIN is built.
+        - id: ID.ASSOC
+          rank: standalone
+          name: Associativity of conjunction and disjunction
+          statement: |
+            conj p (conj q r) = conj (conj p q) r
+            disj p (disj q r) = disj (disj p q) r
+          sources:
+            - work: fritz2023
+              locator: p. 207
+              check: published-page
+              quote: "The associativity of conjunction is inconsistent with O–∧: If (p ∧ (¬p ∧ ¬p)) = ((p ∧ ¬p) ∧ ¬p), then by O–∧, p must be p ∧ ¬p or ¬p, which cannot be the case if p is true."
+          readings:
+            - point: transfer to CONJ.GRAIN
+              chosen: checked, without ground premises
+              why: Fritz's instance has a false conjunction, outside CONJ.GRAIN's truth restriction; recovery restricted to true conjunctions suffices. The reviewer's derivation (2026-12-05, checked by him in Z3), certified in isabelle/Fritz_Leads.thy - with CONJ.GRAIN's binary clause, ID.ASSOC and CT (conjunctions of truths are true), every truth is idempotent (assoc_idem_on_truths - for s = conj p p, associativity gives conj s s = conj p (conj p s), so {s} = {p, conj p s} and s = p), and any two truths are identical (assoc_grain_one_truth - for r = conj p q, conj r r = r, so {r} = {p, q}). With CONJ.BIN, IRR.F and CL.PROP the package is inconsistent outright (assoc_grain_refutes - CL.PROP supplies a truth p and G {p} (conj p p) = G {p} p). Whether the premises of assoc_grain_one_truth have a model with exactly one truth is not checked.
+        - id: ID.IDEM
+          rank: standalone
+          name: Idempotence of conjunction and disjunction
+          statement: |
+            conj p p = p              disj p p = p
+          sources:
+            - work: fritz2023
+              locator: p. 207
+              check: published-page
+              quote: "it might be argued that conjunction and disjunction are idempotent, so that p ◦ p = p, for ◦ being ∧ or ∨, without this trivializing the idea of conjunctive and disjunctive propositional structure. Such idempotence is again inconsistent with O–◦"
+          readings:
+            - point: transfer to CONJ.GRAIN
+              chosen: checked
+              why: idem_grain - with CONJ.GRAIN and ID.IDEM, a true conjunction conj a b forces a = b (take the second presentation conj (conj a b) (conj a b)); so with CT any two truths are identical (idem_grain_one_truth), and with CL.PROP and two distinct truths the package is inconsistent (idem_grain_refutes). No ground entry is used. ID.ASSOC yields the same with no idempotence premise (see ID.ASSOC). Independently, ID.AC's note records that idempotence with CONJ.BIN refutes IRR.F.
     - id: DISJ
       note: proposed additions to the existing family DISJ
       entries:
@@ -3906,7 +3969,7 @@ findings:
       decided: D14
       evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
       falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
-      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 read in full 0.9.17 (tenth pass - a different inconsistency of the existential rule with modality; not an antecedent); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule pattern; no antecedent found for the mixed modal status or the collapse; 0.9.17 - torza2020 p. 581 displays a three-member cycle which on this project''s inference has a necessary and a contingent member, unremarked by its author and used against a rule he rejects"
+      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 read in full 0.9.17 (eleventh pass - a different inconsistency of the existential rule with modality; not an antecedent); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule pattern; no antecedent found for the mixed modal status or the collapse; 0.9.17 - torza2020 p. 581 displays a three-member cycle which on this project''s inference has a necessary and a contingent member, unremarked by its author and used against a rule he rejects"
       fidelity: "D18 (2026-12-05) - faithful; readings and literature extended (existence premise; fine2012a p. 59; woods2018 fn. 4, p. 633, Objection 3)"
     date: 2026-11-28
     status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft)
@@ -4102,7 +4165,7 @@ findings:
       - point: existence premise (ADDED 0.9.12, D18)
         chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
         alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']
-        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions.'
+        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions. ADDED 0.9.16 - fritz2021proxy (ms pp. 13-14) develops the same CUP passage - with the contingentist full ground Fa, ∃x(x = a) and F = λx(x = a), β-conversion gives "∃F ≺ ∃F" (ms p. 14; page checked by the reviewer 2026-12-05), which Fritz reads as "one truth seems to be a ground in one capacity of itself in another capacity" (ms p. 14). So adding the existence premise produces a self-ground of its own under β; published, and stronger than the inference above. Related, not an antecedent of F27.'
       - point: FLAGGED - necessity of E
         chosen: derived from M_EX and M_SOME (NEC_E)
         why: 'Krämer calls (1) ∃p p "a theorem of any standard logic with sentential quantification". Without M_SOME the conclusion is weaker - q is true at every world where something is the case (the proof of anti_necessitation with that hypothesis; not stated as a separate theorem).'
@@ -4161,7 +4224,16 @@ findings:
       roski2020 pp. 82-83) - model LE (LE_model) has the conjunction rule, asymmetry, a
       contingent truth and E ungrounded; E helps ground E ∧ q and nothing grounds E. In the
       lean signature E is the only existential, so EX.BOLZANO's clause for other existentials
-      is vacuous there. LIMITS - the lean models are not models of the
+      is vacuous there. ADDED 0.9.16 - (6) Make the relata of ground typed proxies
+      (t-complexes) for structured propositions, as fritz2021proxy proposes (ms pp. 9-14), with
+      "(∃S*) ∀p(φ → (φ ≺ ⦃∃, λpφ⦄))" and "(∃Q*) ∀f∀p(fp → (⦃f, p⦄ ≺ ⦃∃, f⦄))" (ms pp. 11-12).
+      INFERENCE, not checked - E ≺ ⦃⦃∧, E⦄, q⦄ (the proxied conjunction rule, on the pattern of
+      (G2*), ms p. 10) and E ∧ q ≺ ⦃∃, T⦄ by (∃S*); nothing in the paper makes ⦃∃, T⦄ ground E,
+      so no circle follows. Not encodable in v1 (one type of propositions, one ground relation).
+      The cost Fritz names (ms p. 14) is that claims quantifying over all relata of ground cannot
+      be stated; by the same reasoning (INFERENCE) antisymmetry can only be stated within a type,
+      so the collapse corollary cannot be formulated in general on this view.
+      LIMITS - the lean models are not models of the
       registry's packages; a two-world model of a full package without ASYM.ANTI is not built
       (MV with a second truth value per proposition is the candidate).
     literature: >-
@@ -4399,7 +4471,7 @@ findings:
       case, besides correia2014, in which the ∃ and ∧ rules jointly close a circle. Leads
       located 2026-11-30 in the ontology.co annotated bibliography supplied by the reviewer,
       known only from its abstracts and NOT READ (Torza 2020 has since been read in full, see
-      TENTH PASS) - Torza 2020 "Ground and modality"
+      ELEVENTH PASS) - Torza 2020 "Ground and modality"
       (Inquiry 63, pp. 563-585; abstract - a subset of the logical postulates of ground "is
       incompatible with a minimal characterization of metaphysical modality"; the closest
       lead); Zanetti 2021 "Grounding and auto-abstraction" (Synthese 198, pp. 10187-10205;
@@ -4474,7 +4546,7 @@ findings:
       distinct relata of different modal status. VERDICT ON THE SEVENTH PASS - checked; no
       published antecedent of F27's direct two-rule derivation, its modal difference or the
       antisymmetry corollary. torza2020 remains NOT READ (no full text available) and is the
-      first open check (CLOSED 0.9.17 by the TENTH PASS).
+      first open check (CLOSED 0.9.17 by the ELEVENTH PASS).
       WHAT WOULD FALSIFY A NOVELTY CLAIM - the E, E ∧ q circle, or any mutual
       partial ground between a necessary and a contingent truth derived from the logical
       introduction rules, with the remark that antisymmetry or identification then fails, in
@@ -4529,7 +4601,14 @@ findings:
       applies to fn. 4 without translation; ∃p p is "trivially necessitated by anything"
       (p. 636), so Woods agrees that E is necessary. The restricted antisymmetries that his
       vacuity suggests are checked in isabelle/Vacuity_Antisymmetry.thy (see proof).
-      TENTH PASS 2026-12-05 - torza2020 read in full from the published article supplied by
+      TENTH PASS 2026-12-05 - fritz2021proxy (accepted manuscript) and fritz2023 (published)
+      read in full, from PDFs supplied by the reviewer. No antecedent. fritz2021proxy separates
+      Krämer's (∃S) from the quantified (∃Q) with β-conversion (ms p. 11), F27's route
+      (EX.PART with BETA.ID), and repairs both with proxies - a chain, "∃T grounds both ⦃∃, T⦄
+      and ⦃T, ∃T⦄; among the latter two, ⦃T, ∃T⦄ grounds ⦃∃, T⦄" (ms p. 13), no mutual
+      ground, no modal difference, no antisymmetry; see way out (6). fritz2023 has no ground
+      relation; its Theorem 8 (p. 195) is the identity-theoretic counterpart of P.FRITZ.MAIN.
+      ELEVENTH PASS 2026-12-05 - torza2020 read in full from the published article supplied by
       the reviewer (sources/Torza-2020-Ground-and-modality-Inquiry.pdf, pp. 563-585; the
       whole text read from the extraction, page images checked for the symbols on
       pp. 564-573 and 580-583; pp. 574-579, on parsimony, naturalness and functorese, read as
@@ -4709,8 +4788,9 @@ bibliography:
     needed_from_reviewer: JPL pagination, later
     note: not yet used by any entry; its impure rules should be checked against CONJ, DISJ, NEG, EX, ALL in step 2.
   kment:
-    cite: "Kment, B. (2022). Russell-Myhill and Grounding. Analysis 82(1): 49-60."
-    cite_source: 'details completed 0.9.13 from two printed bibliographies in Fritz and Jones (eds.), Higher-Order Metaphysics (OUP 2024) - the Introduction and Linnebo ch. 5 - not from the journal; page numbers cited in this registry are those of the authors file'
+    cite: "Kment, B. (2022). Russell-Myhill and Grounding. Analysis 82(1): 49-60. doi:10.1093/analys/anab028"
+    cite_source: 'details completed 0.9.13 from two printed bibliographies in Fritz and Jones (eds.), Higher-Order Metaphysics (OUP 2024) - the Introduction and Linnebo ch. 5; confirmed by the reviewer 2026-12-05 at OUP (volume, issue, pages and DOI) and by the Princeton repository record. Page numbers cited in this registry are those of the authors file'
+    erratum: 'Kment, B. (2022). Erratum - Russell-Myhill and grounding. Analysis 82(2): 298. doi:10.1093/analys/anab071. It corrects "errors in section number cross-references throughout" and changes no argument. Section numbers of this article must be read in the corrected numbering, and section numbers in the authors file may differ from both. The registry cites Kment only by authors-file page (pp. 8, 9), not by section, so no current reference is affected. DOI note (reviewer, 2026-12-05, checked at OUP): the article DOI is anab028. OUP''s erratum, and Princeton''s record of it, cite the original article as 10.1093/analys/anaa068, an error - that DOI belongs to Nathan Hanna, "Why punitive intent matters".'
     read: author's file, full text (princeton.edu/~bkment/articles/rmp.pdf)
   goodman2023:
     cite: "Goodman, J. Grounding Generalizations. Journal of Philosophical Logic. doi:10.1007/s10992-022-09689-x"
@@ -4733,8 +4813,13 @@ bibliography:
     read: 'supplied 2026-11-27; read in full 2026-11-27 (article pages 1-6, online version). Journal page (apcz.umk.pl) gives LLP 32(1), 2023, pp. 33-38, online 9 March 2022; issue pagination not checked'
     relevance: 'Wilhelm 2021 (Analysis 81(1)): immediate partial grounding plus identity conditions for propositions are inconsistent; Poggiolesi claims consistency is restored with finer-grained negation. Candidate puzzle target and consistency claim'
   fritz2023:
-    cite: "Fritz, P. (2023). Operands and Instances. Review of Symbolic Logic 16(1): 188ff. doi:10.1017/S175502032100040X"
-    read: published, pp. 188–201 verbatim
+    cite: "Fritz, P. (2023). Operands and Instances. Review of Symbolic Logic 16(1): 188-209. doi:10.1017/S175502032100040X"
+    read: 'published, open access (CC-BY); pp. 188-201 read through a fetch subagent 2026-11-27 (F2); read in full 2026-12-05 from the PDF supplied by the reviewer (sources/Fritz-2023-Operands-and-instances-RSL.pdf)'
+    relevance: 'source of proposed ID.COMM, ID.ASSOC, ID.IDEM (pp. 193, 206-207); Theorem 8 (p. 195) - unordered operand recovery for any binary operator with instance recovery for any propositional quantifier is inconsistent; Prop. 35 (p. 206) - inconsistent with predicative comprehension once an "instance of" operator is added; instance models (pp. 201-204) a template for infinite-model certificates (D4)'
+  fritz2021proxy:
+    cite: "Fritz, P. (2021). Structure by Proxy, with an Application to Grounding. Synthese 198(7). doi:10.1007/s11229-019-02450-z"
+    read: 'accepted manuscript ("Final draft", 19 pp.) supplied by the reviewer 2026-12-05, read in full; locators are manuscript pages; journal page range not verified (sources/Fritz-2021-Structure-by-proxy-Synthese-accepted-ms.pdf)'
+    relevance: 'F27 way out (6) and literature (ninth pass); F27 existence-premise reading (ms pp. 13-14); (λ) and the exception strategy of Correia 2014 and Woods 2018 - "we would have to allow every truth to ground itself" (ms p. 13)'
   fine_derosset2024a:
     cite: "Fine, K. and deRosset, L. Approaches to the Impure Logic of Ground (draft of 2024-05-09)."
     read: 'supplied by reviewer (again 2026-11-28, the same file); searched by keyword for F27, not read in full'  
@@ -4796,7 +4881,7 @@ bibliography:
   torza2020:
     cite: "Torza, A. (2020). Ground and Modality. Inquiry 63(6): 563-585. doi:10.1080/0020174X.2020.1758769"
     read: 'published article supplied by the reviewer 2026-12-05 (sources/Torza-2020-Ground-and-modality-Inquiry.pdf, pp. 563-585); read in full for F27 (2026-12-05) - whole text from the extraction, page images checked for symbols on pp. 564-573 and 580-583'
-    relevance: 'F27 literature, tenth pass - the existential rule, R-factivity, Contingentism and normality are inconsistent (p. 565); p. 581 has a three-member cycle of partial ground; not an antecedent of F27; partial ground defined as PG (p. 564, p. 582)'
+    relevance: 'F27 literature, eleventh pass - the existential rule, R-factivity, Contingentism and normality are inconsistent (p. 565); p. 581 has a three-member cycle of partial ground; not an antecedent of F27; partial ground defined as PG (p. 564, p. 582)'
   correia2017:
     cite: "Correia, F. (2017). An Impure Logic of Representational Grounding. Journal of Philosophical Logic 46(5): 507-538. doi:10.1007/s10992-016-9409-7"
     read: 'author manuscript supplied by the reviewer 2026-11-29 (31 pp., own pagination; sources/Correia-2017-Impure-logic-of-representational-grounding-JPL-author-ms.pdf); read in full for F27 (2026-11-29); journal pages not checked'
