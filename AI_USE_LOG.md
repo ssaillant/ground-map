@@ -936,6 +936,40 @@ AI-use disclosure. One entry per working session.
   verify_models.py, summarize.py, index.py and fidelity_dossier.py regenerated.
 - Not checked: the difference between membership and uniform substitution where E occurs
   inside q (stated as an inference); that down_pvac needs amalgamation (no countermodel).
+
+## 2026-12-05 - Kment DOI and erratum (registry 0.9.15-draft)
+
+- Prompt: the reviewer confirmed the Kment citation ("Russell-Myhill and grounding", Analysis
+  82(1): 49-60, 2022, doi:10.1093/analys/anab028) and noted an erratum on section-number
+  cross-references; the coordinator asked for the bibliography entry to match and to carry a
+  note on the erratum.
+- Model: to be filled in by the reviewer.
+- Work: kment entry gets the DOI and an erratum field (Analysis 82(2): 298,
+  doi:10.1093/analys/anab071, taken from the Princeton repository record through a web fetch,
+  not from OUP). Checked that no registry reference to Kment uses a section number (only
+  authors-file pp. 8, 9). Flagged, not resolved: the erratum record names the original as
+  doi:10.1093/analys/anaa068; resolved later the same day: an error in OUP's erratum (that DOI is Hanna, "Why punitive intent matters").
+- Checks: registry parses; summarize.py and index.py regenerated. No theory changed, so the
+  Isabelle build was not rerun locally (CI runs it).
+- Human review: pending.
+
+## 2026-12-05 - Fritz 2021 and 2023 leads as proposals (registry 0.9.16-draft)
+
+- Prompt: the reviewer uploaded Fritz, "Structure by Proxy" (accepted manuscript) and Fritz,
+  "Operands and Instances" (RSL 2023) without text. After the triage
+  (notes/fritz-2021-2023-triage.md in project files), he chose "All four" on the card "Turn
+  the Fritz leads into registry proposals on a branch?".
+- Model: to be filled in by the reviewer.
+- Work: proposed entries ID.COMM, ID.ASSOC and ID.IDEM (not adopted, not enumerated); new
+  theory isabelle/Fritz_Leads.thy (ID_AC_split, idem_grain, idem_grain_refutes,
+  assoc_grain_refutes; after the reviewer's follow-up of 20:01Z, which gave a stronger
+  associativity result with a two-step proof he had checked in Z3, the model certified it as
+  assoc_idem_on_truths, assoc_grain_one_truth and idem_grain_one_truth, and
+  assoc_grain_refutes now needs no truth premises); F27 way out (6), proxies (not encodable in v1); F27 ninth literature
+  pass and existence-premise note; bibliography fritz2021proxy added, fritz2023 updated.
+  Symbols lost in the manuscript's text extraction were checked on page images (ms pp. 11, 13).
+- Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;
+  summarize.py and index.py regenerated.
 - Human review: pending.
 
 ## 2026-12-05 - Vogt's Conjunction Elimination, Correia and Skiles, precedent search (registry 0.9.18-draft)
