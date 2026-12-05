@@ -891,3 +891,19 @@ AI-use disclosure. One entry per working session.
   corrected, field `fidelity` on each candidate block (printed by scripts/summarize.py).
   No entry statement, target, theorem or verdict changed. Checks: registry parses;
   summarize.py, index.py and fidelity_dossier.py regenerated; check_no_sorry.
+
+## 2026-12-05 - Routledge Handbook leads as proposals (registry 0.9.13-draft)
+
+- Prompt (reviewer, in the project thread): the reviewer uploaded a text extraction of Raven
+  (ed.) 2020, The Routledge Handbook of Metaphysical Grounding, and asked "anything of use
+  here?"; after the triage he answered "yes" to turning two leads (Bolzano's ungrounded "there
+  is something", reported by Roski; Fine's weak existential grounding as a way out of F27)
+  into registry proposals on a branch.
+- Model: to be filled in by the reviewer.
+- Work: proposed entry EX.BOLZANO (not adopted, not enumerated); F27 ways out (4) and (5);
+  F27 eighth literature pass; F26 literature note on Krämer's K_int; four bibliography
+  entries; new theory isabelle/Handbook_Leads.thy (LB_EX_WEAK, LB_weak_way_out, LE_model).
+  The handbook text is not committed.
+- Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
+  verify_models.py, summarize.py, index.py regenerated.
+- Human review: pending.

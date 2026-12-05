@@ -36,11 +36,14 @@
 # decision D17 (model MG, through finding F5, is a candidate under (d); MW is not). Version
 # 0.9.12-draft changes no entry statement, target or verdict: it records decision D18 (the
 # fidelity review of the candidate results, docs/fidelity-review.md) and the rewordings and
-# quote corrections it asks for. Reviewer
+# quote corrections it asks for. Version 0.9.13-draft changes no adopted entry, target or
+# verdict: it adds the proposed entry EX.BOLZANO and two ways out of F27 (EX.WEAK and an
+# ungrounded "something is the case", isabelle/Handbook_Leads.thy), from a reading of the
+# Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.12-draft
+registry_version: 0.9.13-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -296,6 +299,13 @@ decisions:
       - The statuses of the findings are not changed; D18 settles fidelity of the formalization, not the other points pending review on each finding.
       - Woods 2018 is now read from the published version supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf); the bibliography entry says so.
 changelog:
+  - version: 0.9.13-draft
+    date: 2026-12-05
+    changes:
+      - No adopted entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 ("yes" to turning two handbook leads into proposals).
+      - New proposed entry EX.BOLZANO (section `proposed`, family EX) - no ground for "something is the case", unrestricted partial existential grounding elsewhere; source Roski, "Bolzano", Routledge Handbook pp. 82-83 (secondhand report). Not enumerated.
+      - F27 consequence - WAYS OUT (4) EX.WEAK (fine2010 p. 108) and (5) EX.BOLZANO added, each with a lean-signature model - LB_weak_way_out and LE_model in the new theory isabelle/Handbook_Leads.thy. F27 literature - eighth pass (Routledge Handbook chs. 15, 17, 32 read in full; no antecedent). F26 literature - Krämer's system K_int (correia2020 p. 235) noted as a published ≈ without single-negation congruence.
+      - Bibliography - correia2020, thompson2020, mcsweeney2020, roski2020 added.
   - version: 0.9.12-draft
     date: 2026-12-05
     changes:
@@ -2924,6 +2934,33 @@ proposed:
                 the slide's diagonal sentence is material over PA. Non-atomicity is my addition, needed
                 only for korbmacher_found: Korbmacher's δ is a complex arithmetic sentence, not a
                 fundamental one. FLAGGED.
+    - id: EX
+      note: proposed addition to the existing family EX (0.9.13-draft); NOT adopted; not in scripts/driver.py
+      entries:
+        - id: EX.BOLZANO
+          rank: standalone
+          name: Something is the case is ungrounded; other existentials are grounded by each true instance
+          statement: |
+            (∀Γ. ¬ G Γ (ex f_id))
+            ∧ (ex f ≠ ex f_id ∧ T (app f a) ⟶ PG (app f a) (ex f))      (* adm f *)
+          sources:
+            - work: roski2020
+              locator: pp. 82-83
+              check: published-page
+              quote: "Most strikingly, he suggests that the existentially quantified truth that there is something is an example of an ungrounded truth, which is incompatible with the idea that every existential quantification is grounded in its obtaining instances (cf. Roski & Schnieder 2019: §4)."
+              note: SECONDHAND - Roski's report of Bolzano; the chapter gives no Wissenschaftslehre locator. Read from the reviewer's text extraction of the Handbook; its page footers match the printed pages (checked on ch. 18 against sources/Kramer-2020-Puzzles-Routledge-Handbook-ch18.pdf).
+          readings:
+            - point: which existential is ungrounded
+              chosen: ex f_id, "something is the case" (∃p p)
+              alternatives: ['an objectual "there is something", which the signature does not have', 'every existential whose body is trivially satisfied']
+              why: FLAGGED - Bolzano's "there is something" quantifies objectually over everything, propositions in themselves included; the registry has only propositional quantification, and ∃p p is the nearest truth. My reading.
+            - point: the other existentials
+              chosen: EX.PART for every existential not identical to ex f_id
+              alternatives: ['no claim about other existentials (only the first conjunct)', 'EX.FULL for them']
+              why: FLAGGED - Roski says Bolzano "does not suggest any systematic principles" for quantified truths (p. 82); the second conjunct is mine, added so the entry isolates the one exception. Without it the entry is just the first conjunct.
+            - point: what it blocks
+              chosen: recorded, not claimed for every variant
+              why: INFERENCE, not checked in the registry signature - the first conjunct blocks Krämer's puzzle in the form ∃p p ≺ ∃p p and the step E ∧ q ≺ E of F27 (lean model LE_model, isabelle/Handbook_Leads.thy). Variants with other bodies keep the second conjunct; e.g. ∃p(p ∨ p) with DISJ.PART would still give a two-member circle between ∃p(p ∨ p) and its instance (∃p(p ∨ p)) ∨ (∃p(p ∨ p)), as in Woods's Objection 3. Whether Krämer's package with EX.BOLZANO in place of EX.PART is consistent is not checked.
     - id: DISJ
       note: proposed additions to the existing family DISJ
       entries:
@@ -3787,7 +3824,7 @@ findings:
       evidence: "isabelle/Poggiolesi_Checks.thy - poggiolesi_full_identity"
       falsifiers: "reading identity without congruence for single negation, as Poggiolesi's own reformulation does (poggiolesi_conditions_consistent); a reply in the literature that makes the point"
       fidelity: "D18 (2026-12-05) - faithful formally; restated as the necessity of Poggiolesi's restricted Leibniz's law (p. 4) for her theorem, and the reading of ≈ as a negation congruence is no longer attributed to Wilhelm, who says only 'a version of Leibniz's law' (p. 1)"
-      literature: "not found in poggiolesi2022 and wilhelm2021; litland2022 at summary level only; no reply to Poggiolesi found (2026-11-27); a fuller search is open"
+      literature: "not found in poggiolesi2022 and wilhelm2021; litland2022 at summary level only; no reply to Poggiolesi found (2026-11-27); a fuller search is open; ADDED 0.9.13 - correia2020 p. 235 reports a published logic of ground-theoretic equivalence without single-negation congruence - Krämer's K_int replaces C2017's R5 (A ≈ B/¬A ≈ ¬B) by R6 (A ≈ B/¬¬A ≈ ¬¬B) and adds the De Morgan identities; Correia gives no reason; Krämer, Ground-Theoretic Equivalence (Synthese), not read, is the check whether the F26 mechanism is his reason"
     date: 2026-11-28
     status: checked; pending review (0.9.2-draft)
     claim: >-
@@ -3949,7 +3986,15 @@ findings:
       (3) is the reply a defender of woods2018 would give, and it concedes that plain
       antisymmetry fails. INFERENCE, not checked - in the rule-generated model MR (F19) the
       circle through ∀p(p ∨ ¬p) and its conjunction with a truth is not vacuous, so (3) would
-      not cover the universal case there. LIMITS - the lean models are not models of the
+      not cover the universal case there. ADDED 0.9.13 - (4) Fine's weak existential
+      grounding (EX.WEAK, fine2010 p. 108; restated in mcsweeney2020 p. 456) - LB satisfies its
+      lean analogue (some truth helps ground E) with ground asymmetric, a contingent truth and
+      no mutual ground (LB_weak_way_out, isabelle/Handbook_Leads.thy); like (2) it also removes
+      Krämer's puzzle. (5) Leave "something is the case" ungrounded (EX.BOLZANO, after
+      roski2020 pp. 82-83) - model LE (LE_model) has the conjunction rule, asymmetry, a
+      contingent truth and E ungrounded; E helps ground E ∧ q and nothing grounds E. In the
+      lean signature E is the only existential, so EX.BOLZANO's clause for other existentials
+      is vacuous there. LIMITS - the lean models are not models of the
       registry's packages; a two-world model of a full package without ASYM.ANTI is not built
       (MV with a second truth value per proposition is the candidate).
     literature: >-
@@ -4281,6 +4326,17 @@ findings:
       (point made by the reviewer, 2026-12-05). (iii) fine_derosset2024b (draft pp. 6-10) - its
       ∃I is for first-order quantification over a set domain of individuals; propositional
       quantification with impredicative instances is outside it.
+      EIGHTH PASS 2026-12-05 (reviewer's text extraction of the Routledge Handbook; page
+      footers checked against the ch. 18 PDF) - correia2020 ("Granularity"), thompson2020
+      ("Strict Partial Order") and mcsweeney2020 ("Logic") read in full; the Introduction, Roski
+      (ch. 5), Glazier (ch. 8), Litland (ch. 9), Skiles (ch. 10), Dixon (ch. 16), Fine (ch. 36)
+      read in the relevant part; the other chapters searched by term only. No antecedent.
+      Thompson's two-member circle (p. 266) is between ⟨P2 is true⟩ and ⟨P1 is true⟩, which
+      are necessarily equivalent; Correia contrasts p with p and p only (p. 238); McSweeney
+      restates EX.WEAK (p. 456). No chapter by Torza; Torza appears only as an editor in a
+      bibliography (Skiles, p. 161). Glazier fn. 6 (p. 129) uses "antisymmetry" for asymmetry.
+      Raven's Introduction defines partial ground as being "part of some full ground" (p. 9),
+      the registry's PG.
 
 # ---------------------------------------------------------------------------
 # Bibliography and access status
@@ -4438,6 +4494,23 @@ bibliography:
   fine_derosset2024b:
     cite: "Fine, K. and deRosset, L. Truthmaker Semantics, Ground, and Generality (draft of 2024-05-09)."
     read: supplied by reviewer; not yet mined
+  correia2020:
+    cite: "Correia, F. (2020). Granularity. In M. J. Raven (ed.), The Routledge Handbook of Metaphysical Grounding, 228-243. Routledge."
+    read: 'reviewer''s text extraction of the Handbook (uploads, 2026-12-05), read in full; not in project sources (copyrighted)'
+    relevance: 'F26 - five logics of ≈ (p. 235), Krämer''s K_int and K_ext without single-negation congruence; F27 - no antecedent; IMM - fn. 23 (p. 241) claims without proof that on the worldly approaches of Correia 2010 and Fine 2012a/b "all the principles put forward by Fritz fail"'
+  thompson2020:
+    cite: "Thompson, N. (2020). Strict Partial Order. In M. J. Raven (ed.), The Routledge Handbook of Metaphysical Grounding, 259-270. Routledge."
+    read: 'reviewer''s text extraction of the Handbook (2026-12-05), read in full'
+    relevance: 'F27 - no antecedent (eighth pass)'
+  mcsweeney2020:
+    cite: "McSweeney, M. M. (2020). Logic. In M. J. Raven (ed.), The Routledge Handbook of Metaphysical Grounding, 449-459. Routledge."
+    read: 'reviewer''s text extraction of the Handbook (2026-12-05), read in full. The "McSweeney 2020" read through fetches in F27''s first passes may be this chapter or her JAPA paper; not determined'
+    relevance: 'EG stated unrestricted (p. 449); restates Fine''s weak existential grounding (p. 456, EX.WEAK); F27 way out (4)'
+  roski2020:
+    cite: "Roski, S. (2020). Bolzano. In M. J. Raven (ed.), The Routledge Handbook of Metaphysical Grounding, 76-89. Routledge."
+    read: 'reviewer''s text extraction of the Handbook (2026-12-05), pp. 79-86 read'
+    relevance: 'source of proposed EX.BOLZANO (pp. 82-83, secondhand); Bolzano''s Aristotle''s Insight (p. 82, TR.FULL for immediate ground), Asymmetry and Transitivity of mediate ground (p. 80), Complexity for conceptual truths (p. 86)'
+    needed_from_reviewer: 'Roski and Schnieder 2019, sect. 4, if EX.BOLZANO is to be adopted'
   kramer2020:
     cite: "Krämer, S. (2020). Puzzles. In M. J. Raven (ed.), The Routledge Handbook of Metaphysical Grounding, 271-282. Routledge."
     read: 'published chapter supplied by the reviewer 2026-11-29 (sources/Kramer-2020-Puzzles-Routledge-Handbook-ch18.pdf), read in full for F27'
