@@ -937,3 +937,33 @@ AI-use disclosure. One entry per working session.
 - Not checked: the difference between membership and uniform substitution where E occurs
   inside q (stated as an inference); that down_pvac needs amalgamation (no countermodel).
 - Human review: pending.
+
+## 2026-12-05 - Finding F27: Woods's uniform substitution, and decision D19 (registry 0.9.17-draft)
+
+- Tool: Claude Code (cloud session). Model: to be filled in by the reviewer.
+- Prompt (reviewer, 2026-12-05, on the two questions put to him with the check of 0.9.14):
+  "Include the second circle as a short conditional result." "Keep the qualification 'with
+  partial substantive irreflexivity' attached to 'only the weaker restriction survives.'"
+  "Keep membership substitution for this paper and label its scope." "Also state explicitly
+  that up_pvac_cut, the result for every total ground, assumes mINT." He gave a hand test
+  for E embedded in q (q = □E → r, B = ¬r, two mutually accessible worlds) and noted that
+  "Joint satisfiability of the full package under uniform substitution remains to be
+  checked."
+- What the model did: wrote isabelle/Vacuity_Uniform.thy - uniform substitution as a
+  parameter of the lean signature, an agreement lemma with substitution by membership, the
+  theorems that carry over (udown_vac, udown_pvac, uup_vac_cut, usecond_circle,
+  uboth_identifies, uboth_psi_collapse), the reviewer's test as a theorem
+  (embedded_defeats), and models LU (Cut) and LW (no Cut) for joint satisfiability. Recorded
+  decision D19; restated the limits, the reading and way out (3) of F27; quoted the
+  reviewer's proof of the second result beside the theorem names.
+- Order of events, for the record: the model had recommended keeping substitution by
+  membership, then, asked why, revised its recommendation to "check the uniform reading as
+  well" and began the theory; the reviewer's decision to keep membership arrived while that
+  work was under way. The theory adds a second definition and changes nothing in
+  isabelle/Vacuity_Antisymmetry.thy.
+- Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
+  verify_models.py, summarize.py, index.py and fidelity_dossier.py regenerated.
+- Not checked: occurrences that are only embedded (Woods p. 640 counts them); simultaneous
+  substitution (Woods fn. 29); whether up_pvac_cut has a general analogue on the uniform
+  reading (it holds in LU for q without E inside); the models are of the lean signature.
+- Human review: pending.

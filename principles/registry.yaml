@@ -42,11 +42,15 @@
 # Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Version 0.9.14-draft
 # changes no entry, target or verdict: it extends finding F27 with the check of antisymmetry
 # restricted by Woods's vacuity (isabelle/Vacuity_Antisymmetry.thy) and a full reading of
-# Woods 2018. Reviewer
+# Woods 2018. Version 0.9.17-draft changes no entry, target or verdict: it records decision
+# D19 (substitution by membership is kept and its scope labelled; the second circle is a
+# conditional result; "only the weaker restriction survives" is qualified) and adds the
+# check of Woods's uniform substitution (isabelle/Vacuity_Uniform.thy). The numbers 0.9.15
+# and 0.9.16 belong to a change open at the same time (pull request 29). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.14-draft
+registry_version: 0.9.17-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -301,7 +305,33 @@ decisions:
       - Each candidate block gets a field `fidelity` recording the outcome; docs/results.md section 7 prints it (scripts/summarize.py).
       - The statuses of the findings are not changed; D18 settles fidelity of the formalization, not the other points pending review on each finding.
       - Woods 2018 is now read from the published version supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf); the bibliography entry says so.
+  - id: D19
+    date: 2026-12-05
+    decided_by: Said Saillant (reviewer), 2026-12-05, on the two questions put to him with the check of 0.9.14 - "Include the second circle as a short conditional result"; "Keep the qualification 'with partial substantive irreflexivity' attached to 'only the weaker restriction survives'"; "Keep membership substitution for this paper and label its scope"; "state explicitly that up_pvac_cut, the result for every total ground, assumes mINT"
+    implemented_in: 0.9.17-draft
+    question: how finding F27's check of antisymmetry restricted by Woods's vacuity (0.9.14) is to be stated - which substitution defines vacuity, what qualifies the verdict on the two restrictions, and whether the second circle is a result
+    decision: >-
+      Substitution by membership remains the definition used by the theorems of
+      isabelle/Vacuity_Antisymmetry.thy, and its scope is labelled - it agrees with Woods's
+      uniform substitution for the displayed grounds of the theorems, not for every total
+      ground. The second circle (E ∧ q and E ∧ (E ∧ q)) is a result of F27, stated
+      conditionally on its premises. "Only the weaker restriction survives" is asserted
+      only with partial substantive irreflexivity; LR_model is mentioned in one sentence and
+      both_chain in a note. Wherever up_pvac_cut is cited its assumption mINT is stated.
+    checks: isabelle/Vacuity_Uniform.thy - the reviewer's test for E embedded in q (embedded_defeats; his instance in LU_q0_not_uvac) and the question he left open, "Joint satisfiability of the full package under uniform substitution" (LU_model, LW_model, LR_uniform, LT_uniform)
+    choices_made_in_applying_it:
+      - The check of uniform substitution was begun on my recommendation before the reviewer's decision reached me. It adds a second definition beside the first and changes nothing in isabelle/Vacuity_Antisymmetry.thy.
+      - The reviewer's test is proved for any proposition b and worlds w, v with b true at w, b false at v, v accessible from w and r false at w; his instance (b the negation of r, two mutually accessible worlds) is the case checked in model LU.
+      - The models LU and LW add negation and necessity to the language of LP and LQ, so that the reviewer's instance exists in the model in which the package is certified. Negations and necessity formulas have no grounds there, since the package has no rules for them.
+      - The uniform notions treat only occurrences that include an occurrence as a member; substitution is one pass.
+      - The version is 0.9.17 because 0.9.15 and 0.9.16 are used by pull request 29, open at the same time.
 changelog:
+  - version: 0.9.17-draft
+    date: 2026-12-05
+    changes:
+      - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Decision D19 recorded.
+      - F27 proof - the LIMITS of the part RESTRICTED ANTISYMMETRY restated with the scope of substitution by membership; new part UNIFORM SUBSTITUTION from the new theory isabelle/Vacuity_Uniform.thy (locale vsub; agree, udown_vac, udown_pvac, uup_vac_cut, usecond_circle, uboth_identifies, uboth_psi_collapse, embedded_defeats; lean models LU and LW; LR_uniform, LT_uniform). F27 readings - the point on vacuity records D19 and the scope. F27 consequence - way out (3) qualified ("with PSI"), the second circle stated as a conditional result with the reviewer's proof, the assumption mINT of up_pvac_cut stated.
+      - The inference recorded in 0.9.14 as not checked (with E inside q, E need not be vacuous in E, q < E ∧ q even with Cut) is now checked, in a stronger form due to the reviewer (by factivity, for q = □E → r).
   - version: 0.9.14-draft
     date: 2026-12-05
     changes:
@@ -3987,14 +4017,58 @@ findings:
       conjunction pointwise so that E ∧ q is q - ANTI_BOTH with Cut, amalgamation and a
       contingent truth; PSI fails, as both_psi_collapse requires); LT_model (one world, the
       two truth values - all premises of both_psi_collapse hold together, so they are not
-      contradictory). LIMITS - substitution is by membership, so occurrences of x inside
-      other members of Γ are not replaced; this agrees with Woods's uniform substitution for
-      the grounding facts of the theorems when x is not a constituent of another member.
-      INFERENCE, not checked - for a q in which E occurs, uniform substitution also replaces
-      E inside q, and E then need not be vacuous in E, q < E ∧ q even with Cut. The models
-      are of the lean signature, not of the registry's packages; LP's ground is not closed
-      under amalgamation; that down_pvac needs more than the singleton existential rule is
-      not shown by a model.
+      contradictory). LIMITS (RESTATED 0.9.17, decision D19) - substitution is by membership,
+      so occurrences of x inside other members of Γ are not replaced. SCOPE - this agrees
+      with Woods's uniform substitution on a grounding fact when x is not a constituent of
+      another member of its grounds. That holds for the displayed grounds of the theorems -
+      E ∧ q < E (one ground), E, A < E ∧ A with A = E ∧ q (A is not inside E), and
+      E, q < E ∧ q when E is not inside q. It does not hold for every total ground - other
+      total grounds can have the substituted proposition inside another member (E, E ∧ s, q
+      is a total ground of E ∧ q in LP) - so down_pvac and up_pvac_cut, which speak of every
+      total ground, are theorems about membership substitution; up_pvac_cut assumes mINT.
+      The models are of the lean signature, not of the registry's packages; LP's ground is
+      not closed under amalgamation; that down_pvac needs more than the singleton
+      existential rule is not shown by a model.
+      UNIFORM SUBSTITUTION (0.9.17, decision D19) - isabelle/Vacuity_Uniform.thy adds a
+      substitution operation sb to the lean signature as a parameter (locale vsub; one
+      assumption, sb x b x = b) and defines uvac, upvac, UPSI, UANTI_ONE and UANTI_BOTH as
+      before, with the image of the grounds under sb in the place of "b and the other
+      members"; the conclusion is held fixed (Woods p. 641). (a) agree - the two definitions
+      coincide on Γ < c when substitution for x changes no other member of Γ. (b) Carried
+      over to the uniform reading - udown_vac; udown_pvac (every total ground of E, embedded
+      occurrences included - whatever the substitution does, the modified grounds are a
+      non-empty set of truths; existential rule and amalgamation); usecond_circle,
+      uboth_identifies, uboth_psi_collapse (given INERT - substitution for a conjunction
+      E ∧ q other than E leaves E alone) - the second circle and the collapse are the same
+      on Woods's reading, because A has no occurrence inside the other ground E and one
+      failed substitution in one total ground defeats his "for all" condition; uup_vac_cut
+      (Cut suffices for the displayed grounds E, q when substitution for E leaves q alone).
+      NOT carried over - up_pvac_cut; in model LU its conclusion holds for a q without E
+      inside (LU_up_upvac), and nothing general is proved. (c) E inside q - embedded_defeats,
+      the reviewer's test of 2026-12-05 ("take two mutually accessible worlds, with r true
+      here and false there. Set q = (□E → r). Uniformly replace E by B = ¬r in the grounds
+      {E, q}. At the other world, B and □B → r are both true, while the fixed conclusion
+      E ∧ q is false. Factivity defeats uniform vacuity; Cut cannot repair that instance").
+      Proved for any b true at a world w that sees a world where b is false, with r false
+      at w; the hypotheses are factivity, classical conjunction with E true everywhere, and
+      the truth conditions of □ and →; Cut is not among them. In LU the instance is vacuous
+      by membership (LU_q0_vac, by Cut) and not vacuous uniformly (LU_q0_not_uvac). Without
+      modal vocabulary the readings also differ in LU for q = E ∧ r (LU_conj_not_uvac);
+      that is a fact about LU's ground relation, not a consequence of factivity. (d) Joint
+      satisfiability under uniform substitution - LU_model (formulas from atoms and E by a
+      free conjunction, negation and necessity; worlds all sets of atoms, every world sees
+      every world; ground as in LP, negations and necessity formulas ungrounded - the two
+      rules at every world, factivity, Cut, mINT, transitivity of partial ground, contingent
+      truths, UPSI and UANTI_ONE; UANTI_BOTH and plain antisymmetry fail); LW_model (the
+      same without Cut, as LQ - E is uniformly non-vacuous in every total ground of E ∧ p0
+      of which it is a member); LR_uniform and LT_uniform (where propositions have no
+      constituents the only substitution is the replacement of a proposition, and the
+      uniform principles are the membership principles; LT satisfies INERT, so the premises
+      of uboth_psi_collapse are jointly satisfiable). LIMITS - only occurrences that include
+      an occurrence as a member are treated, while Woods also counts a proposition as
+      occurring when it is only embedded (p. 640); substitution is one pass, and Woods's
+      fn. 29 leaves simultaneous substitution open; the premises of udown_pvac are certified
+      together only in LR, where substitution is trivial.
     modal_extension: >-
       The registry has one world. The theory adds a valuation V :: 'w ⇒ prp ⇒ bool (truth of a
       proposition at a world) as a parameter of the theorems, with named clauses - M_CONJ (a true
@@ -4018,9 +4092,9 @@ findings:
         alternatives: ['antisymmetry of weak partial ground (correia 2017, p. 525, as reported by lovett2020 fn. 33; not read)', 'an antisymmetry restricted to non-vacuous ground, on the pattern of Woods''s SUBSTANTIVE IRREFLEXIVITY (not in Woods)']
         why: 'woods2018 fn. 4 (p. 632) - "Obviously, if there are cases of reflexive grounding, then these very cases are also recherché cases of symmetric ground. So ASYMMETRY will have to be weakened to ANTISYMMETRY." He does not write the principle out or restrict it (checked 0.9.12, D18, against the published version; earlier read through a fetch, fragments). His thesis is distinct (p. 633) - "Grounding is not irreflexive, but it is substantively irreflexive—it is never the case that something is non-vacuously grounded in itself"; F27''s corollary bears on the footnote, read as antisymmetry for all partial ground, and not on the thesis.'
       - point: FLAGGED - vacuity and the restricted antisymmetries (ADDED 0.9.14)
-        chosen: Woods's vacuity read modally and by membership; his "for all" clause for partial ground; two restrictions of antisymmetry, ANTI_ONE and ANTI_BOTH, both constructions of this project
-        alternatives: ['uniform substitution in embedded occurrences as well (Woods p. 640 allows the proposition to occur "by being embedded in some more complex proposition")', 'vacuity in some total ground instead of every one', 'the one-world test of decision D2 (vacW)']
-        why: 'woods2018 p. 640 - "A proposition A occurs vacuously in a grounding fact γ when A occurs in the grounds of γ and, for any proposition B, γ A/B holds anywhere the (modified) grounds of γ A/B are true." P. 644 - "we define vacuous occurrence for partial grounding in terms of a component occurring vacuously in any set of total grounds extending the partial grounds". Woods states no antisymmetry principle, restricted or not (fn. 4 has the only occurrence of the word), and no conjunction rule. INFERENCE, not checked - on the alternative "some total ground", with Cut the direction from E ∧ q to E ∧ (E ∧ q) is vacuous in the total ground q, E ∧ q; so both_identifies and both_psi_collapse depend on the "for all" clause, which is Woods''s text.'
+        chosen: Woods's vacuity read modally and by membership (kept by decision D19, with its scope labelled); his "for all" clause for partial ground; two restrictions of antisymmetry, ANTI_ONE and ANTI_BOTH, both constructions of this project
+        alternatives: ['uniform substitution in embedded occurrences as well (Woods p. 640 - "let γ A/B be the result of uniformly substituting the proposition B for A in the grounds of γ. Suppose γ is A, A ∨ C < G. γ A/B is then B, B ∨ C < G"); checked beside the chosen reading in isabelle/Vacuity_Uniform.thy (0.9.17)', 'vacuity in some total ground instead of every one', 'the one-world test of decision D2 (vacW)']
+        why: 'woods2018 p. 640 - "A proposition A occurs vacuously in a grounding fact γ when A occurs in the grounds of γ and, for any proposition B, γ A/B holds anywhere the (modified) grounds of γ A/B are true." P. 644 - "we define vacuous occurrence for partial grounding in terms of a component occurring vacuously in any set of total grounds extending the partial grounds". Woods states no antisymmetry principle, restricted or not (fn. 4 has the only occurrence of the word), and no conjunction rule. INFERENCE, not checked - on the alternative "some total ground", with Cut the direction from E ∧ q to E ∧ (E ∧ q) is vacuous in the total ground q, E ∧ q; so both_identifies and both_psi_collapse depend on the "for all" clause, which is Woods''s text. SCOPE of substitution by membership (ADDED 0.9.17, D19) - it agrees with uniform substitution for the displayed grounds of the theorems and not for every total ground (see proof, LIMITS); the verdict on the two restrictions, the second circle and the collapse are the same on both readings; the one statement that differs is "Cut suffices for the direction from E to E ∧ q", which on the uniform reading fails for a q with E inside (embedded_defeats).'
       - point: FLAGGED - identity
         chosen: HOL identity on prp; V w is a function of the proposition
         why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry.'
@@ -4053,10 +4127,30 @@ findings:
       direction from E ∧ q to E, needs no Cut, and is consistent with Cut, PSI, structured
       conjunction and contingent truths (LP_model). ANTI_BOTH (identical unless both
       directions are vacuous) needs the direction from E to E ∧ q to be vacuous, for which
-      Cut suffices, and is then defeated by a second circle, between E ∧ q and E ∧ (E ∧ q) -
-      with PSI no truth is contingent (both_psi_collapse); without PSI and with Cut any two
-      truths are comparable by necessitation (both_chain). So (3) is available only in the
-      form ANTI_ONE. INFERENCE, not checked - in the rule-generated model MR (F19) the
+      Cut suffices (by membership; for every total ground, up_pvac_cut, on the further
+      assumption mINT that an actual grounding fact holds wherever its grounds are true; on
+      Woods's uniform substitution not for a q with E inside - embedded_defeats), and is
+      then defeated by a second circle, between E ∧ q and E ∧ (E ∧ q). QUALIFIED 0.9.17
+      (decision D19) - with partial substantive irreflexivity, (3) is available only in the
+      form ANTI_ONE. Without PSI the stronger form is consistent with Cut, amalgamation and
+      a contingent truth (LR_model, conjunction unstructured). NOTE - with Cut and without
+      PSI the stronger form makes any two truths comparable by necessitation (both_chain).
+      SECOND RESULT (decision D19), conditional on its premises - given factivity, the
+      conjunction rule, the existential rule, classical conjunction with E true at every
+      world, and transitivity of partial ground, ANTI_BOTH and PSI together leave no
+      contingent truth; no Cut is used (both_psi_collapse; on uniform substitution
+      uboth_psi_collapse; premises jointly satisfiable, LT_model). The reviewer's proof
+      (2026-12-05) - "Let q be an actually true contingent proposition, A = E ∧ q, and
+      C = E ∧ A. Conjunction gives A ≺ C. The existential rule gives C ≺ E, and E ≺ A, so
+      transitivity gives C ≺ A. Now replace A by E in the total grounds {E, A} of C. At a
+      world where q is false, the modified grounds are true and C is false. By factivity,
+      that occurrence is non-vacuous. The stronger restriction therefore identifies A and
+      C, making this very occurrence a non-vacuous case of self-grounding. Partial
+      substantive irreflexivity rules it out." Of the premises, the conjunction rule is not
+      in Woods; transitivity of partial ground is granted in his Objection 6 (p. 645 - "By
+      transitivity for partial grounding"), which he answers by vacuity (p. 646) and not by
+      questioning the step; ANTI_BOTH is this project's construction, so the result tests
+      the project's proposed restriction and not a principle Woods states. INFERENCE, not checked - in the rule-generated model MR (F19) the
       circle through ∀p(p ∨ ¬p) and its conjunction with a truth is not vacuous, so (3) would
       not cover the universal case there. ADDED 0.9.13 - (4) Fine's weak existential
       grounding (EX.WEAK, fine2010 p. 108; restated in mcsweeney2020 p. 456) - LB satisfies its
