@@ -40,14 +40,17 @@
 # verdict: it adds the proposed entry EX.BOLZANO and two ways out of F27 (EX.WEAK and an
 # ungrounded "something is the case", isabelle/Handbook_Leads.thy), from a reading of the
 # Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Version 0.9.14-draft
-# changes only the bibliography (Kment's DOI and erratum). Version 0.9.15-draft changes no
-# adopted entry, target or verdict: from a reading of Fritz 2021 ("Structure by Proxy") and
-# Fritz 2023 ("Operands and Instances") it adds the proposed entries ID.COMM, ID.ASSOC and
-# ID.IDEM (isabelle/Fritz_Leads.thy) and a sixth way out of F27. Reviewer
+# changes no entry, target or verdict: it extends finding F27 with the check of antisymmetry
+# restricted by Woods's vacuity (isabelle/Vacuity_Antisymmetry.thy) and a full reading of
+# Woods 2018. Version 0.9.15-draft changes only the bibliography (Kment's DOI and
+# erratum). Version 0.9.16-draft changes no adopted entry, target or verdict: from a reading
+# of Fritz 2021 ("Structure by Proxy") and Fritz 2023 ("Operands and Instances") it adds the
+# proposed entries ID.COMM, ID.ASSOC and ID.IDEM (isabelle/Fritz_Leads.thy) and a sixth way
+# out of F27. Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.15-draft
+registry_version: 0.9.16-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -303,17 +306,23 @@ decisions:
       - The statuses of the findings are not changed; D18 settles fidelity of the formalization, not the other points pending review on each finding.
       - Woods 2018 is now read from the published version supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf); the bibliography entry says so.
 changelog:
-  - version: 0.9.15-draft
+  - version: 0.9.16-draft
     date: 2026-12-05
     changes:
       - No adopted entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 (option "All four" on the proposal card after the reading of the two Fritz papers he uploaded).
       - New proposed entries ID.COMM, ID.ASSOC, ID.IDEM (section `proposed`, family ID) - ID.AC split into its three identities, after fritz2023 pp. 193, 206-207. New theory isabelle/Fritz_Leads.thy - ID_AC_split, idem_grain, idem_grain_refutes (CONJ.GRAIN, ID.IDEM, CL.PROP and two distinct truths are inconsistent), assoc_grain_refutes (CONJ.GRAIN, ID.ASSOC, CONJ.BIN, IRR.F, CL.PROP and three truths, two of them distinct). ID.AC's idempotence note points to the proposal.
-      - F27 consequence - WAY OUT (6) proxies (t-complexes, fritz2021proxy ms pp. 11-14), not encodable in v1. F27 literature - ninth pass (fritz2021proxy and fritz2023 read in full; no antecedent). F27 existence-premise reading - Fritz's contingentist self-ground (ms pp. 13-14) noted.
+      - F27 consequence - WAY OUT (6) proxies (t-complexes, fritz2021proxy ms pp. 11-14), not encodable in v1. F27 literature - tenth pass (fritz2021proxy and fritz2023 read in full; no antecedent). F27 existence-premise reading - Fritz's contingentist self-ground (ms pp. 13-14) noted.
       - Bibliography - fritz2021proxy added; fritz2023 now read in full (pp. 188-209), PDF in sources.
-  - version: 0.9.14-draft
+  - version: 0.9.15-draft
     date: 2026-12-05
     changes:
       - Bibliography only - kment gets its DOI (10.1093/analys/anab028, confirmed by the reviewer) and an erratum field (Analysis 82(2) 298, section-number cross-references; the erratum's own citation of the article DOI, anaa068, is wrong). No registry reference to Kment uses a section number, so nothing else changes.
+  - version: 0.9.14-draft
+    date: 2026-12-05
+    changes:
+      - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 ("please check Judgment 2 in Isabelle"; "Credit Woods's Objection 3 as a precedent for the two-member circle and its rule pattern. Keep the mixed modal status and collapse as the features for which no antecedent has yet been found.").
+      - F27 proof - new part RESTRICTED ANTISYMMETRY, from the new theory isabelle/Vacuity_Antisymmetry.thy (Woods's vacuity read modally; two restrictions ANTI_ONE and ANTI_BOTH; down_vac, down_pvac, up_vac_cut, up_pvac_cut, second_circle, both_identifies, both_psi_collapse, both_chain; lean models LP, LQ, LR, LT). F27 readings - new point on vacuity and the two restrictions. F27 consequence - way out (3) restated (only ANTI_ONE is available). F27 literature - ninth pass (woods2018 read in full; Objection 3 credited as a precedent for the two-member circle and its rule pattern).
+      - Bibliography - woods2018 entry records the full reading.
   - version: 0.9.13-draft
     date: 2026-12-05
     changes:
@@ -1300,7 +1309,7 @@ families:
           - point: idempotence
             chosen: included
             alternatives: ['AC without idempotence']
-            why: INFERENCE - idempotence plus CONJ.BIN gives G {p} p for true p, refuting IRR.F; included so the map shows it. Split into its own rank if that result swamps the family. 0.9.15 - the split into ID.COMM, ID.ASSOC and ID.IDEM is proposed (section `proposed`), after fritz2023 pp. 193, 206-207; not adopted.
+            why: INFERENCE - idempotence plus CONJ.BIN gives G {p} p for true p, refuting IRR.F; included so the map shows it. Split into its own rank if that result swamps the family. 0.9.16 - the split into ID.COMM, ID.ASSOC and ID.IDEM is proposed (section `proposed`), after fritz2023 pp. 193, 206-207; not adopted.
       - id: ID.DN
         rank: 2
         name: Double negation identity
@@ -2977,7 +2986,7 @@ proposed:
               chosen: recorded, not claimed for every variant
               why: INFERENCE, not checked in the registry signature - the first conjunct blocks Krämer's puzzle in the form ∃p p ≺ ∃p p and the step E ∧ q ≺ E of F27 (lean model LE_model, isabelle/Handbook_Leads.thy). Variants with other bodies keep the second conjunct; e.g. ∃p(p ∨ p) with DISJ.PART would still give a two-member circle between ∃p(p ∨ p) and its instance (∃p(p ∨ p)) ∨ (∃p(p ∨ p)), as in Woods's Objection 3. Whether Krämer's package with EX.BOLZANO in place of EX.PART is consistent is not checked.
     - id: ID
-      note: proposed split of the existing entry ID.AC (0.9.15-draft); NOT adopted; not in scripts/driver.py. ID_AC_split (isabelle/Fritz_Leads.thy) - ID.AC is the conjunction of the three.
+      note: proposed split of the existing entry ID.AC (0.9.16-draft); NOT adopted; not in scripts/driver.py. ID_AC_split (isabelle/Fritz_Leads.thy) - ID.AC is the conjunction of the three.
       entries:
         - id: ID.COMM
           rank: standalone
@@ -3928,7 +3937,7 @@ findings:
       decided: D14
       evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
       falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
-      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643)"
+      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule pattern; no antecedent found for the mixed modal status or the collapse"
       fidelity: "D18 (2026-12-05) - faithful; readings and literature extended (existence premise; fine2012a p. 59; woods2018 fn. 4, p. 633, Objection 3)"
     date: 2026-11-28
     status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft)
@@ -3999,6 +4008,55 @@ findings:
       (E helps ground itself, the conjunction rule, antisymmetry, transitivity and a contingent
       truth, with the existential rule failing at the instance E ∧ q - so E ∧ q does not help
       ground E); lean_mutual (the structural form in the lean signature).
+      RESTRICTED ANTISYMMETRY (0.9.14, at the reviewer's request of 2026-12-05) -
+      isabelle/Vacuity_Antisymmetry.thy, in a lean signature with ground indexed by worlds
+      (locale vlean - truth at a world, a conjunction, E, full ground at a world; E true at
+      every world). vac Γ x c is Woods's vacuity (p. 640), modal and by membership - x is a
+      member of Γ and, for every b, wherever b and the other members of Γ are true they
+      ground c. pvac x c is his clause for partial ground (p. 644) - vacuous in every total
+      ground of c that has x as a member. PSI is his PARTIAL SUBSTANTIVE IRREFLEXIVITY. Two
+      restrictions of antisymmetry, neither of them in Woods - ANTI_ONE (two propositions
+      that help ground each other are identical unless at least one of the two directions is
+      vacuous) and ANTI_BOTH (unless both are); ANTI_BOTH is the stronger principle.
+      (i) The direction from E ∧ q to E is vacuous without Cut - down_vac (for the grounding
+      fact E ∧ q < E, from the existential rule alone), down_pvac (for every total ground of
+      E, from the existential rule and infinitary amalgamation). (ii) With Cut the direction
+      from E to E ∧ q is vacuous - up_vac_cut (for the fact E, q < E ∧ q; existential rule,
+      conjunction rule, Cut), up_pvac_cut (for every total ground of any proposition, given
+      also that actual grounding facts hold wherever their grounds are true, mINT - with Cut
+      and the existential rule E is a vacuous ground wherever it is a ground). (iii) Without
+      Cut the other premises do not settle that direction - model LQ (LQ_model) has the two
+      rules at every world, factivity, mINT, transitivity of partial ground, PSI, ANTI_ONE
+      and contingent truths, Cut fails, and E occurs non-vacuously in every total ground of
+      E ∧ q0 of which it is a member; model LP (LP_model) has the same premises with Cut, and
+      there the occurrence is vacuous. So ANTI_ONE exempts the circle with or without Cut;
+      ANTI_BOTH exempts it only if the direction from E to E ∧ q is vacuous
+      (both_requires_up), for which Cut suffices. (iv) ANTI_BOTH fails for another reason,
+      with or without Cut. vac_necessitates - if x occurs vacuously in Γ < c, then c is true
+      wherever the other members of Γ and any one further truth are. conj_vac_left,
+      conj_vac_right - a conjunct occurs vacuously in the conjunction rule's grounding fact
+      only if the other conjunct necessitates it (E qualifies because everything necessitates
+      E). second_circle - A = E ∧ q and E ∧ A help ground each other (conjunction rule one
+      way; existential rule, conjunction rule and transitivity of partial ground the other),
+      and A occurs vacuously in E, A < E ∧ A only if q is necessary. both_identifies - so
+      ANTI_BOTH gives E ∧ q = E ∧ (E ∧ q) for every contingent truth q. both_psi_collapse -
+      with PSI as well, no truth is contingent, because the identity makes E ∧ q a
+      non-vacuous ground of itself; no Cut is used. both_chain - without PSI and with Cut,
+      ANTI_BOTH makes any two truths comparable by necessitation (one is true wherever the
+      other is). Certificates - LP_model (free conjunction over atoms and E, worlds all sets
+      of atoms, ground closed under Cut - PSI and ANTI_ONE hold with contingent truths;
+      ANTI_BOTH and plain antisymmetry fail); LR_model (two worlds, four propositions,
+      conjunction pointwise so that E ∧ q is q - ANTI_BOTH with Cut, amalgamation and a
+      contingent truth; PSI fails, as both_psi_collapse requires); LT_model (one world, the
+      two truth values - all premises of both_psi_collapse hold together, so they are not
+      contradictory). LIMITS - substitution is by membership, so occurrences of x inside
+      other members of Γ are not replaced; this agrees with Woods's uniform substitution for
+      the grounding facts of the theorems when x is not a constituent of another member.
+      INFERENCE, not checked - for a q in which E occurs, uniform substitution also replaces
+      E inside q, and E then need not be vacuous in E, q < E ∧ q even with Cut. The models
+      are of the lean signature, not of the registry's packages; LP's ground is not closed
+      under amalgamation; that down_pvac needs more than the singleton existential rule is
+      not shown by a model.
     modal_extension: >-
       The registry has one world. The theory adds a valuation V :: 'w ⇒ prp ⇒ bool (truth of a
       proposition at a world) as a parameter of the theorems, with named clauses - M_CONJ (a true
@@ -4021,13 +4079,17 @@ findings:
         chosen: ASYM.ANTI for the registry's partial ground (strict and factive, defined from strict full ground), with no irreflexivity entry
         alternatives: ['antisymmetry of weak partial ground (correia 2017, p. 525, as reported by lovett2020 fn. 33; not read)', 'an antisymmetry restricted to non-vacuous ground, on the pattern of Woods''s SUBSTANTIVE IRREFLEXIVITY (not in Woods)']
         why: 'woods2018 fn. 4 (p. 632) - "Obviously, if there are cases of reflexive grounding, then these very cases are also recherché cases of symmetric ground. So ASYMMETRY will have to be weakened to ANTISYMMETRY." He does not write the principle out or restrict it (checked 0.9.12, D18, against the published version; earlier read through a fetch, fragments). His thesis is distinct (p. 633) - "Grounding is not irreflexive, but it is substantively irreflexive—it is never the case that something is non-vacuously grounded in itself"; F27''s corollary bears on the footnote, read as antisymmetry for all partial ground, and not on the thesis.'
+      - point: FLAGGED - vacuity and the restricted antisymmetries (ADDED 0.9.14)
+        chosen: Woods's vacuity read modally and by membership; his "for all" clause for partial ground; two restrictions of antisymmetry, ANTI_ONE and ANTI_BOTH, both constructions of this project
+        alternatives: ['uniform substitution in embedded occurrences as well (Woods p. 640 allows the proposition to occur "by being embedded in some more complex proposition")', 'vacuity in some total ground instead of every one', 'the one-world test of decision D2 (vacW)']
+        why: 'woods2018 p. 640 - "A proposition A occurs vacuously in a grounding fact γ when A occurs in the grounds of γ and, for any proposition B, γ A/B holds anywhere the (modified) grounds of γ A/B are true." P. 644 - "we define vacuous occurrence for partial grounding in terms of a component occurring vacuously in any set of total grounds extending the partial grounds". Woods states no antisymmetry principle, restricted or not (fn. 4 has the only occurrence of the word), and no conjunction rule. INFERENCE, not checked - on the alternative "some total ground", with Cut the direction from E ∧ q to E ∧ (E ∧ q) is vacuous in the total ground q, E ∧ q; so both_identifies and both_psi_collapse depend on the "for all" clause, which is Woods''s text.'
       - point: FLAGGED - identity
         chosen: HOL identity on prp; V w is a function of the proposition
         why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry.'
       - point: existence premise (ADDED 0.9.12, D18)
         chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
         alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']
-        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions. ADDED 0.9.15 - fritz2021proxy (ms pp. 13-14) develops the same CUP passage - with the contingentist full ground Fa, ∃x(x = a) and F = λx(x = a), β-conversion gives "∃F ≺ ∃F". So adding the existence premise produces a self-ground of its own under β; published, and stronger than the inference above. Related, not an antecedent of F27.'
+        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions. ADDED 0.9.16 - fritz2021proxy (ms pp. 13-14) develops the same CUP passage - with the contingentist full ground Fa, ∃x(x = a) and F = λx(x = a), β-conversion gives "∃F ≺ ∃F". So adding the existence premise produces a self-ground of its own under β; published, and stronger than the inference above. Related, not an antecedent of F27.'
       - point: FLAGGED - necessity of E
         chosen: derived from M_EX and M_SOME (NEC_E)
         why: 'Krämer calls (1) ∃p p "a theorem of any standard logic with sentential quantification". Without M_SOME the conclusion is weaker - q is true at every world where something is the case (the proof of anti_necessitation with that hypothesis; not stated as a separate theorem).'
@@ -4046,7 +4108,17 @@ findings:
       well. (3) Restrict antisymmetry to non-vacuous ground, as Woods restricts irreflexivity;
       LA_model satisfies such a restriction (L_ANTI_VAC) with a contingent truth. JUDGMENT -
       (3) is the reply a defender of woods2018 would give, and it concedes that plain
-      antisymmetry fails. INFERENCE, not checked - in the rule-generated model MR (F19) the
+      antisymmetry fails. RESTATED 0.9.14 - L_ANTI_VAC in LA is cruder than Woods's vacuity
+      (E ∧ q is there grounded by every truth on its own). With his modal definition
+      (isabelle/Vacuity_Antisymmetry.thy) the restriction has two forms. ANTI_ONE (identical
+      unless at least one direction is vacuous) exempts the circle through the vacuity of the
+      direction from E ∧ q to E, needs no Cut, and is consistent with Cut, PSI, structured
+      conjunction and contingent truths (LP_model). ANTI_BOTH (identical unless both
+      directions are vacuous) needs the direction from E to E ∧ q to be vacuous, for which
+      Cut suffices, and is then defeated by a second circle, between E ∧ q and E ∧ (E ∧ q) -
+      with PSI no truth is contingent (both_psi_collapse); without PSI and with Cut any two
+      truths are comparable by necessitation (both_chain). So (3) is available only in the
+      form ANTI_ONE. INFERENCE, not checked - in the rule-generated model MR (F19) the
       circle through ∀p(p ∨ ¬p) and its conjunction with a truth is not vacuous, so (3) would
       not cover the universal case there. ADDED 0.9.13 - (4) Fine's weak existential
       grounding (EX.WEAK, fine2010 p. 108; restated in mcsweeney2020 p. 456) - LB satisfies its
@@ -4056,7 +4128,7 @@ findings:
       roski2020 pp. 82-83) - model LE (LE_model) has the conjunction rule, asymmetry, a
       contingent truth and E ungrounded; E helps ground E ∧ q and nothing grounds E. In the
       lean signature E is the only existential, so EX.BOLZANO's clause for other existentials
-      is vacuous there. ADDED 0.9.15 - (6) Make the relata of ground typed proxies
+      is vacuous there. ADDED 0.9.16 - (6) Make the relata of ground typed proxies
       (t-complexes) for structured propositions, as fritz2021proxy proposes (ms pp. 9-14), with
       "(∃S*) ∀p(φ → (φ ≺ ⦃∃, λpφ⦄))" and "(∃Q*) ∀f∀p(fp → (⦃f, p⦄ ≺ ⦃∃, f⦄))" (ms pp. 11-12).
       INFERENCE, not checked - E ≺ ⦃⦃∧, E⦄, q⦄ (the proxied conjunction rule, on the pattern of
@@ -4408,7 +4480,31 @@ findings:
       bibliography (Skiles, p. 161). Glazier fn. 6 (p. 129) uses "antisymmetry" for asymmetry.
       Raven's Introduction defines partial ground as being "part of some full ground" (p. 9),
       the registry's PG.
-      NINTH PASS 2026-12-05 - fritz2021proxy (accepted manuscript) and fritz2023 (published)
+      NINTH PASS 2026-12-05 - woods2018 read in full from the published version (sources/,
+      pp. 631-648), at the reviewer's request, to check a note on Woods supplied by the
+      reviewer (external, not by this project). The note's page references are correct -
+      fn. 4 (p. 632); the thesis (p. 633; stated as SUBSTANTIVE IRREFLEXIVITY on p. 641);
+      Objection 3 (p. 643). PRECEDENT, credited at the reviewer's direction - Objection 3 is
+      a published two-member circle of ground obtained from a propositional introduction
+      rule and the existential rule. With R = ∃p(p ∨ A), R grounds R ∨ A (DISJUNCTIVE
+      GROUNDING) and R ∨ A, an instance of R, grounds R (EXISTENTIAL GROUNDING); Woods
+      concludes that R grounds R and answers by vacuity ("but also B < ∃p(p ∨ A) for any
+      proposition B", p. 643). F27's circle has the same two-member shape and the same rule
+      pattern, with conjunction in place of disjunction and the null context in place of
+      p ∨ A. NOT FOUND in Woods - a conjunction rule (he states none); a circle whose members
+      differ in modal status (R and R ∨ A are both necessary on the classical reading, the
+      inference recorded under D18; Objection 6, p. 645, has a contingent relatum but runs
+      through a non-logical principle about knowledge and transitivity); any statement or
+      restriction of antisymmetry beyond fn. 4. So the mixed modal status of the circle and
+      the collapse under antisymmetry remain the features of F27 for which no antecedent
+      has been found; the two-member circle and its rule pattern have precedents in
+      woods2018 Objection 3, goodman2023 sect. 5.2, correia2014 sect. 7.3 (unstated) and
+      correia2024 p. 74. Also from the full reading - fn. 2 (p. 632) and p. 644 define
+      partial ground as being "part of a set of total grounds", the registry's PG, so F27
+      applies to fn. 4 without translation; ∃p p is "trivially necessitated by anything"
+      (p. 636), so Woods agrees that E is necessary. The restricted antisymmetries that his
+      vacuity suggests are checked in isabelle/Vacuity_Antisymmetry.thy (see proof).
+      TENTH PASS 2026-12-05 - fritz2021proxy (accepted manuscript) and fritz2023 (published)
       read in full, from PDFs supplied by the reviewer. No antecedent. fritz2021proxy separates
       Krämer's (∃S) from the quantified (∃Q) with β-conversion (ms p. 11), F27's route
       (EX.PART with BETA.ID), and repairs both with proxies - a chain, "∃T grounds both ⦃∃, T⦄
@@ -4519,7 +4615,7 @@ bibliography:
     needed_from_reviewer: false
   woods2018:
     cite: "Woods, J. (2018). Emptying a Paradox of Ground. Journal of Philosophical Logic 47(4): 631–648. doi:10.1007/s10992-017-9442-1"
-    read: published version (eprints.whiterose.ac.uk/113935, CC-BY), full text with running heads. Re-read 2026-11-28 by a fetch of the same PDF, pp. 631-641 verbatim; Objections 1-7 (pp. 642-648) only from the Springer HTML, without page numbers. Not in the project's sources folder. Re-read again 2026-11-28 (thread on IRR.W tests) from the same PDF by an extraction that reports page numbers - definitions pp. 640, 641, 644, Objection 3 pp. 643-644, Objection 5 p. 645, fnn. 27, 35-37 - with verbatim fragments of at most 125 characters; the rest of those passages is known here only in paraphrase. Page images of p. 645 (Objection 5 and reply, fnn. 36-38) supplied by the reviewer 2026-11-28 and read in full. 2026-12-05 - the published version was supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf; journal page = PDF page + 630); the IRR.W and IRR.F quotes, the definition of vacuity (p. 640, fn. 27), fn. 4 (p. 632), p. 633, Objection 3 (p. 643) and p. 644 were checked against it for D18.
+    read: published version (eprints.whiterose.ac.uk/113935, CC-BY), full text with running heads. Re-read 2026-11-28 by a fetch of the same PDF, pp. 631-641 verbatim; Objections 1-7 (pp. 642-648) only from the Springer HTML, without page numbers. Not in the project's sources folder. Re-read again 2026-11-28 (thread on IRR.W tests) from the same PDF by an extraction that reports page numbers - definitions pp. 640, 641, 644, Objection 3 pp. 643-644, Objection 5 p. 645, fnn. 27, 35-37 - with verbatim fragments of at most 125 characters; the rest of those passages is known here only in paraphrase. Page images of p. 645 (Objection 5 and reply, fnn. 36-38) supplied by the reviewer 2026-11-28 and read in full. 2026-12-05 - the published version was supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf; journal page = PDF page + 630); the IRR.W and IRR.F quotes, the definition of vacuity (p. 640, fn. 27), fn. 4 (p. 632), p. 633, Objection 3 (p. 643) and p. 644 were checked against it for D18. 2026-12-05 (0.9.14) - read in full from that file, pp. 631-648, for F27's ninth literature pass and for the definitions used in isabelle/Vacuity_Antisymmetry.thy (vacuity p. 640, substitution in the grounds only p. 641, partial ground fn. 2 and p. 644).
     needed_from_reviewer: false
   korbmacher2018a:
     cite: "Korbmacher, J. (2018). Axiomatic Theories of Partial Ground I: The Base Theory. Journal of Philosophical Logic 47: 161–191. doi:10.1007/s10992-016-9423-9"

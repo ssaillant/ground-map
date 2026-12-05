@@ -908,7 +908,36 @@ AI-use disclosure. One entry per working session.
   verify_models.py, summarize.py, index.py regenerated.
 - Human review: pending.
 
-## 2026-12-05 - Kment DOI and erratum (registry 0.9.14-draft)
+## 2026-12-05 - Finding F27: antisymmetry restricted by Woods's vacuity (registry 0.9.14-draft)
+
+- Tool: Claude Code (cloud session), thread "Assess the antisymmetry argument for Analysis".
+  Model: to be filled in by the reviewer. Isabelle2026, session Ground_Map_Checks.
+- Prompt (reviewer, 2026-12-05): "Yes, please check Judgment 2 in Isabelle. The first
+  question is which restriction needs Cut. If antisymmetry applies only when both directions
+  are non-vacuous, the vacuity of E∧q → E already exempts the circle. Cut matters for the
+  stronger reading that exempts a circle only when both directions are vacuous. For that
+  stronger reading, check whether Cut suffices to make the E → E∧q direction vacuous. Then
+  look for a countermodel in which the remaining assumptions hold and that direction is
+  non-vacuous." And: "Credit Woods's Objection 3 as a precedent for the two-member circle and
+  its rule pattern. Keep the mixed modal status and collapse as the features for which no
+  antecedent has yet been found."
+- What the model did: read Woods 2018 in full from the published version in sources/; wrote
+  isabelle/Vacuity_Antisymmetry.thy (Woods's vacuity read modally and by membership; the two
+  restrictions ANTI_ONE and ANTI_BOTH, which are this project's constructions and not in
+  Woods; theorems down_vac, down_pvac, up_vac_cut, up_pvac_cut; models LP with Cut and LQ
+  without). Not asked for and added because the check turned it up: a second circle, between
+  E ∧ q and E ∧ (E ∧ q), which the stronger restriction does not exempt (second_circle,
+  both_identifies, both_psi_collapse, both_chain; models LR and LT). Extended F27 (proof,
+  readings, consequence, literature - ninth pass) and the woods2018 bibliography entry.
+- Readings chosen by the model, flagged in the F27 entry: substitution by membership instead
+  of Woods's uniform substitution; his "for all" clause for partial ground; Cut as the
+  single-premise transitivity of full ground; E true at every world.
+- Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
+  verify_models.py, summarize.py, index.py and fidelity_dossier.py regenerated.
+- Not checked: the difference between membership and uniform substitution where E occurs
+  inside q (stated as an inference); that down_pvac needs amalgamation (no countermodel).
+
+## 2026-12-05 - Kment DOI and erratum (registry 0.9.15-draft)
 
 - Prompt: the reviewer confirmed the Kment citation ("Russell-Myhill and grounding", Analysis
   82(1): 49-60, 2022, doi:10.1093/analys/anab028) and noted an erratum on section-number
@@ -924,7 +953,7 @@ AI-use disclosure. One entry per working session.
   Isabelle build was not rerun locally (CI runs it).
 - Human review: pending.
 
-## 2026-12-05 - Fritz 2021 and 2023 leads as proposals (registry 0.9.15-draft)
+## 2026-12-05 - Fritz 2021 and 2023 leads as proposals (registry 0.9.16-draft)
 
 - Prompt: the reviewer uploaded Fritz, "Structure by Proxy" (accepted manuscript) and Fritz,
   "Operands and Instances" (RSL 2023) without text. After the triage

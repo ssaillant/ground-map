@@ -2,7 +2,7 @@ theory Fritz_Leads
   imports Principles
 begin
 
-text \<open>Proposed split of ID.AC into ID.COMM, ID.ASSOC and ID.IDEM (registry 0.9.15-draft,
+text \<open>Proposed split of ID.AC into ID.COMM, ID.ASSOC and ID.IDEM (registry 0.9.16-draft,
   section `proposed`; not adopted, not in scripts/driver.py). Source: Fritz, "Operands and
   Instances" (RSL 2023) - ordered operand recovery is inconsistent with commutativity (p. 193);
   unordered recovery is inconsistent with associativity and with idempotence (p. 207). The two

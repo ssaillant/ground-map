@@ -30,4 +30,5 @@ session Ground_Map_Checks = HOL +
     Audit_Reconstructions
     Audit_Followups
     Handbook_Leads
+    Vacuity_Antisymmetry
     Fritz_Leads
