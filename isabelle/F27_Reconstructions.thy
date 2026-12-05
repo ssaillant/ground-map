@@ -7,6 +7,8 @@ text \<open>
   truth, from the reviewer's external priority-check note of 2026-11-30
   (notes/f27-priority/ in the project files). Neither is printed by the author it starts
   from. Recorded in the registry under finding F27, seventh pass (c1), (c2).
+  Part 4, added 0.9.17 (decision D20), is a third reconstruction (c3), from Torza 2020
+  p. 581; it has its own header.
 
   (c1) Donaldson, "The (Metaphysical) Foundations of Arithmetic?" (draft), appendix
   pp. 25-27: the naive 2nd \<exists> rule and the \<lambda> rule. With D = \<exists>X X(1), a contingent truth q
@@ -462,5 +464,246 @@ proof -
   have q: "mV True {True}" "\<not> MZi.NEC {True}" using MZ_certificate by blast+
   show ?thesis using MZi.zanetti_mixed[OF h n q] by blast
 qed
+
+section \<open>Part 4. Torza's cycle with a contingent object (c3)\<close>
+
+text \<open>
+  ADDED 0.9.17 (decision D20). Torza, "Ground and modality", Inquiry 63(6) (2020), sect. 5,
+  p. 581, on a revised existential rule (p. 580) whose second premise is that a has some
+  existence-entailing property. Write D(a) for "something is identical to a", U(Q) for
+  "everything Q is identical to something" and H(a) for "a has some property X such that
+  U(X)". The page displays three grounding claims: H(a), with the fact that a = a, fully
+  grounds D(a); for some Q, U(Q) with the fact that Qa partially grounds H(a); and D(a)
+  partially grounds U(Q). Torza concludes by the transitivity of partial ground that D(a)
+  partially grounds itself, and rejects the revised rule.
+
+  THE RECONSTRUCTION is the reviewer's (2026-12-05) and this project's, not Torza's: the
+  same lines give U(Q) \<prec> D(a) with one use of transitivity, U(Q) holds at every world on
+  a semantics with a domain for each world, and D(a) fails at a world without a. So a
+  necessary and a contingent truth partially ground each other. Torza does not classify
+  the members modally and does not speak of mutual ground.
+
+  ENCODING. As in Parts 1 and 2, a lean signature of its own with partial ground PG as a
+  primitive relation. Each world has a domain dm w; the first-order quantifiers range over
+  it; the second-order quantifier ranges over all of 'X. READING CHOICES: (i) Torza does
+  not state the second-order rules of ground behind the second line (he says only that
+  some plausible ones give it); they are read as the rule that a second-order existential is grounded by its true
+  instances (EX2_R) and the conjunction rule (CONJ_R), joined by transitivity. (ii) The
+  third line is read as he glosses it: a universal is partially grounded by each true
+  instance (ALL_R, here only for objects of the actual domain) and a conditional by its
+  true consequent (IMP_R, his "disjunctive facts"), joined by transitivity. (iii) Identity
+  is constrained only by: x = y is true only of identical objects, and x = x is true where
+  x exists. This is neutral between positive and negative free logic.
+
+  WHAT IS NOT ASSUMED. No order entry, no factivity beyond the truths the rules fire on,
+  no principle that grounds necessitate, nothing about ground at other worlds.
+\<close>
+
+locale tor_sig =
+  fixes V    :: "'w \<Rightarrow> 'p \<Rightarrow> bool"
+    and a    :: 'w
+    and dm   :: "'w \<Rightarrow> 'i set"            \<comment> \<open>the domain of a world\<close>
+    and eq   :: "'i \<Rightarrow> 'i \<Rightarrow> 'p"
+    and conj :: "'p \<Rightarrow> 'p \<Rightarrow> 'p"
+    and imp  :: "'p \<Rightarrow> 'p \<Rightarrow> 'p"
+    and exi  :: "('i \<Rightarrow> 'p) \<Rightarrow> 'p"          \<comment> \<open>first-order \<exists>, over the world's domain\<close>
+    and alli :: "('i \<Rightarrow> 'p) \<Rightarrow> 'p"          \<comment> \<open>first-order \<forall>, over the world's domain\<close>
+    and papp :: "'X \<Rightarrow> 'i \<Rightarrow> 'p"           \<comment> \<open>predication X(x)\<close>
+    and exX  :: "('X \<Rightarrow> 'p) \<Rightarrow> 'p"          \<comment> \<open>second-order \<exists>X\<close>
+    and PG   :: "'p \<Rightarrow> 'p \<Rightarrow> bool"
+    and a0   :: 'i                            \<comment> \<open>Torza's a\<close>
+begin
+
+abbreviation T :: "'p \<Rightarrow> bool" where "T p \<equiv> V a p"
+definition NEC :: "'p \<Rightarrow> bool" where "NEC p \<longleftrightarrow> (\<forall>w. V w p)"
+
+text \<open>D(x): something is identical to x. U(X): everything X is identical to something.
+  H(x): x has some property X with U(X) - the second premise of the revised rule.\<close>
+definition Dx :: "'i \<Rightarrow> 'p" where "Dx x = exi (\<lambda>y. eq y x)"
+definition Ux :: "'X \<Rightarrow> 'p" where "Ux X = alli (\<lambda>x. imp (papp X x) (Dx x))"
+definition Hx :: "'i \<Rightarrow> 'p" where "Hx x = exX (\<lambda>X. conj (papp X x) (Ux X))"
+
+text \<open>The revised existential rule of p. 580, partial-ground form for its second premise:
+  from \<Phi>(x) and H(x), H(x) helps ground \<exists>y \<Phi>(y).\<close>
+definition EXS_R :: bool where
+  "EXS_R \<longleftrightarrow> (\<forall>\<Phi> x. T (\<Phi> x) \<and> T (Hx x) \<longrightarrow> PG (Hx x) (exi \<Phi>))"
+definition EX2_R :: bool where
+  "EX2_R \<longleftrightarrow> (\<forall>\<Psi> X. T (\<Psi> X) \<longrightarrow> PG (\<Psi> X) (exX \<Psi>))"
+definition CONJ_R :: bool where
+  "CONJ_R \<longleftrightarrow> (\<forall>p r. T p \<and> T r \<longrightarrow> PG p (conj p r) \<and> PG r (conj p r))"
+definition ALL_R :: bool where
+  "ALL_R \<longleftrightarrow> (\<forall>\<Phi> x. T (alli \<Phi>) \<and> x \<in> dm a \<and> T (\<Phi> x) \<longrightarrow> PG (\<Phi> x) (alli \<Phi>))"
+definition IMP_R :: bool where
+  "IMP_R \<longleftrightarrow> (\<forall>p r. T r \<longrightarrow> PG r (imp p r))"
+definition TRANS_R :: bool where
+  "TRANS_R \<longleftrightarrow> (\<forall>p r s. PG p r \<and> PG r s \<longrightarrow> PG p s)"
+definition ANTI_R :: bool where
+  "ANTI_R \<longleftrightarrow> (\<forall>p r. PG p r \<and> PG r p \<longrightarrow> p = r)"
+
+text \<open>Truth conditions at every world, with a domain for each world.\<close>
+definition M_FREE :: bool where
+  "M_FREE \<longleftrightarrow> (\<forall>w x y. V w (eq x y) \<longrightarrow> x = y)
+            \<and> (\<forall>w x. x \<in> dm w \<longrightarrow> V w (eq x x))
+            \<and> (\<forall>w p r. V w (conj p r) \<longleftrightarrow> V w p \<and> V w r)
+            \<and> (\<forall>w p r. V w (imp p r) \<longleftrightarrow> (V w p \<longrightarrow> V w r))
+            \<and> (\<forall>w \<Phi>. V w (exi \<Phi>) \<longleftrightarrow> (\<exists>x\<in>dm w. V w (\<Phi> x)))
+            \<and> (\<forall>w \<Phi>. V w (alli \<Phi>) \<longleftrightarrow> (\<forall>x\<in>dm w. V w (\<Phi> x)))
+            \<and> (\<forall>w \<Psi>. V w (exX \<Psi>) \<longleftrightarrow> (\<exists>X. V w (\<Psi> X)))"
+
+lemma tvf0:
+  assumes "M_FREE"
+  shows "\<forall>w x y. V w (eq x y) \<longrightarrow> x = y" "\<forall>w x. x \<in> dm w \<longrightarrow> V w (eq x x)"
+    "\<forall>w p r. V w (conj p r) \<longleftrightarrow> V w p \<and> V w r" "\<forall>w p r. V w (imp p r) \<longleftrightarrow> (V w p \<longrightarrow> V w r)"
+    "\<forall>w \<Phi>. V w (exi \<Phi>) \<longleftrightarrow> (\<exists>x\<in>dm w. V w (\<Phi> x))"
+    "\<forall>w \<Phi>. V w (alli \<Phi>) \<longleftrightarrow> (\<forall>x\<in>dm w. V w (\<Phi> x))"
+    "\<forall>w \<Psi>. V w (exX \<Psi>) \<longleftrightarrow> (\<exists>X. V w (\<Psi> X))"
+  using assms unfolding M_FREE_def by - ((elim conjE, assumption)+)
+
+lemmas tvf = tvf0[rule_format]
+
+text \<open>D(x) is true exactly where x exists; U(X) is true at every world, whatever X is.\<close>
+lemma Dx_iff: assumes mf: "M_FREE" shows "V w (Dx x) \<longleftrightarrow> x \<in> dm w"
+proof -
+  have e: "V w (Dx x) \<longleftrightarrow> (\<exists>y\<in>dm w. V w (eq y x))"
+    unfolding Dx_def by (rule tvf(5)[OF mf])
+  show ?thesis unfolding e using tvf(1)[OF mf] tvf(2)[OF mf] by blast
+qed
+
+lemma NEC_Ux: assumes mf: "M_FREE" shows "NEC (Ux X)"
+  unfolding NEC_def Ux_def by (simp add: tvf(6)[OF mf] tvf(4)[OF mf] Dx_iff[OF mf])
+
+lemma allI_t: "ALL_R \<Longrightarrow> T (alli \<Phi>) \<Longrightarrow> x \<in> dm a \<Longrightarrow> T (\<Phi> x) \<Longrightarrow> PG (\<Phi> x) (alli \<Phi>)"
+  unfolding ALL_R_def by blast
+lemma ex2I_t: "EX2_R \<Longrightarrow> T (\<Psi> X) \<Longrightarrow> PG (\<Psi> X) (exX \<Psi>)"
+  unfolding EX2_R_def by blast
+lemma exsI_t: "EXS_R \<Longrightarrow> T (\<Phi> x) \<Longrightarrow> T (Hx x) \<Longrightarrow> PG (Hx x) (exi \<Phi>)"
+  unfolding EXS_R_def by blast
+
+text \<open>The order-theoretic core, from the three displayed lines alone: one use of
+  transitivity gives the return arrow, a second gives Torza's conclusion.\<close>
+lemma torza_lines:
+  assumes "TRANS_R" "PG d u" "PG u h" "PG h d"
+  shows "PG u d \<and> PG d d"
+  using assms unfolding TRANS_R_def by blast
+
+text \<open>(c3). Under the revised rule, for an actual object a that has some
+  existence-entailing property and is absent from some world: for some Q, D(a) and U(Q)
+  partially ground each other, U(Q) is necessary, D(a) is true and not necessary. The
+  third conjunct is Torza's own conclusion.\<close>
+theorem torza_mixed:
+  assumes es: "EXS_R" and e2: "EX2_R" and cj: "CONJ_R" and al: "ALL_R" and im: "IMP_R"
+      and tr: "TRANS_R" and mf: "M_FREE"
+      and ex: "a0 \<in> dm a" and hq: "T (Hx a0)" and ct: "\<exists>w. a0 \<notin> dm w"
+  shows "\<exists>Q. PG (Dx a0) (Ux Q) \<and> PG (Ux Q) (Dx a0) \<and> PG (Dx a0) (Dx a0)
+           \<and> NEC (Ux Q) \<and> T (Dx a0) \<and> \<not> NEC (Dx a0)"
+proof -
+  from hq have "\<exists>X. T (conj (papp X a0) (Ux X))"
+    unfolding Hx_def by (simp add: tvf(7)[OF mf])
+  then obtain Q where q: "T (conj (papp Q a0) (Ux Q))" by blast
+  hence qa: "T (papp Q a0)" and u: "T (Ux Q)" using tvf(3)[OF mf] by blast+
+  have d: "T (Dx a0)" using Dx_iff[OF mf] ex by blast
+  have i: "T (imp (papp Q a0) (Dx a0))" using d tvf(4)[OF mf] by blast
+  have l1: "PG (Dx a0) (imp (papp Q a0) (Dx a0))" using im d unfolding IMP_R_def by blast
+  have u': "T (alli (\<lambda>x. imp (papp Q x) (Dx x)))" using u unfolding Ux_def .
+  have l2: "PG (imp (papp Q a0) (Dx a0)) (Ux Q)"
+    using allI_t[OF al u' ex, simplified, OF i] unfolding Ux_def .
+  have du: "PG (Dx a0) (Ux Q)" using tr l1 l2 unfolding TRANS_R_def by blast
+  have l3: "PG (Ux Q) (conj (papp Q a0) (Ux Q))" using cj qa u unfolding CONJ_R_def by blast
+  have l4: "PG (conj (papp Q a0) (Ux Q)) (Hx a0)"
+    using ex2I_t[OF e2, of "\<lambda>X. conj (papp X a0) (Ux X)" Q, simplified, OF q]
+    unfolding Hx_def .
+  have uh: "PG (Ux Q) (Hx a0)" using tr l3 l4 unfolding TRANS_R_def by blast
+  have e: "T (eq a0 a0)" using tvf(2)[OF mf ex] .
+  have hd: "PG (Hx a0) (Dx a0)"
+    using exsI_t[OF es, of "\<lambda>y. eq y a0" a0, simplified, OF e hq] unfolding Dx_def .
+  have ud: "PG (Ux Q) (Dx a0)" and dd: "PG (Dx a0) (Dx a0)"
+    using torza_lines[OF tr du uh hd] by blast+
+  have nu: "NEC (Ux Q)" by (rule NEC_Ux[OF mf])
+  have nd: "\<not> NEC (Dx a0)" using ct Dx_iff[OF mf] unfolding NEC_def by blast
+  show ?thesis using du ud dd nu d nd by blast
+qed
+
+text \<open>With antisymmetry of partial ground (not in Torza): D(a) is identical to a
+  necessary truth, so a exists at every world. The premises put no condition on a beyond
+  actual existence and having some existence-entailing property.\<close>
+theorem torza_anti_necessitation:
+  assumes es: "EXS_R" and e2: "EX2_R" and cj: "CONJ_R" and al: "ALL_R" and im: "IMP_R"
+      and tr: "TRANS_R" and mf: "M_FREE" and an: "ANTI_R"
+      and ex: "a0 \<in> dm a" and hq: "T (Hx a0)"
+  shows "\<forall>w. a0 \<in> dm w"
+proof (rule ccontr)
+  assume "\<not> (\<forall>w. a0 \<in> dm w)"
+  hence ct: "\<exists>w. a0 \<notin> dm w" by blast
+  from torza_mixed[OF es e2 cj al im tr mf ex hq ct]
+  obtain Q where m: "PG (Dx a0) (Ux Q)" "PG (Ux Q) (Dx a0)" "NEC (Ux Q)" "\<not> NEC (Dx a0)"
+    by blast
+  have "Dx a0 = Ux Q" using an m(1,2) unfolding ANTI_R_def by blast
+  thus False using m(3,4) by simp
+qed
+
+end
+
+text \<open>CERTIFICATE. Two worlds, True actual; one individual, which exists at the actual
+  world only; properties are functions from individuals to propositions; propositions are
+  sets of worlds; partial ground is MDp, as in Part 3. Identity is world-independent
+  (positive free logic). The hypotheses of torza_mixed hold together; ANTI_R fails, as
+  torza_anti_necessitation requires.\<close>
+
+abbreviation (input) "mDm \<equiv> (\<lambda>w. if w then {()} else {}) :: bool \<Rightarrow> unit set"
+abbreviation (input) "mExv \<equiv> (\<lambda>\<Phi>. {w. \<exists>x\<in>mDm w. w \<in> \<Phi> x}) :: (unit \<Rightarrow> bool set) \<Rightarrow> bool set"
+abbreviation (input) "mAllv \<equiv> (\<lambda>\<Phi>. {w. \<forall>x\<in>mDm w. w \<in> \<Phi> x}) :: (unit \<Rightarrow> bool set) \<Rightarrow> bool set"
+abbreviation (input) "mPapp \<equiv> (\<lambda>X x. X x) :: (unit \<Rightarrow> bool set) \<Rightarrow> unit \<Rightarrow> bool set"
+abbreviation (input) "mExX \<equiv> (\<lambda>\<Psi>. \<Union>X. \<Psi> X) :: ((unit \<Rightarrow> bool set) \<Rightarrow> bool set) \<Rightarrow> bool set"
+
+interpretation MTi: tor_sig mV True mDm mEq "(\<inter>)" mImp mExv mAllv mPapp mExX MDp "()" .
+
+lemma MT_Hx: "True \<in> MTi.Hx ()"
+proof -
+  have u: "MTi.Ux (\<lambda>_. UNIV) = UNIV" unfolding tor_sig.Ux_def tor_sig.Dx_def by auto
+  have "True \<in> (\<lambda>_ :: unit. UNIV :: bool set) () \<inter> MTi.Ux (\<lambda>_. UNIV)" unfolding u by simp
+  thus ?thesis unfolding tor_sig.Hx_def by (rule UN_I[where a = "\<lambda>_. UNIV", OF UNIV_I])
+qed
+
+lemma MT_certificate:
+  "MTi.EXS_R \<and> MTi.EX2_R \<and> MTi.CONJ_R \<and> MTi.ALL_R \<and> MTi.IMP_R \<and> MTi.TRANS_R
+ \<and> MTi.M_FREE \<and> () \<in> mDm True \<and> True \<in> MTi.Hx () \<and> (\<exists>w. () \<notin> mDm w) \<and> \<not> MTi.ANTI_R"
+proof (intro conjI)
+  show "MTi.EXS_R" unfolding tor_sig.EXS_R_def MDp_def by auto
+  show "MTi.EX2_R" unfolding tor_sig.EX2_R_def MDp_def by auto
+  show "MTi.CONJ_R" unfolding tor_sig.CONJ_R_def MDp_def by simp
+  show "MTi.ALL_R" unfolding tor_sig.ALL_R_def MDp_def by simp
+  show "MTi.IMP_R" unfolding tor_sig.IMP_R_def MDp_def by simp
+  show "MTi.TRANS_R" unfolding tor_sig.TRANS_R_def MDp_def by simp
+  show "MTi.M_FREE" unfolding tor_sig.M_FREE_def by simp
+  show "() \<in> mDm True" by simp
+  show "True \<in> MTi.Hx ()" by (rule MT_Hx)
+  show "\<exists>w. () \<notin> mDm w" by (rule exI[of _ False]) simp
+  show "\<not> MTi.ANTI_R"
+  proof
+    assume "MTi.ANTI_R"
+    moreover have "MDp {True} UNIV" "MDp UNIV {True}" unfolding MDp_def by simp_all
+    ultimately have "{True} = (UNIV :: bool set)" unfolding tor_sig.ANTI_R_def by blast
+    thus False by auto
+  qed
+qed
+
+text \<open>Non-vacuity: torza_mixed applied in the model.\<close>
+corollary MT_torza_instance:
+  "\<exists>Q. MDp (MTi.Dx ()) (MTi.Ux Q) \<and> MDp (MTi.Ux Q) (MTi.Dx ()) \<and> MDp (MTi.Dx ()) (MTi.Dx ())
+     \<and> MTi.NEC (MTi.Ux Q) \<and> True \<in> MTi.Dx () \<and> \<not> MTi.NEC (MTi.Dx ())"
+proof -
+  have h: "MTi.EXS_R" "MTi.EX2_R" "MTi.CONJ_R" "MTi.ALL_R" "MTi.IMP_R" "MTi.TRANS_R"
+    "MTi.M_FREE" "() \<in> mDm True" "True \<in> MTi.Hx ()" "\<exists>w. () \<notin> mDm w"
+    using MT_certificate by blast+
+  show ?thesis using MTi.torza_mixed[OF h] by blast
+qed
+
+text \<open>The three displayed lines do not give mutual ground without transitivity: a
+  relation consisting of exactly three arrows around three points is irreflexive and has
+  no two-member circle. F27's circle needs no transitivity.\<close>
+lemma torza_lines_need_trans:
+  "\<exists>PG :: nat \<Rightarrow> nat \<Rightarrow> bool. PG 0 1 \<and> PG 1 2 \<and> PG 2 0 \<and> \<not> PG 1 0 \<and> (\<forall>p. \<not> PG p p)
+     \<and> (\<forall>p r. \<not> (PG p r \<and> PG r p))"
+  by (rule exI[of _ "\<lambda>p r. (p = 0 \<and> r = 1) \<or> (p = 1 \<and> r = 2) \<or> (p = 2 \<and> r = 0)"]) auto
 
 end

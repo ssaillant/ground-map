@@ -1001,8 +1001,22 @@ AI-use disclosure. One entry per working session.
   article): Torza 2020, "Ground and modality", read in full and recorded as the eleventh (tenth until pull request 29 merged first)
   literature pass of F27. The whole text was read from a text extraction; page images were
   checked for the symbols on pp. 564-573 and 580-583; pp. 574-579 were read as text only.
-  The modal classification of the cycle on p. 581 is the model's inference, not Torza's,
-  and is not machine-checked. The article is not open access and is not committed.
+  The modal classification of the cycle on p. 581 is the model's inference, not Torza's.
+  The article is not open access and is not committed.
+- Decision D20, same day. The model's first verdict on Torza was "not an antecedent; a
+  near case for the mixed modal status". The reviewer, who had read the article in full
+  himself, decided otherwise: p. 581 is an implicit antecedent, by reconstruction, of the
+  mixed modal status, and F27's "no antecedent found" is narrowed to the direct two-rule
+  derivation and the collapse under antisymmetry; he supplied the reconstruction and the
+  replacement wording. The model compared his three lines with the page (they agree),
+  machine-checked the reconstruction (isabelle/F27_Reconstructions.thy, Part 4:
+  torza_lines, torza_mixed, torza_anti_necessitation, MT_certificate, MT_torza_instance,
+  torza_lines_need_trans), recorded D20 and replaced the wording. Four readings of the
+  model's own are recorded beside the reviewer's wording, flagged as its own (D20, choices).
+  The rules behind two of Torza's lines are not stated by him; the check names the rules
+  it assumes.
+- Merge: pull request 29 merged first, so main (0.9.16-draft) was merged into this branch
+  and the Torza pass renumbered from tenth to eleventh.
 - Not checked: occurrences that are only embedded (Woods p. 640 counts them); simultaneous
   substitution (Woods fn. 29); whether up_pvac_cut has a general analogue on the uniform
   reading (it holds in LU for q without E inside); the models are of the lean signature.
