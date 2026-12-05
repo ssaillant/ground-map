@@ -305,7 +305,7 @@ changelog:
       - No adopted entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 ("yes" to turning two handbook leads into proposals).
       - New proposed entry EX.BOLZANO (section `proposed`, family EX) - no ground for "something is the case", unrestricted partial existential grounding elsewhere; source Roski, "Bolzano", Routledge Handbook pp. 82-83 (secondhand report). Not enumerated.
       - F27 consequence - WAYS OUT (4) EX.WEAK (fine2010 p. 108) and (5) EX.BOLZANO added, each with a lean-signature model - LB_weak_way_out and LE_model in the new theory isabelle/Handbook_Leads.thy. F27 literature - eighth pass (Routledge Handbook chs. 15, 17, 32 read in full; no antecedent). F26 literature - Krämer's system K_int (correia2020 p. 235) noted as a published ≈ without single-negation congruence.
-      - Bibliography - correia2020, thompson2020, mcsweeney2020, roski2020 added.
+      - Bibliography - correia2020, thompson2020, mcsweeney2020, roski2020 added; kment completed (Analysis 82(1): 49-60, 2022) from two bibliographies of Fritz and Jones (eds.) 2024.
   - version: 0.9.12-draft
     date: 2026-12-05
     changes:
@@ -4463,7 +4463,8 @@ bibliography:
     needed_from_reviewer: JPL pagination, later
     note: not yet used by any entry; its impure rules should be checked against CONJ, DISJ, NEG, EX, ALL in step 2.
   kment:
-    cite: "Kment, B. Russell-Myhill and Grounding. Analysis (per acknowledgements; details to be confirmed)."
+    cite: "Kment, B. (2022). Russell-Myhill and Grounding. Analysis 82(1): 49-60."
+    cite_source: 'details completed 0.9.13 from two printed bibliographies in Fritz and Jones (eds.), Higher-Order Metaphysics (OUP 2024) - the Introduction and Linnebo ch. 5 - not from the journal; page numbers cited in this registry are those of the authors file'
     read: author's file, full text (princeton.edu/~bkment/articles/rmp.pdf)
   goodman2023:
     cite: "Goodman, J. Grounding Generalizations. Journal of Philosophical Logic. doi:10.1007/s10992-022-09689-x"
