@@ -310,7 +310,7 @@ changelog:
     date: 2026-12-05
     changes:
       - No adopted entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 (option "All four" on the proposal card after the reading of the two Fritz papers he uploaded).
-      - New proposed entries ID.COMM, ID.ASSOC, ID.IDEM (section `proposed`, family ID) - ID.AC split into its three identities, after fritz2023 pp. 193, 206-207. New theory isabelle/Fritz_Leads.thy - ID_AC_split, idem_grain, idem_grain_refutes (CONJ.GRAIN, ID.IDEM, CL.PROP and two distinct truths are inconsistent), assoc_grain_refutes (CONJ.GRAIN, ID.ASSOC, CONJ.BIN, IRR.F, CL.PROP and three truths, two of them distinct). ID.AC's idempotence note points to the proposal.
+      - New proposed entries ID.COMM, ID.ASSOC, ID.IDEM (section `proposed`, family ID) - ID.AC split into its three identities, after fritz2023 pp. 193, 206-207. New theory isabelle/Fritz_Leads.thy - ID_AC_split; idem_grain, idem_grain_one_truth, idem_grain_refutes; assoc_idem_on_truths and assoc_grain_one_truth (CONJ.GRAIN's binary clause, ID.ASSOC and "conjunctions of truths are true" leave at most one truth; no ground entry; the reviewer's derivation, checked by him in Z3); assoc_grain_refutes (with CONJ.BIN, IRR.F and CL.PROP, inconsistent outright). ID.AC's idempotence note points to the proposal.
       - F27 consequence - WAY OUT (6) proxies (t-complexes, fritz2021proxy ms pp. 11-14), not encodable in v1. F27 literature - tenth pass (fritz2021proxy and fritz2023 read in full; no antecedent). F27 existence-premise reading - Fritz's contingentist self-ground (ms pp. 13-14) noted.
       - Bibliography - fritz2021proxy added; fritz2023 now read in full (pp. 188-209), PDF in sources.
   - version: 0.9.15-draft
@@ -3016,8 +3016,8 @@ proposed:
               quote: "The associativity of conjunction is inconsistent with O–∧: If (p ∧ (¬p ∧ ¬p)) = ((p ∧ ¬p) ∧ ¬p), then by O–∧, p must be p ∧ ¬p or ¬p, which cannot be the case if p is true."
           readings:
             - point: transfer to CONJ.GRAIN
-              chosen: checked with ground premises
-              why: Fritz's instance has a false conjunction, outside CONJ.GRAIN's truth restriction. assoc_grain_refutes uses three truths p, q, r with p ≠ r - grain gives p = conj p q, which CONJ.BIN and IRR.F refute. Without CONJ.BIN and IRR.F the pair is not refuted here.
+              chosen: checked, without ground premises
+              why: Fritz's instance has a false conjunction, outside CONJ.GRAIN's truth restriction; recovery restricted to true conjunctions suffices. The reviewer's derivation (2026-12-05, checked by him in Z3), certified in isabelle/Fritz_Leads.thy - with CONJ.GRAIN's binary clause, ID.ASSOC and CT (conjunctions of truths are true), every truth is idempotent (assoc_idem_on_truths - for s = conj p p, associativity gives conj s s = conj p (conj p s), so {s} = {p, conj p s} and s = p), and any two truths are identical (assoc_grain_one_truth - for r = conj p q, conj r r = r, so {r} = {p, q}). With CONJ.BIN, IRR.F and CL.PROP the package is inconsistent outright (assoc_grain_refutes - CL.PROP supplies a truth p and G {p} (conj p p) = G {p} p). Whether the premises of assoc_grain_one_truth have a model with exactly one truth is not checked.
         - id: ID.IDEM
           rank: standalone
           name: Idempotence of conjunction and disjunction
@@ -3031,7 +3031,7 @@ proposed:
           readings:
             - point: transfer to CONJ.GRAIN
               chosen: checked
-              why: idem_grain - with CONJ.GRAIN and ID.IDEM, a true conjunction conj a b forces a = b (take the second presentation conj (conj a b) (conj a b)). idem_grain_refutes - with CL.PROP and two distinct truths, inconsistent. No ground entry is used. Independently, ID.AC's note records that idempotence with CONJ.BIN refutes IRR.F.
+              why: idem_grain - with CONJ.GRAIN and ID.IDEM, a true conjunction conj a b forces a = b (take the second presentation conj (conj a b) (conj a b)); so with CT any two truths are identical (idem_grain_one_truth), and with CL.PROP and two distinct truths the package is inconsistent (idem_grain_refutes). No ground entry is used. ID.ASSOC yields the same with no idempotence premise (see ID.ASSOC). Independently, ID.AC's note records that idempotence with CONJ.BIN refutes IRR.F.
     - id: DISJ
       note: proposed additions to the existing family DISJ
       entries:
@@ -4089,7 +4089,7 @@ findings:
       - point: existence premise (ADDED 0.9.12, D18)
         chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
         alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']
-        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions. ADDED 0.9.16 - fritz2021proxy (ms pp. 13-14) develops the same CUP passage - with the contingentist full ground Fa, ∃x(x = a) and F = λx(x = a), β-conversion gives "∃F ≺ ∃F". So adding the existence premise produces a self-ground of its own under β; published, and stronger than the inference above. Related, not an antecedent of F27.'
+        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions. ADDED 0.9.16 - fritz2021proxy (ms pp. 13-14) develops the same CUP passage - with the contingentist full ground Fa, ∃x(x = a) and F = λx(x = a), β-conversion gives "∃F ≺ ∃F" (ms p. 14; reviewer's page check 2026-12-05), which Fritz reads as "one truth seems to be a ground in one capacity of itself in another capacity" (ms p. 14). So adding the existence premise produces a self-ground of its own under β; published, and stronger than the inference above. Related, not an antecedent of F27.'
       - point: FLAGGED - necessity of E
         chosen: derived from M_EX and M_SOME (NEC_E)
         why: 'Krämer calls (1) ∃p p "a theorem of any standard logic with sentential quantification". Without M_SOME the conclusion is weaker - q is true at every world where something is the case (the proof of anti_necessitation with that hypothesis; not stated as a separate theorem).'

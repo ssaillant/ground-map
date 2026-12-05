@@ -962,7 +962,10 @@ AI-use disclosure. One entry per working session.
 - Model: to be filled in by the reviewer.
 - Work: proposed entries ID.COMM, ID.ASSOC and ID.IDEM (not adopted, not enumerated); new
   theory isabelle/Fritz_Leads.thy (ID_AC_split, idem_grain, idem_grain_refutes,
-  assoc_grain_refutes); F27 way out (6), proxies (not encodable in v1); F27 ninth literature
+  assoc_grain_refutes; after the reviewer's follow-up of 20:01Z, which gave a stronger
+  associativity result with a two-step proof he had checked in Z3, the model certified it as
+  assoc_idem_on_truths, assoc_grain_one_truth and idem_grain_one_truth, and
+  assoc_grain_refutes now needs no truth premises); F27 way out (6), proxies (not encodable in v1); F27 ninth literature
   pass and existence-premise note; bibliography fritz2021proxy added, fritz2023 updated.
   Symbols lost in the manuscript's text extraction were checked on page images (ms pp. 11, 13).
 - Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;

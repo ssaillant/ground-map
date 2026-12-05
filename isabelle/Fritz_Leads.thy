@@ -7,7 +7,8 @@ text \<open>Proposed split of ID.AC into ID.COMM, ID.ASSOC and ID.IDEM (registry
   Instances" (RSL 2023) - ordered operand recovery is inconsistent with commutativity (p. 193);
   unordered recovery is inconsistent with associativity and with idempotence (p. 207). The two
   theorems below transfer the last two to CONJ.GRAIN, whose binary clause is unordered recovery
-  restricted to true conjunctions. Fritz's arguments use false conjuncts; these do not.\<close>
+  restricted to true conjunctions. Fritz's arguments use false conjuncts; these do not:
+  recovery restricted to true conjunctions suffices for both conflicts.\<close>
 
 definition ID_COMM :: bool where
   "ID_COMM \<longleftrightarrow> (\<forall>p q. conj p q = conj q p \<and> disj p q = disj q p)"
@@ -32,17 +33,54 @@ theorem idem_grain_refutes:
   assumes "CONJ_GRAIN" "ID_IDEM" "CL_PROP" "T a" "T b" "a \<noteq> b" shows False
   using idem_grain[OF assms(1,2)] assms(3-6) unfolding CL_PROP_def by blast
 
+text \<open>The associativity results below are the reviewer's (2026-12-05, checked by him in Z3),
+  replacing a weaker theorem that needed CONJ.BIN, IRR.F and three truths. CT is the half of
+  CL.PROP's conjunction clause they use: conjunctions of truths are true. No ground entry is
+  used until the corollary.\<close>
+
+definition CT :: bool where
+  "CT \<longleftrightarrow> (\<forall>p q. T p \<and> T q \<longrightarrow> T (conj p q))"
+
+lemma CL_PROP_CT: "CL_PROP \<Longrightarrow> CT"
+  unfolding CL_PROP_def CT_def by blast
+
+lemma assoc_idem_on_truths:
+  assumes g: "CONJ_GRAIN" and as: "ID_ASSOC" and ct: "CT" and tp: "T p"
+  shows "conj p p = p"
+proof -
+  let ?s = "conj p p"
+  have ts: "T ?s" using ct tp unfolding CT_def by blast
+  have e: "conj p (conj p ?s) = conj (conj p p) ?s" using as unfolding ID_ASSOC_def by blast
+  have tss: "T (conj ?s ?s)" using ct ts unfolding CT_def by blast
+  have "{?s, ?s} = {p, conj p ?s}" using g tss e unfolding CONJ_GRAIN_def by metis
+  thus ?thesis by (metis doubleton_eq_iff)
+qed
+
+theorem assoc_grain_one_truth:
+  assumes g: "CONJ_GRAIN" and as: "ID_ASSOC" and ct: "CT" and tp: "T p" and tq: "T q"
+  shows "p = q"
+proof -
+  let ?r = "conj p q"
+  have tr: "T ?r" using ct tp tq unfolding CT_def by blast
+  have rr: "conj ?r ?r = ?r" using assoc_idem_on_truths[OF g as ct tr] .
+  have "T (conj ?r ?r)" using ct tr unfolding CT_def by blast
+  hence "{?r, ?r} = {p, q}" using g rr unfolding CONJ_GRAIN_def by metis
+  thus ?thesis by (metis doubleton_eq_iff)
+qed
+
+theorem idem_grain_one_truth:
+  assumes "CONJ_GRAIN" "ID_IDEM" "CT" "T p" "T q" shows "p = q"
+  using idem_grain[OF assms(1,2)] assms(3-5) unfolding CT_def by blast
+
 theorem assoc_grain_refutes:
   assumes g: "CONJ_GRAIN" and as: "ID_ASSOC" and cb: "CONJ_BIN" and irr: "IRR_F"
-      and cl: "CL_PROP" and tp: "T p" and tq: "T q" and tr: "T r" and ne: "p \<noteq> r"
+      and cl: "CL_PROP"
   shows False
 proof -
-  have e: "conj p (conj q r) = conj (conj p q) r" using as unfolding ID_ASSOC_def by blast
-  have t: "T (conj p (conj q r))" using cl tp tq tr unfolding CL_PROP_def by blast
-  have "{p, conj q r} = {conj p q, r}" using g t e unfolding CONJ_GRAIN_def by blast
-  hence pq: "p = conj p q" using ne by (metis doubleton_eq_iff)
-  have "G {p, q} (conj p q)" using cb tp tq unfolding CONJ_BIN_def by blast
-  hence "G {p, q} p" using pq by simp
+  obtain p where tp: "T p" using cl unfolding CL_PROP_def by blast
+  have ct: "CT" using CL_PROP_CT[OF cl] .
+  have "G {p, p} (conj p p)" using cb tp unfolding CONJ_BIN_def by blast
+  hence "G {p} p" using assoc_idem_on_truths[OF g as ct tp] by simp
   thus False using irr unfolding IRR_F_def by blast
 qed
 
