@@ -120,7 +120,7 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 | `Woods_Models.thy`, `Rule_Generated.thy` | Woods's substantive irreflexivity: models `MV`, `MW`, `MX`, `MY`, `MZ`, `MQ` and their variants, and the rule-generated model `MR` (findings `F14`–`F19`). |
 | `Korbmacher_Typed.thy`, `Korbmacher_Lemma3.thy` | Korbmacher 2018b: his typed theory (model `MK`, `F22`) and the inconsistency among printed results (`F25`). |
 | `Poggiolesi_Checks.thy`, `Kripke_Model.thy` | Poggiolesi 2022 (`F10`, `F26`) and a strong Kleene term model after Fine 2010 sect. 8 (`F11`). |
-| `Antisymmetry_Collapse.thy` | Finding `F27`. |
+| `Antisymmetry_Collapse.thy`, `Vacuity_Antisymmetry.thy` | Finding `F27`; the second file checks antisymmetry restricted by Woods's vacuity (lean models `LP`, `LQ`, `LR`, `LT`). |
 | `Results_Refutations.thy` | The refutations the search found, replayed and checked (generated). |
 | `Audit_Checks.thy`, `Audit_Reconstructions.thy` | Evidence for the two audits below. |
 
