@@ -919,7 +919,7 @@ AI-use disclosure. One entry per working session.
   doi:10.1093/analys/anab071, taken from the Princeton repository record through a web fetch,
   not from OUP). Checked that no registry reference to Kment uses a section number (only
   authors-file pp. 8, 9). Flagged, not resolved: the erratum record names the original as
-  doi:10.1093/analys/anaa068.
+  doi:10.1093/analys/anaa068; resolved later the same day: an error in OUP's erratum (that DOI is Hanna, "Why punitive intent matters").
 - Checks: registry parses; summarize.py and index.py regenerated. No theory changed, so the
   Isabelle build was not rerun locally (CI runs it).
 - Human review: pending.
