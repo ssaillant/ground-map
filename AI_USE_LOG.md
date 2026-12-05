@@ -862,3 +862,21 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; isabelle build (Ground_Map_Checks) passes; scripts/check_no_sorry.sh;
   scripts/summarize.py.
 - Human review: pending.
+
+## 2026-12-05 — Fidelity review packet for the candidate results
+
+- Tool: Claude Code (cloud session), thread "Prepare fidelity review of candidate results".
+  Model: to be filled in by the reviewer. No Isabelle run (no theory changed).
+- Prompt: the reviewer asked to set up the review of "whether each formalization is faithful
+  to its source" for the candidates of section 7 of docs/results.md (F5/MG, F9, F15, F22, F25,
+  F26, F27), with every entry and formal statement each depends on, the verbatim source
+  passage with page, each reading chosen with its alternatives, and what changes if a reading
+  is rejected.
+- What the model did: wrote docs/fidelity-review.md (a decision per candidate, with source
+  passages read today on page images of Fine 2010, Fine 2012a, Korbmacher 2018b and in the
+  text of Poggiolesi 2022, Wilhelm 2021, Krämer 2013 and Fine and deRosset 2024) and
+  scripts/fidelity_dossier.py, which generates docs/fidelity-review-dossier.md from the
+  registry and the theories. No entry, target, verdict, candidate listing or registry version
+  changed.
+- Checks: registry parses; the dossier regenerates identically (--check).
+- Human review: pending (decisions F5-F27 in docs/fidelity-review.md section 10).
