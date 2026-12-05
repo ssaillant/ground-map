@@ -33,12 +33,15 @@
 # changes no entry statement, target package or verdict: it records decision D16 (the
 # note fixes of the reconstruction audit, findings R3-R10) and the checks in
 # isabelle/Audit_Followups.thy. Version 0.9.11-draft changes no entry: it records
-# decision D17 (model MG, through finding F5, is a candidate under (d); MW is not). Reviewer
+# decision D17 (model MG, through finding F5, is a candidate under (d); MW is not). Version
+# 0.9.12-draft changes no entry statement, target or verdict: it records decision D18 (the
+# fidelity review of the candidate results, docs/fidelity-review.md) and the rewordings and
+# quote corrections it asks for. Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.11-draft
-date: 2026-12-04
+registry_version: 0.9.12-draft
+date: 2026-12-05
 status: draft-for-review
 decisions:
   # Reviewer decisions, recorded with the version that implements them.
@@ -274,7 +277,29 @@ decisions:
     choices_made_in_applying_it:
       - The literature check was a targeted text search of the project's sources and uploads plus two web searches, not a full reading; the block says so.
       - MG's note in results/isabelle_models.jsonl ("Not new as a proposal ... was not checked") is left as written; section 7 prints it as evidence for F5.
+  - id: D18
+    date: 2026-12-05
+    decided_by: Said Saillant (reviewer), "F5 A, F9 B, F15 A, F22 B, F25 A, F26 B, F27 B" (2026-12-05), on the options of docs/fidelity-review.md section 10
+    implemented_in: 0.9.12-draft
+    question: whether each candidate result's formalization is faithful to its sources (docs/fidelity-review.md)
+    decision: >-
+      All seven are faithful. F5, F15 and F25 stand as recorded (F15 on the one-world reading of D2).
+      F9, F22, F26 and F27 are faithful with corrections to their wording - F9 states the admissible
+      functions of MT and MU and is described as a separation; F22 qualifies "impredicative
+      propositional quantification" and the source of the grain; F26 is restated as the necessity of
+      Poggiolesi's restricted Leibniz's law, without "Wilhelm's identity"; F27's readings and
+      literature gain Fine 2012a p. 59, the existence premise and Woods 2018 fn. 4, p. 633 and
+      Objection 3. For F15, Woods's fn. 27 is quoted in the limits and three Woods quotes are corrected.
+    checks: none new; the theorems cited in each finding are unchanged
+    choices_made_in_applying_it:
+      - Each candidate block gets a field `fidelity` recording the outcome; docs/results.md section 7 prints it (scripts/summarize.py).
+      - The statuses of the findings are not changed; D18 settles fidelity of the formalization, not the other points pending review on each finding.
+      - Woods 2018 is now read from the published version supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf); the bibliography entry says so.
 changelog:
+  - version: 0.9.12-draft
+    date: 2026-12-05
+    changes:
+      - No entry statement, target, theorem or verdict changed. Decision D18 recorded (docs/fidelity-review.md). Findings F9, F22, F26 reworded; F15 limits quote Woods fn. 27; F27 readings and literature extended; field `fidelity` added to the seven candidate blocks; quotes of IRR.F (woods2018 p. 632) and IRR.W (pp. 641, 644) corrected against the published version; woods2018 bibliography entry updated.
   - version: 0.9.11-draft
     date: 2026-12-04
     changes:
@@ -735,7 +760,7 @@ families:
           - work: woods2018
             locator: p. 641
             check: published-page
-            quote: "...,A < A unless A occurs vacuously in ...,A<A"
+            quote: "..., A ≮ A unless A occurs vacuously in ..., A < A"
           - work: woods2018
             locator: p. 640
             check: published-page
@@ -747,7 +772,7 @@ families:
           - work: woods2018
             locator: p. 644
             check: published-page
-            quote: "...A... < A unless A occurs vacuously in ...A, ... < A for all ... such that ...A, ... < A"
+            quote: "⌊...A... ⊀ A⌋ unless A occurs vacuously in ⌊...A, Γ... < A⌋ for all Γ such that ⌊...A, Γ, ... < A⌋"
             note: PARTIAL SUBSTANTIVE IRREFLEXIVITY; partial-ground symbols lost in extraction.
         readings:
           - point: what "occurs in the grounds" means
@@ -775,8 +800,8 @@ families:
           - work: woods2018
             locator: p. 632
             check: published-page
-            quote: "...,A < A"
-            note: Stated as IRREFLEXIVITY (a fact never grounds itself); the negation sign did not survive extraction.
+            quote: "IRREFLEXIVITY: ..., A ≮ A"
+            note: Stated as IRREFLEXIVITY (a fact never grounds itself). CORRECTED 0.9.12 (D18) against the published version - the earlier quote had lost the negation sign.
           - work: kramer2013
             locator: introduction, first paragraph
             check: manuscript
@@ -3049,6 +3074,7 @@ findings:
       evidence: "model MG (isabelle/Restricted_Models.thy - MG_package, MG_N3, MG_N4, MG_N4s), at N5: Krämer's restriction of existential grounding to instances free of sentential quantifiers (EX.PRED) and its level-hierarchy variant (EX.LEV), with typed truth (TS.TYPED, TR.TYPED), classical truth, IRR.F, ASYM.P, TRANS.P, BETA.ID and C1. LIMITS - one finite model; comprehension is C1, so the quantifiers range over the four named witnesses only; no ALL, DISJ, CONJ or NEG grounding entry"
       falsifiers: "adding EX.PART or EX.FULL (kramer_package); a comprehension level above C1 or a further grounding entry under which the restricted package is refuted; a consistency proof or model of the restriction in the literature"
       literature: "targeted search, 2026-12-04, of the project's sources and uploads, not a full reading: kramer2013 (section 'Can we give reasons to reject (X)') suggests the restriction and gives no model; fine2010 pp. 108-110 names the predicativist option and gives fixed-point models only for the impredicativist options (chart p. 115); donaldson_arith appendix pp. 26-27 sketches a levelled version and says 'the reader can easily check that these new rules block the derivation of cycles', without a proof or model; korbmacher2018b proves consistency of a typed-truth theory of partial ground (first-order, predicational), not of a restriction on existential grounding over sentential quantifiers; kramer2020 (section on typing) says the extension to sentential quantification is unproblematic, without proof; lovett2020 p. 2551 mentions ramified type theory for higher-order quantification, without a model. Two web searches found nothing further"
+      fidelity: "D18 (2026-12-05) - faithful as recorded"
     date: 2026-11-27
     claim: "Under registry 0.2.x the restricted entries EX.PRED, TS.TYPED and TR.TYPED were equivalent to EX.FULL, TS.FULL and TR.FULL, and EX.LEV gave EX.FULL for every admissible lam-term. Under 0.3.0, where they quantify over closed formulas, all four are strictly weaker: a classical finite model satisfies the four together and fails the three unrestricted entries."
     proof: "isabelle/Audit_Checks.thy for the collapse of the 0.2.x definitions, kept there as copies (EX_PRED_v021_iff_FULL, TS_TYPED_v021_iff_FULL, TR_TYPED_v021_iff_FULL, EX_LEV_v021_FULL, kramer_not_blocked_v021). isabelle/Restricted_Models.thy for the separation (MG_package, MG_N3, MG_N4). MG has ten propositions, a truth value paired with one of five ranks, and every function on them as a propositional function; a truth grounds each truth of higher rank. It satisfies FACT, LAM.T, LAM.ENV, C1, BETA.ID, CL.PROP, CL.QUANT, TS.TYPED, TR.TYPED, EX.PRED, EX.LEV, IRR.F, ASYM.P and TRANS.P, with N1, N2, N3 instances for the EX and TR entries, one N4 pair (p and its double negation) and a four-step chain."
@@ -3078,11 +3104,12 @@ findings:
       decided: D14
       evidence: "models MT and MU (isabelle/Separation_Models.thy - MT_package, MU_package, with their N3 and N4 lemmas), at N5"
       falsifiers: "W.EM (fine_universal_sp_W); TR.PART or TR.FULL (fine_universal_W, something_true_trans_W, something_true_asym_W, fine_particular_props_W); W.ID with an unrestricted existential entry, EX.PART or EX.FULL (kramer_W); a source that defends this package"
-      literature: "not found in the sources read; not Korbmacher's typed solution (finding F23); unread sources that could anticipate it are listed in the finding"
+      literature: "not found in the sources read; not Korbmacher's typed solution (finding F23); unread sources that could anticipate it are listed in the finding; the attribution to Skiles (ms.) of rejecting (A) rests on kramer2013 fn. 6 alone, the manuscript not being in hand (2026-12-05)"
+      fidelity: "D18 (2026-12-05) - faithful, with the wording corrected: in MT the admissible functions are f_id, f_tr, f_tem and in MU f_tr, f_tem, so the result is a separation (what the truth-involving arguments need beyond the sentence-position argument), not a model of Fine's grounding rules as schemata; admitting f_em refutes both packages (fine_universal_sp_W)"
     date: 2026-11-28
-    claim: "With TR.TYPED in place of TR.PART, each of the three targets that involve truth is consistent: 'something is true' (P.FINE.PARTICULAR, in both versions), Fine's universal argument for propositions (P.FINE.UNIVERSAL) and his particular argument for propositions (P.FINE.PARTICULAR.PROPS). The truth schema stays unrestricted (TS.FULL), and so do the existential and universal entries (EX.FULL, ALL.INST). Two packages have models - [W.ID, W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F, ASYM.P] (model MT) and [W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, EX.FULL, EX.PART, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F, ASYM.P] (model MU). The three variants are sub-packages of the second."
+    claim: "With TR.TYPED in place of TR.PART, each of the three targets that involve truth is consistent: 'something is true' (P.FINE.PARTICULAR, in both versions), Fine's universal argument for propositions (P.FINE.UNIVERSAL) and his particular argument for propositions (P.FINE.PARTICULAR.PROPS). The truth schema stays unrestricted (TS.FULL), and the existential and universal entries are the unrestricted ones (EX.FULL, ALL.INST); in the models they hold for every admissible function, and the admissible functions are only f_id, f_tr and f_tem in MT and f_tr and f_tem in MU. REWORDED 0.9.12 (D18) - the result is a separation, what the three truth-involving arguments need beyond the sentence-position argument, and not a model of Fine's grounding rules as schemata (fine2010 p. 100): admitting f_em refutes both packages (fine_universal_sp_W). Two packages have models - [W.ID, W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F, ASYM.P] (model MT) and [W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.FULL, TS.TYPED, TR.TYPED, EX.FULL, EX.PART, ALL.INST, ALL.PART, DISJ.ONE, DISJ.PART, TRANS.P, IRR.F, ASYM.P] (model MU). The three variants are sub-packages of the second."
     proof: "isabelle/Separation_Models.thy - MT_package, MT_W, MT_N3, MT_N4, MT_not_TR_PART; MU_package, MU_N3, MU_N4, MU_not_TR_PART. Both models have N1, N2, N3 instances for their DISJ, ALL, TR and (in MU) EX entries, an N4 pair and a four-step chain. A proposition is a truth value with a rank in one of two tiers; a truth ascription has the lowest rank of the upper tier; an existential or universal proposition has upper-tier rank exactly when its body is not truth-free; a truth grounds every truth of higher rank. In MU 'something is true' is grounded in its own truth ascription, which is one of its instances, and does not ground that ascription (MU_not_TR_PART)."
-    consequence: "What Fine's arguments need beyond Krämer's is the untyped grounding of truth ascriptions: TR.PART applied to a quantified truth whose body contains the truth predicate. Typing that one principle blocks the three arguments, and typing the truth schema is not needed. Krämer's puzzle and the sentence-position universal puzzle mention no truth entry and are untouched: adding W.ID to the second package refutes it (kramer_W), and adding W.EM refutes both (fine_universal_sp_W). So W.ID is compatible with the typed packages only in the absence of an unrestricted existential entry, and W.EM only in the absence of ALL.PART or DISJ.PART. LIMITS - two models of one construction; their propositional functions are closures (a variable, a formula and an environment), not functions on propositions; the rank of a quantified proposition is fixed by the syntax of its body, a stipulation of the models; no CONJ or NEG grounding entry was checked; the falsity version of the argument (P.KORBMACHER.APF, F21) is refuted with the untyped TR.NEG, and no typed falsity entry exists to test. COMPARISON (restated 0.8.0, D10, F23) - F9 is not a case of Korbmacher's typed solution (korbmacher2018b), and neither result implies the other. Korbmacher keeps the Aristotelian principle at every level (APU, p. 207) and makes Tr_1 false of every sentence outside L_0 (T3, p. 204), so Tr_1(∃xTr_1(x)) is no true instance of ∃xTr_1(x) ('the grounds of the truth of ∃xTr_α(x) don't include the truth of ∃xTr_α(x) itself', p. 224). MU keeps TS.FULL, so tr s is a true instance of s = 'something is true', and EX.FULL grounds s in tr s; what fails is the Aristotelian principle for s, since TR.TYPED says nothing about a proposition that is not truth-free. His theory covers more grounding rules (negation, conjunction, the downward axioms) and only partial ground over first-order codes; F9 covers full ground, impredicative propositional quantification with BETA.ID, and an untyped truth schema. The registry transcription of his solution is a different package with its own model (P.KORBMACHER.2018B.TYPED, F22). NOVELTY - not found in the sources read, which is weaker than undefended. Fine sets aside giving up Propositional Grounding ('let us keep these assumptions fixed for the rest of the discussion', fine2010 p. 107); Lovett 2020 sect. 6 (pp. 2549-2552) surveys Fine, Korbmacher, rejecting irreflexivity and Woods, none of which is F9's option, and his own solution weakens both links by a weak-ground condition (p. 2557); Genco, Poggiolesi and Rossi 2021 (pp. 1446-1447) keep the Aristotelian rule. Read 0.8.0, after the reviewer supplied them - (a) Krämer 2013 lists rejecting (A), the Aristotelian principle, as a response to the Finean argument and attributes it to Skiles (ms.) ('Skiles (ms.) advocates rejecting (A) as well as my assumption (i) from the beginning of the paper', kramer2013 fn. 6; (i) is that grounding is adequately expressed by a sentential operator). SECONDHAND - the attribution rests on Krämer's footnote alone; Skiles's text has not been read, so neither his reasons nor the form of his rejection of (A) is known. Rejecting (A) blocks a step of the Finean argument; Krämer's own puzzle dispenses with (A) but still uses (i), so Skiles's position as reported would also reach it, through (i). INFERENCE, flagged - the registry states ground as a relation on propositions, not as an operator, so how a rejection of (i) bears on P.KRAMER depends on whether propositional quantification is read as Krämer's sentential quantification or as first-order quantification over propositions, which he says would make his argument 'a notational variant on its Finean counterpart'; he notes that rejecting (A) does not help with his sentential puzzle, which F9 confirms (W.ID refutes the typed package, kramer_W); his own predicativist option restricts existential grounding (EX.PRED, EX.LEV), not (A). So giving up (A) is a known response; what F9 adds is the restricted form (A for truth-free propositions only) with an untyped truth schema and impredicative quantification, and a model. (b) Donaldson (draft, appendix pp. 25-27) blocks the second-order analogue of Fine's universal argument by levels of properties, a restriction on which properties exist ('⟨λ0x: ∃X1 X1x⟩' does not represent a property, p. 27), and identifies Fine's 'predicativist' approach with it (endnote xlii, p. 36); that is a restriction of comprehension, not of truth-grounding. (c) Litland 2015 sect. 6.3 (pp. 493-494) considers restricting Truth-grounding by type - 'φ ≺ T⌜φ⌝ holds only when the truth-property assigned to \"T\" is of a \"higher\" type than any truth-property assigned to a truth-predicate occurring in φ' (p. 493) - as a contextualist response, and objects that 'the contextualist needs to independently motivate the restriction on Truth-grounding', since the scenarios are not paradoxical (p. 494); he keeps truth untyped. This is the nearest option found. F9 differs in having one untyped truth predicate with an untyped truth schema, and in never grounding the truth ascription to a proposition that is not truth-free in that proposition, at any level; Litland's motivation objection applies to it with more force. (d) Litland 2023 (p. 12), on the inconsistency of P.LITLAND.INTERNALITY, lists the options as rejecting Irreflexivity (Woods 2018, Correia 2014), ∨-grounding (deRosset 2021, Lovett 2019, 2020) or Aristotle's Principle, and names one way of rejecting the last - 'to reject that there is an untyped notion of propositional truth and rather adopt the predicativist line developed by Korbmacher (2018b, 2018a)'. He objects that 'such a predicativist line is unlikely to sit well with (∨-Internality)', since contingent self-reference 'makes it hard to see how it can be an internal matter what the order of a given proposition is' (pp. 12-13). So rejecting the Aristotelian principle is a listed response in a second source, but only in Korbmacher's typed form; F9's form (untyped truth, the principle kept for truth-free propositions) is not among Litland's options. INFERENCE, flagged - in the registry signature whether a proposition is truth-free is fixed by its structure, and there is no contingent self-reference, so Litland's objection is not tested by MU or MK; it would apply to F9 in a signature with contingent descriptions (proposed family SR). Not read - Skiles (ms.), 'Some solutions to some puzzles of ground' (cited by Krämer; the closest lead; Skiles's chapter 'Identity and the Epistemology of Grounding' and the SEP entries 'Metaphysical Explanation' and 'Metaphysical Grounding', all read 2026-11-28, neither discuss nor cite it), Correia 2014, Pleitz 2020, Schnieder (forthcoming), deRosset 2021, Botticchio 2024 (Utrecht MA thesis), Korbmacher's 2016 dissertation ch. 2. COST AND SCOPE (INFERENCE) - in MU the truth ascription to 'something is true' grounds it and is not grounded by it, the reverse of the direction Fine's Aristotle passage (p. 106) and Korbmacher's APU support. Typing TR touches only arguments that run through tr; Correia's operator puzzle (correia2026 p. 2566), with ¬¬ in place of truth, is not blocked by it once λp. ¬¬p is admissible (candidate P.CORREIA.2026, not encoded)."
+    consequence: "What Fine's arguments need beyond Krämer's is the untyped grounding of truth ascriptions: TR.PART applied to a quantified truth whose body contains the truth predicate. Typing that one principle blocks the three arguments, and typing the truth schema is not needed. Krämer's puzzle and the sentence-position universal puzzle mention no truth entry and are untouched: adding W.ID to the second package refutes it (kramer_W), and adding W.EM refutes both (fine_universal_sp_W). So W.ID is compatible with the typed packages only in the absence of an unrestricted existential entry, and W.EM only in the absence of ALL.PART or DISJ.PART. LIMITS - two models of one construction; their propositional functions are closures (a variable, a formula and an environment), not functions on propositions; the rank of a quantified proposition is fixed by the syntax of its body, a stipulation of the models; no CONJ or NEG grounding entry was checked; the falsity version of the argument (P.KORBMACHER.APF, F21) is refuted with the untyped TR.NEG, and no typed falsity entry exists to test. COMPARISON (restated 0.8.0, D10, F23) - F9 is not a case of Korbmacher's typed solution (korbmacher2018b), and neither result implies the other. Korbmacher keeps the Aristotelian principle at every level (APU, p. 207) and makes Tr_1 false of every sentence outside L_0 (T3, p. 204), so Tr_1(∃xTr_1(x)) is no true instance of ∃xTr_1(x) ('the grounds of the truth of ∃xTr_α(x) don't include the truth of ∃xTr_α(x) itself', p. 224). MU keeps TS.FULL, so tr s is a true instance of s = 'something is true', and EX.FULL grounds s in tr s; what fails is the Aristotelian principle for s, since TR.TYPED says nothing about a proposition that is not truth-free. His theory covers more grounding rules (negation, conjunction, the downward axioms) and only partial ground over first-order codes; F9 covers full ground, impredicative propositional quantification with BETA.ID (the quantifier truth clauses range over all propositions; the grounding rules are verified for the admissible witnesses only, D18), and an untyped truth schema. The registry transcription of his solution is a different package with its own model (P.KORBMACHER.2018B.TYPED, F22). NOVELTY - not found in the sources read, which is weaker than undefended. Fine sets aside giving up Propositional Grounding ('let us keep these assumptions fixed for the rest of the discussion', fine2010 p. 107); Lovett 2020 sect. 6 (pp. 2549-2552) surveys Fine, Korbmacher, rejecting irreflexivity and Woods, none of which is F9's option, and his own solution weakens both links by a weak-ground condition (p. 2557); Genco, Poggiolesi and Rossi 2021 (pp. 1446-1447) keep the Aristotelian rule. Read 0.8.0, after the reviewer supplied them - (a) Krämer 2013 lists rejecting (A), the Aristotelian principle, as a response to the Finean argument and attributes it to Skiles (ms.) ('Skiles (ms.) advocates rejecting (A) as well as my assumption (i) from the beginning of the paper', kramer2013 fn. 6; (i) is that grounding is adequately expressed by a sentential operator). SECONDHAND - the attribution rests on Krämer's footnote alone; Skiles's text has not been read, so neither his reasons nor the form of his rejection of (A) is known. Rejecting (A) blocks a step of the Finean argument; Krämer's own puzzle dispenses with (A) but still uses (i), so Skiles's position as reported would also reach it, through (i). INFERENCE, flagged - the registry states ground as a relation on propositions, not as an operator, so how a rejection of (i) bears on P.KRAMER depends on whether propositional quantification is read as Krämer's sentential quantification or as first-order quantification over propositions, which he says would make his argument 'a notational variant on its Finean counterpart'; he notes that rejecting (A) does not help with his sentential puzzle, which F9 confirms (W.ID refutes the typed package, kramer_W); his own predicativist option restricts existential grounding (EX.PRED, EX.LEV), not (A). So giving up (A) is a known response; what F9 adds is the restricted form (A for truth-free propositions only) with an untyped truth schema and impredicative quantification, and a model. (b) Donaldson (draft, appendix pp. 25-27) blocks the second-order analogue of Fine's universal argument by levels of properties, a restriction on which properties exist ('⟨λ0x: ∃X1 X1x⟩' does not represent a property, p. 27), and identifies Fine's 'predicativist' approach with it (endnote xlii, p. 36); that is a restriction of comprehension, not of truth-grounding. (c) Litland 2015 sect. 6.3 (pp. 493-494) considers restricting Truth-grounding by type - 'φ ≺ T⌜φ⌝ holds only when the truth-property assigned to \"T\" is of a \"higher\" type than any truth-property assigned to a truth-predicate occurring in φ' (p. 493) - as a contextualist response, and objects that 'the contextualist needs to independently motivate the restriction on Truth-grounding', since the scenarios are not paradoxical (p. 494); he keeps truth untyped. This is the nearest option found. F9 differs in having one untyped truth predicate with an untyped truth schema, and in never grounding the truth ascription to a proposition that is not truth-free in that proposition, at any level; Litland's motivation objection applies to it with more force. (d) Litland 2023 (p. 12), on the inconsistency of P.LITLAND.INTERNALITY, lists the options as rejecting Irreflexivity (Woods 2018, Correia 2014), ∨-grounding (deRosset 2021, Lovett 2019, 2020) or Aristotle's Principle, and names one way of rejecting the last - 'to reject that there is an untyped notion of propositional truth and rather adopt the predicativist line developed by Korbmacher (2018b, 2018a)'. He objects that 'such a predicativist line is unlikely to sit well with (∨-Internality)', since contingent self-reference 'makes it hard to see how it can be an internal matter what the order of a given proposition is' (pp. 12-13). So rejecting the Aristotelian principle is a listed response in a second source, but only in Korbmacher's typed form; F9's form (untyped truth, the principle kept for truth-free propositions) is not among Litland's options. INFERENCE, flagged - in the registry signature whether a proposition is truth-free is fixed by its structure, and there is no contingent self-reference, so Litland's objection is not tested by MU or MK; it would apply to F9 in a signature with contingent descriptions (proposed family SR). Not read - Skiles (ms.), 'Some solutions to some puzzles of ground' (cited by Krämer; the closest lead; Skiles's chapter 'Identity and the Epistemology of Grounding' and the SEP entries 'Metaphysical Explanation' and 'Metaphysical Grounding', all read 2026-11-28, neither discuss nor cite it), Correia 2014, Pleitz 2020, Schnieder (forthcoming), deRosset 2021, Botticchio 2024 (Utrecht MA thesis), Korbmacher's 2016 dissertation ch. 2. COST AND SCOPE (INFERENCE) - in MU the truth ascription to 'something is true' grounds it and is not grounded by it, the reverse of the direction Fine's Aristotle passage (p. 106) and Korbmacher's APU support. Typing TR touches only arguments that run through tr; Correia's operator puzzle (correia2026 p. 2566), with ¬¬ in place of truth, is not blocked by it once λp. ¬¬p is admissible (candidate P.CORREIA.2026, not encoded)."
     status: checked
 
   - id: F10
@@ -3263,6 +3290,7 @@ findings:
       evidence: "model MV and its variants MV1-MV3 (isabelle/Woods_Models.thy - MV_package, MV_N3, MV_N3_more, MV_N4s), at N5; vacuity is tested in one world (decision D2), so the model does not show that Woods's modal principle is satisfied"
       falsifiers: "IRR.F or ASYM.P added (the theorems *_W and *_W_asym); a model of these packages in the literature"
       literature: "Woods proposes these packages and gives no model (woods2018); lovett2020 p. 2552 objects to Woods's solution on cases outside this signature; literature check limited to the project's sources"
+      fidelity: "D18 (2026-12-05) - faithful on the one-world reading of D2 (checked against the published woods2018, p. 640); Woods's fn. 27 quoted in the limits"
     date: 2026-11-28
     status: checked; pending review (0.7.0-draft)
     claim: >-
@@ -3299,7 +3327,12 @@ findings:
       that the conclusion is in the top tier), so consistency with IRR.W is never the
       informative question; the level and the cost are. LIMITS - (a) one-world vacuity;
       Woods's test is modal (fn. 27), so the models do not show that his own principle is
-      satisfied. (b) The seven packages contain no totality fact, and where ALL.TOT is
+      satisfied. Woods's reason for modalizing (fn. 27, p. 640; quoted 0.9.12, D18) -
+      "otherwise, we might get that we can freely substitute facts for A, but only because
+      there is an insufficient slate of available facts to put in the place of A. In such a
+      case, A wouldn't be truly vacuous." In MV the slate is not small (C3s, an infinite type
+      of propositions), so this is a limit of the test, not evidence that MV passes by
+      scarcity (INFERENCE). (b) The seven packages contain no totality fact, and where ALL.TOT is
       added (F17) the totality fact cannot be rewritten under substitution, so nothing
       here tests his own reply to Objection 5 (reading flagged in puzzles.irr_w_tests). (c) Propositions are
       truth values with a level. All true quantified propositions with the same history
@@ -3598,17 +3631,22 @@ findings:
       evidence: "model MK (isabelle/Korbmacher_Typed.thy - MK_package, MK_N3, MK_N4s), at N5"
       falsifiers: "TS.FULL (TS_T3_not_FULL); W.ID (kramer_W); TR.PART (MK_fails); a consistency proof in the literature that covers full ground, propositional quantifiers and BETA.ID"
       literature: "Korbmacher proves consistency for his first-order partial-ground theory (korbmacher2018b Cor. 3, p. 213); that proof does not cover this package"
+      fidelity: "D18 (2026-12-05) - faithful, with the wording corrected: the grounding rules are verified for f_tr and f_tem only, and the grain of TS_T3_grain comes from stating T3 on presentations"
     date: 2026-11-28
     status: checked; pending review (0.8.0-draft, D10)
     claim: >-
       Korbmacher's typed solution, transcribed into the registry at two levels, is
       consistent at N5 with full ground, impredicative propositional quantification and
-      BETA.ID - model MK of [W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.TYPED, TS.T3,
+      BETA.ID - model MK; REWORDED 0.9.12 (D18) - the quantifier truth clauses range over all
+      propositions, but the grounding rules for the quantifiers are verified only for the
+      admissible functions of MK, f_tr and f_tem, and admitting f_em refutes the package
+      (fine_universal_sp_W, through ALL_INST_PART and DISJ_ONE_PART) - of [W.TR, W.TEM, BETA.ID, CL.PROP, CL.QUANT, TS.TYPED, TS.T3,
       TR.TYPED, EX.FULL, ALL.INST, DISJ.ONE, NEG.DN, CONJ.BIN, TRANS.P, IRR.F, ASYM.P]
       (target P.KORBMACHER.2018B.TYPED). TS.FULL and TR.PART fail in MK. TS.T3 is
       inconsistent with TS.FULL given CL.QUANT, BETA.ID and LAM_CORE, and it forces a grain:
       no true proposition denoted by a closed truth-free formula is denoted by a closed
-      formula that is not truth-free.
+      formula that is not truth-free. The grain comes from stating T3 on presentations of
+      propositions; on Korbmacher's sentences it is automatic (D18).
     proof: >-
       isabelle/Korbmacher_Typed.thy - MK_package, MK_N3, MK_N4s, MK_fails; TS_T3_not_FULL;
       TS_T3_grain. MK is model MU (F9) with two changes - a truth ascription is true only of
@@ -3689,6 +3727,7 @@ findings:
       evidence: "isabelle/Korbmacher_Lemma3.thy - korbmacher_lemma3_APDF, korbmacher_lemma3_RP11 (instance level); the page readings are by hand"
       falsifiers: "a reading of the printed statements (pp. 203-210) under which one of the instances used is not a theorem or axiom of PGA_2; a published correction"
       literature: "no published correction found (one web search, 2026-11-28; not conclusive)"
+      fidelity: "D18 (2026-12-05) - faithful as recorded; the page reading of pp. 203-210 rechecked on the page images"
     date: 2026-11-28
     status: checked (instance level); the reading of the page is by hand; pending review (0.9.1-draft)
     claim: >-
@@ -3747,12 +3786,17 @@ findings:
       decided: D14
       evidence: "isabelle/Poggiolesi_Checks.thy - poggiolesi_full_identity"
       falsifiers: "reading identity without congruence for single negation, as Poggiolesi's own reformulation does (poggiolesi_conditions_consistent); a reply in the literature that makes the point"
+      fidelity: "D18 (2026-12-05) - faithful formally; restated as the necessity of Poggiolesi's restricted Leibniz's law (p. 4) for her theorem, and the reading of ≈ as a negation congruence is no longer attributed to Wilhelm, who says only 'a version of Leibniz's law' (p. 1)"
       literature: "not found in poggiolesi2022 and wilhelm2021; litland2022 at summary level only; no reply to Poggiolesi found (2026-11-27); a fuller search is open"
     date: 2026-11-28
     status: checked; pending review (0.9.2-draft)
     claim: >-
-      Read with Wilhelm's identity of propositions - so that identical propositions have
-      identical negations - Poggiolesi's repaired conditions are inconsistent. Conditions
+      RESTATED 0.9.12 (D18). Poggiolesi's restriction of Leibniz's law (poggiolesi2022 p. 4,
+      "Here we thus understand Leibniz's law to apply to the reformulation of formulas in
+      terms of pairs of negations (¬)²ⁿ and *") is necessary for her consistency theorem:
+      with identity closed under negation (an unrestricted Leibniz's law; Wilhelm says only
+      that ≈ "conforms to a version of Leibniz's law", wilhelm2021 p. 1), her repaired
+      conditions are inconsistent, and revising (2) and (4) does not help. Conditions
       (1), (5), (6), (7′), (8′) of poggiolesi2022 pp. 2-3 are jointly inconsistent for every
       ground relation and identity relation such that identity is an equivalence, is a
       congruence for single negation, and is respected by ground in the grounded place.
@@ -3769,7 +3813,7 @@ findings:
       The two readings of ≈ (proposed.WP) give different verdicts on her theorem. On her
       reading, with Leibniz's law restricted to the (¬)²ⁿ/star reformulation (p. 4), the
       conditions are consistent (poggiolesi_conditions_consistent; its identity is not a
-      negation congruence, NQ_not_neg_congruence). On Wilhelm's reading they are not. So the
+      negation congruence, NQ_not_neg_congruence). With negation congruence (an unrestricted Leibniz's law; Wilhelm says only 'a version of Leibniz's law', p. 1 - attribution corrected 0.9.12, D18) they are not. So the
       repair answers Wilhelm's dilemma only by weakening what ≈ expresses; revising (2) and
       (4) does not by itself remove the inconsistency, because (7′) and (8′) with negation
       congruence put a truth at the same level as its double negation, which is what
@@ -3785,7 +3829,8 @@ findings:
       decided: D14
       evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
       falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
-      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available)"
+      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643)"
+      fidelity: "D18 (2026-12-05) - faithful; readings and literature extended (existence premise; fine2012a p. 59; woods2018 fn. 4, p. 633, Objection 3)"
     date: 2026-11-28
     status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft)
     claim: >-
@@ -3876,10 +3921,14 @@ findings:
       - point: FLAGGED - antisymmetry
         chosen: ASYM.ANTI for the registry's partial ground (strict and factive, defined from strict full ground), with no irreflexivity entry
         alternatives: ['antisymmetry of weak partial ground (correia 2017, p. 525, as reported by lovett2020 fn. 33; not read)', 'an antisymmetry restricted to non-vacuous ground, on the pattern of Woods''s SUBSTANTIVE IRREFLEXIVITY (not in Woods)']
-        why: 'woods2018 fn. 4 (p. 632) - "Obviously, if there are cases of reflexive grounding, then these very cases are also recherché cases of symmetric ground. So ASYMMETRY will have to be weakened to ANTISYMMETRY." He does not write the principle out or restrict it (text read through a fetch of the CC-BY PDF, fragments).'
+        why: 'woods2018 fn. 4 (p. 632) - "Obviously, if there are cases of reflexive grounding, then these very cases are also recherché cases of symmetric ground. So ASYMMETRY will have to be weakened to ANTISYMMETRY." He does not write the principle out or restrict it (checked 0.9.12, D18, against the published version; earlier read through a fetch, fragments). His thesis is distinct (p. 633) - "Grounding is not irreflexive, but it is substantively irreflexive—it is never the case that something is non-vacuously grounded in itself"; F27''s corollary bears on the footnote, read as antisymmetry for all partial ground, and not on the thesis.'
       - point: FLAGGED - identity
         chosen: HOL identity on prp; V w is a function of the proposition
         why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry.'
+      - point: existence premise (ADDED 0.9.12, D18)
+        chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
+        alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']
+        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions.'
       - point: FLAGGED - necessity of E
         chosen: derived from M_EX and M_SOME (NEC_E)
         why: 'Krämer calls (1) ∃p p "a theorem of any standard logic with sentential quantification". Without M_SOME the conclusion is weaker - q is true at every world where something is the case (the proof of anti_necessitation with that hypothesis; not stated as a separate theorem).'
@@ -4217,6 +4266,21 @@ findings:
       partial ground between a necessary and a contingent truth derived from the logical
       introduction rules, with the remark that antisymmetry or identification then fails, in
       any of the works not read.
+      ADDED 0.9.12 (D18, fidelity review) - (i) fine2012a CUP p. 59, a related modal objection
+      to unrestricted ∃I, not an antecedent - "Then Socrates being identical to Socrates will
+      ground the truth that something exists ... And so necessarily, something exists - which
+      is not so (at least on most views of the matter)"; Fine adopts "B(a), Ea < ∃xB(x)". The
+      argument runs through necessitation by grounds, which F27 does not use. (ii) woods2018,
+      checked against the published version - fn. 4 (p. 632) is the antisymmetry the corollary
+      bears on; the thesis (p. 633) is untouched; Objection 3 (p. 643) is the closest case in
+      Woods - the circle through R = ∃p(p ∨ A) and its instance R ∨ A by the disjunction and
+      existential rules, answered by vacuity. INFERENCE, not checked in Isabelle - with
+      classical truth at every world and some truth at every world, R and R ∨ A are both
+      necessary even when A is contingent, so that circle carries no modal difference; F27's
+      conjunction rule is what lets the two members of its circle differ in modal status
+      (point made by the reviewer, 2026-12-05). (iii) fine_derosset2024b (draft pp. 6-10) - its
+      ∃I is for first-order quantification over a set domain of individuals; propositional
+      quantification with impredicative instances is outside it.
 
 # ---------------------------------------------------------------------------
 # Bibliography and access status
@@ -4321,7 +4385,7 @@ bibliography:
     needed_from_reviewer: false
   woods2018:
     cite: "Woods, J. (2018). Emptying a Paradox of Ground. Journal of Philosophical Logic 47(4): 631–648. doi:10.1007/s10992-017-9442-1"
-    read: published version (eprints.whiterose.ac.uk/113935, CC-BY), full text with running heads. Re-read 2026-11-28 by a fetch of the same PDF, pp. 631-641 verbatim; Objections 1-7 (pp. 642-648) only from the Springer HTML, without page numbers. Not in the project's sources folder. Re-read again 2026-11-28 (thread on IRR.W tests) from the same PDF by an extraction that reports page numbers - definitions pp. 640, 641, 644, Objection 3 pp. 643-644, Objection 5 p. 645, fnn. 27, 35-37 - with verbatim fragments of at most 125 characters; the rest of those passages is known here only in paraphrase. Page images of p. 645 (Objection 5 and reply, fnn. 36-38) supplied by the reviewer 2026-11-28 and read in full.
+    read: published version (eprints.whiterose.ac.uk/113935, CC-BY), full text with running heads. Re-read 2026-11-28 by a fetch of the same PDF, pp. 631-641 verbatim; Objections 1-7 (pp. 642-648) only from the Springer HTML, without page numbers. Not in the project's sources folder. Re-read again 2026-11-28 (thread on IRR.W tests) from the same PDF by an extraction that reports page numbers - definitions pp. 640, 641, 644, Objection 3 pp. 643-644, Objection 5 p. 645, fnn. 27, 35-37 - with verbatim fragments of at most 125 characters; the rest of those passages is known here only in paraphrase. Page images of p. 645 (Objection 5 and reply, fnn. 36-38) supplied by the reviewer 2026-11-28 and read in full. 2026-12-05 - the published version was supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf; journal page = PDF page + 630); the IRR.W and IRR.F quotes, the definition of vacuity (p. 640, fn. 27), fn. 4 (p. 632), p. 633, Objection 3 (p. 643) and p. 644 were checked against it for D18.
     needed_from_reviewer: false
   korbmacher2018a:
     cite: "Korbmacher, J. (2018). Axiomatic Theories of Partial Ground I: The Base Theory. Journal of Philosophical Logic 47: 161–191. doi:10.1007/s10992-016-9423-9"

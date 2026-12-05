@@ -885,3 +885,9 @@ AI-use disclosure. One entry per working session.
   also on page images). The reviewer pointed to fn. 4 (p. 632), the thesis on p. 633 and
   Objection 3 (p. 643) for F27; these were verified and the modal contrast is recorded as an
   inference.
+- Decisions applied (same day): the reviewer chose "F5 A, F9 B, F15 A, F22 B, F25 A, F26 B,
+  F27 B". Recorded as decision D18, registry 0.9.12-draft: claims of F9, F22, F26 reworded,
+  F15 limits quote Woods fn. 27, F27 readings and literature extended, three Woods quotes
+  corrected, field `fidelity` on each candidate block (printed by scripts/summarize.py).
+  No entry statement, target, theorem or verdict changed. Checks: registry parses;
+  summarize.py, index.py and fidelity_dossier.py regenerated; check_no_sorry.

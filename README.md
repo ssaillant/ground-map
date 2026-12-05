@@ -67,7 +67,7 @@ The pages use short identifiers throughout. [docs/index.md](docs/index.md) lists
 | `D1`, `D2`, … | reviewer decision on an encoding question | `D2` |
 | `F1`–`F27` | finding, with its status (checked, inference, pending review) | `F9`, `F27` |
 | `A*`, `R*` | item of an audit report, local to that report | `A3` |
-| `0.9.11-draft` | registry version (current one shown); every result is tied to one | |
+| `0.9.12-draft` | registry version (current one shown); every result is tied to one | |
 
 The formal statements use a small signature (`isabelle/Signature.thy`): `T p` (p is true), `G Γ c` (the set Γ strictly and fully grounds c), `PG p c` (p is a strict partial ground of c), `tr p` (the proposition that p is true), `app f p`, `ex f`, `all f` (application and quantification of propositional functions) and `adm f` (f is in the range of the quantifiers). Propositions are a base type; a datatype of formulas with a denotation map lets the restricted principles, comprehension and β-conversion talk about how a proposition is presented (decision `D3`).
 
@@ -153,9 +153,9 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 | `AI_USE_LOG.md` | Prompts, models and human review, for AI-use disclosure. |
 | `TOOLS.md` | Pinned tool versions, including the first-order provers. |
 
-## Status (2026-12-04)
+## Status (2026-12-05)
 
-Registry 0.9.11-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1380 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Seven findings are listed as candidate novel results (results section 7, decisions `D14`, `D17`); a candidate is not a claim of novelty.
+Registry 0.9.12-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1380 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Seven findings are listed as candidate novel results (results section 7, decisions `D14`, `D17`); a candidate is not a claim of novelty. The reviewer has judged each candidate's formalization faithful to its sources, four of them with corrected wording (decision `D18`, [docs/fidelity-review.md](docs/fidelity-review.md)).
 
 ## Rules
 
