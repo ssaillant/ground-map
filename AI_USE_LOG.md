@@ -880,3 +880,8 @@ AI-use disclosure. One entry per working session.
   changed.
 - Checks: registry parses; the dossier regenerates identically (--check).
 - Human review: pending (decisions F5-F27 in docs/fidelity-review.md section 10).
+- Addendum (same day): the reviewer supplied Woods 2018 (published version); F15's source
+  passages and issues and F27's item 4 were checked against it (text layer; pp. 641 and 644
+  also on page images). The reviewer pointed to fn. 4 (p. 632), the thesis on p. 633 and
+  Objection 3 (p. 643) for F27; these were verified and the modal contrast is recorded as an
+  inference.
