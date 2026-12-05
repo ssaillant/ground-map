@@ -907,3 +907,19 @@ AI-use disclosure. One entry per working session.
 - Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
   verify_models.py, summarize.py, index.py regenerated.
 - Human review: pending.
+
+## 2026-12-05 - Kment DOI and erratum (registry 0.9.14-draft)
+
+- Prompt: the reviewer confirmed the Kment citation ("Russell-Myhill and grounding", Analysis
+  82(1): 49-60, 2022, doi:10.1093/analys/anab028) and noted an erratum on section-number
+  cross-references; the coordinator asked for the bibliography entry to match and to carry a
+  note on the erratum.
+- Model: to be filled in by the reviewer.
+- Work: kment entry gets the DOI and an erratum field (Analysis 82(2): 298,
+  doi:10.1093/analys/anab071, taken from the Princeton repository record through a web fetch,
+  not from OUP). Checked that no registry reference to Kment uses a section number (only
+  authors-file pp. 8, 9). Flagged, not resolved: the erratum record names the original as
+  doi:10.1093/analys/anaa068.
+- Checks: registry parses; summarize.py and index.py regenerated. No theory changed, so the
+  Isabelle build was not rerun locally (CI runs it).
+- Human review: pending.

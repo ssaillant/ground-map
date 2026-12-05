@@ -39,11 +39,12 @@
 # quote corrections it asks for. Version 0.9.13-draft changes no adopted entry, target or
 # verdict: it adds the proposed entry EX.BOLZANO and two ways out of F27 (EX.WEAK and an
 # ungrounded "something is the case", isabelle/Handbook_Leads.thy), from a reading of the
-# Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Reviewer
+# Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Version 0.9.14-draft
+# changes only the bibliography (Kment's DOI and erratum). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.13-draft
+registry_version: 0.9.14-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -299,6 +300,10 @@ decisions:
       - The statuses of the findings are not changed; D18 settles fidelity of the formalization, not the other points pending review on each finding.
       - Woods 2018 is now read from the published version supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf); the bibliography entry says so.
 changelog:
+  - version: 0.9.14-draft
+    date: 2026-12-05
+    changes:
+      - Bibliography only - kment gets its DOI (10.1093/analys/anab028, confirmed by the reviewer) and an erratum field (Analysis 82(2) 298, section-number cross-references). No registry reference to Kment uses a section number, so nothing else changes.
   - version: 0.9.13-draft
     date: 2026-12-05
     changes:
@@ -4463,8 +4468,9 @@ bibliography:
     needed_from_reviewer: JPL pagination, later
     note: not yet used by any entry; its impure rules should be checked against CONJ, DISJ, NEG, EX, ALL in step 2.
   kment:
-    cite: "Kment, B. (2022). Russell-Myhill and Grounding. Analysis 82(1): 49-60."
-    cite_source: 'details completed 0.9.13 from two printed bibliographies in Fritz and Jones (eds.), Higher-Order Metaphysics (OUP 2024) - the Introduction and Linnebo ch. 5 - not from the journal; page numbers cited in this registry are those of the authors file'
+    cite: "Kment, B. (2022). Russell-Myhill and Grounding. Analysis 82(1): 49-60. doi:10.1093/analys/anab028"
+    cite_source: 'details completed 0.9.13 from two printed bibliographies in Fritz and Jones (eds.), Higher-Order Metaphysics (OUP 2024) - the Introduction and Linnebo ch. 5; confirmed by the reviewer 2026-12-05 (volume, issue, pages and DOI) and by the Princeton repository record. Page numbers cited in this registry are those of the authors file'
+    erratum: 'Kment, B. (2022). Erratum - Russell-Myhill and grounding. Analysis 82(2): 298. doi:10.1093/analys/anab071 (from the Princeton repository record, not seen at OUP). It corrects "errors in section number cross-references throughout" and changes no argument. Section numbers of this article must be read in the corrected numbering, and section numbers in the authors file may differ from both. The registry cites Kment only by authors-file page (pp. 8, 9), not by section, so no current reference is affected. The record titles the erratum "(Analysis (2021) DOI - 10.1093/analys/anaa068)", a DOI that differs from the article DOI anab028; not resolved, probably the earlier advance-access identifier or a typo'
     read: author's file, full text (princeton.edu/~bkment/articles/rmp.pdf)
   goodman2023:
     cite: "Goodman, J. Grounding Generalizations. Journal of Philosophical Logic. doi:10.1007/s10992-022-09689-x"
