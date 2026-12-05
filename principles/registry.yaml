@@ -40,11 +40,14 @@
 # verdict: it adds the proposed entry EX.BOLZANO and two ways out of F27 (EX.WEAK and an
 # ungrounded "something is the case", isabelle/Handbook_Leads.thy), from a reading of the
 # Routledge Handbook of Metaphysical Grounding (Raven ed. 2020). Version 0.9.14-draft
-# changes only the bibliography (Kment's DOI and erratum). Reviewer
+# changes only the bibliography (Kment's DOI and erratum). Version 0.9.15-draft changes no
+# adopted entry, target or verdict: from a reading of Fritz 2021 ("Structure by Proxy") and
+# Fritz 2023 ("Operands and Instances") it adds the proposed entries ID.COMM, ID.ASSOC and
+# ID.IDEM (isabelle/Fritz_Leads.thy) and a sixth way out of F27. Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.14-draft
+registry_version: 0.9.15-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -300,6 +303,13 @@ decisions:
       - The statuses of the findings are not changed; D18 settles fidelity of the formalization, not the other points pending review on each finding.
       - Woods 2018 is now read from the published version supplied by the reviewer (sources/Woods-2018-Emptying-a-paradox-of-ground-JPL.pdf); the bibliography entry says so.
 changelog:
+  - version: 0.9.15-draft
+    date: 2026-12-05
+    changes:
+      - No adopted entry, statement, target or verdict changed; nothing added to scripts/driver.py. Requested by the reviewer 2026-12-05 (option "All four" on the proposal card after the reading of the two Fritz papers he uploaded).
+      - New proposed entries ID.COMM, ID.ASSOC, ID.IDEM (section `proposed`, family ID) - ID.AC split into its three identities, after fritz2023 pp. 193, 206-207. New theory isabelle/Fritz_Leads.thy - ID_AC_split, idem_grain, idem_grain_refutes (CONJ.GRAIN, ID.IDEM, CL.PROP and two distinct truths are inconsistent), assoc_grain_refutes (CONJ.GRAIN, ID.ASSOC, CONJ.BIN, IRR.F, CL.PROP and three truths, two of them distinct). ID.AC's idempotence note points to the proposal.
+      - F27 consequence - WAY OUT (6) proxies (t-complexes, fritz2021proxy ms pp. 11-14), not encodable in v1. F27 literature - ninth pass (fritz2021proxy and fritz2023 read in full; no antecedent). F27 existence-premise reading - Fritz's contingentist self-ground (ms pp. 13-14) noted.
+      - Bibliography - fritz2021proxy added; fritz2023 now read in full (pp. 188-209), PDF in sources.
   - version: 0.9.14-draft
     date: 2026-12-05
     changes:
@@ -1290,7 +1300,7 @@ families:
           - point: idempotence
             chosen: included
             alternatives: ['AC without idempotence']
-            why: INFERENCE - idempotence plus CONJ.BIN gives G {p} p for true p, refuting IRR.F; included so the map shows it. Split into its own rank if that result swamps the family.
+            why: INFERENCE - idempotence plus CONJ.BIN gives G {p} p for true p, refuting IRR.F; included so the map shows it. Split into its own rank if that result swamps the family. 0.9.15 - the split into ID.COMM, ID.ASSOC and ID.IDEM is proposed (section `proposed`), after fritz2023 pp. 193, 206-207; not adopted.
       - id: ID.DN
         rank: 2
         name: Double negation identity
@@ -2966,6 +2976,53 @@ proposed:
             - point: what it blocks
               chosen: recorded, not claimed for every variant
               why: INFERENCE, not checked in the registry signature - the first conjunct blocks Krämer's puzzle in the form ∃p p ≺ ∃p p and the step E ∧ q ≺ E of F27 (lean model LE_model, isabelle/Handbook_Leads.thy). Variants with other bodies keep the second conjunct; e.g. ∃p(p ∨ p) with DISJ.PART would still give a two-member circle between ∃p(p ∨ p) and its instance (∃p(p ∨ p)) ∨ (∃p(p ∨ p)), as in Woods's Objection 3. Whether Krämer's package with EX.BOLZANO in place of EX.PART is consistent is not checked.
+    - id: ID
+      note: proposed split of the existing entry ID.AC (0.9.15-draft); NOT adopted; not in scripts/driver.py. ID_AC_split (isabelle/Fritz_Leads.thy) - ID.AC is the conjunction of the three.
+      entries:
+        - id: ID.COMM
+          rank: standalone
+          name: Commutativity of conjunction and disjunction
+          statement: |
+            conj p q = conj q p       disj p q = disj q p
+          sources:
+            - work: fritz2023
+              locator: p. 193
+              check: published-page
+              quote: "O∧ is immediately inconsistent with the commutativity of conjunction"
+              note: Fritz then weakens O∧ to the unordered O–∧ ("putting conjuncts into a conjunctive bag", after Dorr and Williamson), which is designed to allow commutativity. O–∧ is CONJ.GRAIN's binary clause without the truth restriction.
+          readings:
+            - point: compatibility with CONJ.GRAIN
+              chosen: recorded, not checked in the registry signature
+              why: INFERENCE - in Fritz's operand models (pp. 197, 199-200) conjunction is interpreted through the set {[[φ]], [[ψ]]}, so they validate commutativity with O–∧. No registry model of ID.COMM with CONJ.GRAIN is built.
+        - id: ID.ASSOC
+          rank: standalone
+          name: Associativity of conjunction and disjunction
+          statement: |
+            conj p (conj q r) = conj (conj p q) r
+            disj p (disj q r) = disj (disj p q) r
+          sources:
+            - work: fritz2023
+              locator: p. 207
+              check: published-page
+              quote: "The associativity of conjunction is inconsistent with O–∧: If (p ∧ (¬p ∧ ¬p)) = ((p ∧ ¬p) ∧ ¬p), then by O–∧, p must be p ∧ ¬p or ¬p, which cannot be the case if p is true."
+          readings:
+            - point: transfer to CONJ.GRAIN
+              chosen: checked with ground premises
+              why: Fritz's instance has a false conjunction, outside CONJ.GRAIN's truth restriction. assoc_grain_refutes uses three truths p, q, r with p ≠ r - grain gives p = conj p q, which CONJ.BIN and IRR.F refute. Without CONJ.BIN and IRR.F the pair is not refuted here.
+        - id: ID.IDEM
+          rank: standalone
+          name: Idempotence of conjunction and disjunction
+          statement: |
+            conj p p = p              disj p p = p
+          sources:
+            - work: fritz2023
+              locator: p. 207
+              check: published-page
+              quote: "it might be argued that conjunction and disjunction are idempotent, so that p ◦ p = p, for ◦ being ∧ or ∨, without this trivializing the idea of conjunctive and disjunctive propositional structure. Such idempotence is again inconsistent with O–◦"
+          readings:
+            - point: transfer to CONJ.GRAIN
+              chosen: checked
+              why: idem_grain - with CONJ.GRAIN and ID.IDEM, a true conjunction conj a b forces a = b (take the second presentation conj (conj a b) (conj a b)). idem_grain_refutes - with CL.PROP and two distinct truths, inconsistent. No ground entry is used. Independently, ID.AC's note records that idempotence with CONJ.BIN refutes IRR.F.
     - id: DISJ
       note: proposed additions to the existing family DISJ
       entries:
@@ -3970,7 +4027,7 @@ findings:
       - point: existence premise (ADDED 0.9.12, D18)
         chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
         alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']
-        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions.'
+        why: 'INFERENCE, not checked - on either of Fine''s forms E ∧ q remains a partial ground of E, provided the proposition E ∧ q exists, which the registry''s built-in Propositional Existence supplies (audit R4). A view on which E ∧ q does not exist when q is about a contingent object would block the second arrow; no source in the project takes that line for propositions. ADDED 0.9.15 - fritz2021proxy (ms pp. 13-14) develops the same CUP passage - with the contingentist full ground Fa, ∃x(x = a) and F = λx(x = a), β-conversion gives "∃F ≺ ∃F". So adding the existence premise produces a self-ground of its own under β; published, and stronger than the inference above. Related, not an antecedent of F27.'
       - point: FLAGGED - necessity of E
         chosen: derived from M_EX and M_SOME (NEC_E)
         why: 'Krämer calls (1) ∃p p "a theorem of any standard logic with sentential quantification". Without M_SOME the conclusion is weaker - q is true at every world where something is the case (the proof of anti_necessitation with that hypothesis; not stated as a separate theorem).'
@@ -3999,7 +4056,16 @@ findings:
       roski2020 pp. 82-83) - model LE (LE_model) has the conjunction rule, asymmetry, a
       contingent truth and E ungrounded; E helps ground E ∧ q and nothing grounds E. In the
       lean signature E is the only existential, so EX.BOLZANO's clause for other existentials
-      is vacuous there. LIMITS - the lean models are not models of the
+      is vacuous there. ADDED 0.9.15 - (6) Make the relata of ground typed proxies
+      (t-complexes) for structured propositions, as fritz2021proxy proposes (ms pp. 9-14), with
+      "(∃S*) ∀p(φ → (φ ≺ ⦃∃, λpφ⦄))" and "(∃Q*) ∀f∀p(fp → (⦃f, p⦄ ≺ ⦃∃, f⦄))" (ms pp. 11-12).
+      INFERENCE, not checked - E ≺ ⦃⦃∧, E⦄, q⦄ (the proxied conjunction rule, on the pattern of
+      (G2*), ms p. 10) and E ∧ q ≺ ⦃∃, T⦄ by (∃S*); nothing in the paper makes ⦃∃, T⦄ ground E,
+      so no circle follows. Not encodable in v1 (one type of propositions, one ground relation).
+      The cost Fritz names (ms p. 14) is that claims quantifying over all relata of ground cannot
+      be stated; by the same reasoning (INFERENCE) antisymmetry can only be stated within a type,
+      so the collapse corollary cannot be formulated in general on this view.
+      LIMITS - the lean models are not models of the
       registry's packages; a two-world model of a full package without ASYM.ANTI is not built
       (MV with a second truth value per proposition is the candidate).
     literature: >-
@@ -4342,6 +4408,13 @@ findings:
       bibliography (Skiles, p. 161). Glazier fn. 6 (p. 129) uses "antisymmetry" for asymmetry.
       Raven's Introduction defines partial ground as being "part of some full ground" (p. 9),
       the registry's PG.
+      NINTH PASS 2026-12-05 - fritz2021proxy (accepted manuscript) and fritz2023 (published)
+      read in full, from PDFs supplied by the reviewer. No antecedent. fritz2021proxy separates
+      Krämer's (∃S) from the quantified (∃Q) with β-conversion (ms p. 11), F27's route
+      (EX.PART with BETA.ID), and repairs both with proxies - a chain, "∃T grounds both ⦃∃, T⦄
+      and ⦃T, ∃T⦄; among the latter two, ⦃T, ∃T⦄ grounds ⦃∃, T⦄" (ms p. 13), no mutual
+      ground, no modal difference, no antisymmetry; see way out (6). fritz2023 has no ground
+      relation; its Theorem 8 (p. 195) is the identity-theoretic counterpart of P.FRITZ.MAIN.
 
 # ---------------------------------------------------------------------------
 # Bibliography and access status
@@ -4493,8 +4566,13 @@ bibliography:
     read: 'supplied 2026-11-27; read in full 2026-11-27 (article pages 1-6, online version). Journal page (apcz.umk.pl) gives LLP 32(1), 2023, pp. 33-38, online 9 March 2022; issue pagination not checked'
     relevance: 'Wilhelm 2021 (Analysis 81(1)): immediate partial grounding plus identity conditions for propositions are inconsistent; Poggiolesi claims consistency is restored with finer-grained negation. Candidate puzzle target and consistency claim'
   fritz2023:
-    cite: "Fritz, P. (2023). Operands and Instances. Review of Symbolic Logic 16(1): 188ff. doi:10.1017/S175502032100040X"
-    read: published, pp. 188–201 verbatim
+    cite: "Fritz, P. (2023). Operands and Instances. Review of Symbolic Logic 16(1): 188-209. doi:10.1017/S175502032100040X"
+    read: 'published, open access (CC-BY); pp. 188-201 read through a fetch subagent 2026-11-27 (F2); read in full 2026-12-05 from the PDF supplied by the reviewer (sources/Fritz-2023-Operands-and-instances-RSL.pdf)'
+    relevance: 'source of proposed ID.COMM, ID.ASSOC, ID.IDEM (pp. 193, 206-207); Theorem 8 (p. 195) - unordered operand recovery for any binary operator with instance recovery for any propositional quantifier is inconsistent; Prop. 35 (p. 206) - inconsistent with predicative comprehension once an "instance of" operator is added; instance models (pp. 201-204) a template for infinite-model certificates (D4)'
+  fritz2021proxy:
+    cite: "Fritz, P. (2021). Structure by Proxy, with an Application to Grounding. Synthese 198(7). doi:10.1007/s11229-019-02450-z"
+    read: 'accepted manuscript ("Final draft", 19 pp.) supplied by the reviewer 2026-12-05, read in full; locators are manuscript pages; journal page range not verified (sources/Fritz-2021-Structure-by-proxy-Synthese-accepted-ms.pdf)'
+    relevance: 'F27 way out (6) and literature (ninth pass); F27 existence-premise reading (ms pp. 13-14); (λ) and the exception strategy of Correia 2014 and Woods 2018 - "we would have to allow every truth to ground itself" (ms p. 13)'
   fine_derosset2024a:
     cite: "Fine, K. and deRosset, L. Approaches to the Impure Logic of Ground (draft of 2024-05-09)."
     read: 'supplied by reviewer (again 2026-11-28, the same file); searched by keyword for F27, not read in full'  

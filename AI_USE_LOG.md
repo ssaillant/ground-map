@@ -923,3 +923,19 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; summarize.py and index.py regenerated. No theory changed, so the
   Isabelle build was not rerun locally (CI runs it).
 - Human review: pending.
+
+## 2026-12-05 - Fritz 2021 and 2023 leads as proposals (registry 0.9.15-draft)
+
+- Prompt: the reviewer uploaded Fritz, "Structure by Proxy" (accepted manuscript) and Fritz,
+  "Operands and Instances" (RSL 2023) without text. After the triage
+  (notes/fritz-2021-2023-triage.md in project files), he chose "All four" on the card "Turn
+  the Fritz leads into registry proposals on a branch?".
+- Model: to be filled in by the reviewer.
+- Work: proposed entries ID.COMM, ID.ASSOC and ID.IDEM (not adopted, not enumerated); new
+  theory isabelle/Fritz_Leads.thy (ID_AC_split, idem_grain, idem_grain_refutes,
+  assoc_grain_refutes); F27 way out (6), proxies (not encodable in v1); F27 ninth literature
+  pass and existence-premise note; bibliography fritz2021proxy added, fritz2023 updated.
+  Symbols lost in the manuscript's text extraction were checked on page images (ms pp. 11, 13).
+- Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;
+  summarize.py and index.py regenerated.
+- Human review: pending.
