@@ -33,3 +33,4 @@ session Ground_Map_Checks = HOL +
     Vacuity_Antisymmetry
     Fritz_Leads
     Vacuity_Uniform
+    Conj_Elim

@@ -1020,4 +1020,35 @@ AI-use disclosure. One entry per working session.
 - Not checked: occurrences that are only embedded (Woods p. 640 counts them); simultaneous
   substitution (Woods fn. 29); whether up_pvac_cut has a general analogue on the uniform
   reading (it holds in LU for q without E inside); the models are of the lean signature.
+
+## 2026-12-05 - Vogt's Conjunction Elimination, Correia and Skiles, precedent search (registry 0.9.18-draft)
+
+- Prompt (reviewer, in the project thread): a precedent search of all uploaded anthologies
+  and monographs for F27 ("do that for all the anthologies and monographs uploaded"; "read
+  the finds that matter"), then: "Vogt's Conjunction Elimination belongs in the registry as a
+  proposed principle. I'd narrow the F27 note to say that it blocks the singleton full-ground
+  derivation of the reverse direction"; "Promote Correia and Skiles 2019 from 'lesser hit' to
+  registry lead"; add Shumener 2017 as the closest mixed-modal precedent, with the modal
+  reconstruction marked as ours.
+- Model: Claude Opus 5.5 (claude-opus-5-5), Claude Code.
+- Work: proposed entry CONJ.ELIM (not adopted, not enumerated); new theory
+  isabelle/Conj_Elim.thy (vogt_step, vogt_F27_singleton, kramer_first, ns_refuted,
+  ns_refuted_contingent, cut_refutes, trans_refutes; lean model LV); F27 proof, consequence
+  and literature extended; bibliography vogt2026, correiaskiles2019, shumener2017. The book
+  extractions and the search notes are not committed (copyright).
+- Not asked for and added because the check turned it up: CONJ.ELIM adds a refutation of
+  F27's package only where the existential rule spares the instance E and neither Cut nor
+  transitivity of partial ground is present (kramer_first, cut_refutes, trans_refutes, LV).
+- Readings chosen by the model, flagged in the entry: the singleton form of the rule as
+  Vogt states it; L_EX_NS (singleton existential rule for instances other than E) is a
+  construction of this project. Correia and Skiles's clause (ii) applied to E ∧ q by hand,
+  not in Isabelle, and recorded as a lead, not an entry.
+- Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
+  verify_models.py, summarize.py, index.py and fidelity_dossier.py regenerated.
+- Not checked: Shumener's published text (the draft on her website was read); page numbers
+  of Correia and Skiles (section numbers used).
 - Human review: pending.
+- 2026-12-06 addendum: main (PR #31, D19, D20) merged into the branch. The precedent-search
+  pass is numbered TWELFTH, and its verdict sentence is restated so that it does not
+  contradict D20 (torza2020 p. 581 is the implicit antecedent of the mixed modal status).
+  Shumener 2017 is recorded beside Torza, not as the closest precedent.
