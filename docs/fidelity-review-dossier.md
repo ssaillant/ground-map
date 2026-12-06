@@ -6170,15 +6170,18 @@ literature: 'NOVELTY - not claimed. Read in full or in the relevant part, from t
   are copyrighted; a chapter searched by pattern only counts as not checked). VERDICT - in these books,
   no explicit antecedent of the mixed modal status or of the collapse was found in the passages checked;
   this does not change D20 (torza2020 p. 581 is an implicit antecedent of the mixed modal status, by reconstruction).
-  (a) MIXED-MODAL PRECEDENT, recorded beside torza2020 - shumener2017, read from an undated draft on her
-  website (sect. III.A.2, draft pp. 5-7; correspondence with the published text not checked). On the Weak
-  Discernibility Proposal, [~a = b] is grounded by [Mab] with the universal, and "[~a = b] will partially
-  ground [(∀x)(∀y)(Mxy ⊃ ~x = y)]"; "Thus, by transitivity, [~a = b] grounds itself, and we violate irreflexivity"
-  (M is being two miles from). So [~a = b] and the universal help ground each other. THE MODAL RECONSTRUCTION
-  IS OURS - the universal is necessary if the relation is necessarily irreflexive ("an object cannot be
-  two miles from itself"), and [~a = b] is contingent if it requires both objects to exist; she does not
-  draw that conclusion, and her circle uses a substantive account of what grounds distinctness. Cite it
-  with torza2020 wherever mixed-modal circles are discussed; under D20 no priority claim for them is made.
+  (a) EARLIER CONDITIONAL IMPLICIT ANTECEDENT OF THE MIXED MODAL STATUS (D21, 2026-12-06; recorded beside
+  torza2020 until then) - shumener2017 (published sect. 3.1.2, pp. 4-5, per the reviewer), read from an
+  undated draft on her website (sect. III.A.2, draft pp. 5-7; correspondence with the published text not
+  checked). On the Weak Discernibility Proposal, [~a = b] is grounded by [Mab] with the universal, and
+  "[~a = b] will partially ground [(∀x)(∀y)(Mxy ⊃ ~x = y)]"; "Thus, by transitivity, [~a = b] grounds
+  itself, and we violate irreflexivity" (M is being two miles from). So [~a = b] and the universal help
+  ground each other. THE MODAL RECONSTRUCTION IS OURS - the universal is necessary if the relation is
+  necessarily irreflexive ("an object cannot be two miles from itself"), and [~a = b] is contingent if
+  it requires both objects to exist; she does not draw that conclusion, and her circle uses a substantive
+  account of what grounds distinctness. D21 - she supplies the circle, the existence condition is our
+  premise, and she has priority over torza2020 for the conditional mixed-modal example; the circularity
+  worry itself is French and Krause 2006, quoted in Hawley 2009 p. 109 (published fn. 21, draft fn. 20).
   F27 keeps the narrower claim that its two arrows follow from the conjunction rule and propositional
   existential grounding alone. (b) correia2026 pp. 2559-2561 - the weak circle between E and E ∧ q is
   a direct consequence of his unrestricted weak rules, and condition (C), p. 2559 ("P < p iff P ⩽ p and

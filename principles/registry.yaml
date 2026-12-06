@@ -55,12 +55,13 @@
 # Version 0.9.18-draft changes no adopted entry, target or verdict: it adds
 # the proposed entry CONJ.ELIM (Vogt 2026) with its checks against F27
 # (isabelle/Conj_Elim.thy), a lead from Correia and Skiles 2019, and the results of a
-# precedent search of the uploaded books to F27's literature. Version 0.9.20-draft
-# changes no entry, target or verdict: it records decision D22 (the reviewer's answers
-# on two of the readings recorded under D20 - F27's package is itself inconsistent with
-# unrestricted irreflexivity; the antisymmetry step on Torza's pair in its general
-# form). The number 0.9.19 and the decision D21 belong to a change open at the same
-# time (Shumener 2017). Reviewer
+# precedent search of the uploaded books to F27's literature. Version 0.9.19-draft changes
+# no entry, target or verdict: it records decision D21 (Shumener 2017 is an earlier,
+# conditional implicit antecedent of the mixed modal status of F27's circle). Version
+# 0.9.20-draft changes no entry, target or verdict: it records decision D22 (the
+# reviewer's answers on two of the readings recorded under D20 - F27's package is itself
+# inconsistent with unrestricted irreflexivity; the antisymmetry step on Torza's pair in
+# its general form). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
@@ -402,6 +403,51 @@ decisions:
       - >-
         The earlier verdict sentences of the seventh, ninth and eleventh passes are kept as
         dated record, each with a pointer to this decision.
+  - id: D21
+    date: 2026-12-06
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-06 - "Yes. Shumener (2017) qualifies under D20 as an
+      earlier, conditional implicit antecedent of F27's mixed-modal circle. Her paper appeared
+      in January 2017, more than three years before Torza's."; "The qualification belongs on
+      the modal reading."; "Shumener supplies the circle; that existence condition is our
+      premise. This gives her priority over Torza for the conditional mixed-modal example.
+      F27's derivation for arbitrary contingent q and its collapse under antisymmetry remain
+      separate claims."; on the attribution - "In published footnote 21, Shumener credits
+      French and Krause (2006), quoted through Hawley (2009), p. 109, with the circularity
+      objection."
+    implemented_in: 0.9.19-draft
+    question: >-
+      whether shumener2017 sect. III.A.2 (published 3.1.2), recorded in the twelfth pass beside
+      torza2020, meets D20's test for an implicit antecedent of the mixed modal status (T1)
+    decision: >-
+      shumener2017 is an EARLIER, CONDITIONAL IMPLICIT ANTECEDENT of the mixed modal status of
+      F27's circle, under the test of D20, and has priority over torza2020 for the conditional
+      mixed-modal example. Shumener supplies the circle - both partial-ground directions, and
+      transitivity, which she applies herself to derive self-grounding as a reductio. The
+      modal reading is this project's and is conditional - the universal
+      (∀x)(∀y)(Mxy ⊃ ~x = y) is necessary because nothing could be two miles from itself at
+      an instant; the fact [~a = b] is contingent IF either object could have failed to exist
+      and the fact obtains only when both exist. That existence condition is our premise, not
+      hers. The circularity worry is credited to French and Krause (2006), quoted in Hawley
+      (2009) p. 109; Shumener supplies the two grounding directions. torza2020 stays an
+      implicit antecedent (D20). F27's direct derivation for an arbitrary contingent truth q
+      and its collapse under antisymmetry remain separate claims.
+    checks: >-
+      None in Isabelle. The two directions were compared with the author's draft (draft
+      p. 6) - "[(∀x)( ∀y)(Mxy ⊃ ~x = y)] along with [Mab] in turn grounds [~a = b]" (so the
+      universal is a partial ground of [~a = b]) and "[~a = b] will partially ground
+      [(∀x)( ∀y)(Mxy ⊃ ~x = y)]".
+    choices_made_in_applying_it:
+      - >-
+        Locators - the reviewer cites the published paper (sect. 3.1.2, pp. 4-5, fn. 21);
+        this project has read only the undated draft on the author's website, where the
+        passage is sect. III.A.2 (draft pp. 5-7, the two directions on p. 6) and the French and
+        Krause quotation, via Hawley 2009 p. 109, is fn. 20 (draft p. 16). Both are recorded;
+        the published locators are the reviewer's.
+      - >-
+        "Conditional" is read as qualifying the modal evaluation only, as the reviewer's
+        wording places it; the grounding steps are Shumener's, under the Weak Discernibility
+        Proposal she examines (Quine 1976, Saunders 2006, as she reports them) and rejects.
   - id: D22
     date: 2026-12-06
     decided_by: >-
@@ -456,16 +502,22 @@ decisions:
         0.9.18), and trans_refutes shows the proviso is needed. That rule (L_EX_PART_NS) is
         a construction of this project, not a published entry.
       - >-
-        The version is 0.9.20 and the decision D22 because 0.9.19 and D21 are used by a
-        change open at the same time (Shumener 2017, the reviewer's third point of the same
-        message), by agreement with the thread that makes it.
+        The version is 0.9.20 and the decision D22 because 0.9.19 and D21 are used by pull
+        request 33 (Shumener 2017, the reviewer's third point of the same message), which
+        was open at the same time and merged first.
 changelog:
   - version: 0.9.20-draft
     date: 2026-12-06
     changes:
       - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Decision D22 recorded - the reviewer's answers on readings (iii) and (iv) of D20.
       - F27 literature, ELEVENTH PASS - the sentences on the readings beside the reviewer's wording restated. (iii) - F27 avoids Torza's transitivity step, but its package is itself inconsistent with unrestricted irreflexivity (E is a true instance of itself; kramer_first); what separates the cases is that a rule sparing only the self-instance keeps F27's pair with irreflexivity where partial ground is not transitive (LV_model, trans_refutes). (iv) - in the reviewer's form, with the new corollary torza_contingent_refutes_anti (isabelle/F27_Reconstructions.thy, Part 4).
-      - 0.9.19 and D21 are left to a change open at the same time (Shumener 2017).
+      - 0.9.19 and D21 belong to pull request 33 (Shumener 2017), which was open at the same time and merged first; main was merged into this change.
+  - version: 0.9.19-draft
+    date: 2026-12-06
+    changes:
+      - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Decision D21 recorded (reviewer, 2026-12-06) - shumener2017 is an earlier, conditional implicit antecedent of the mixed modal status of F27's circle under D20's test; the existence condition that makes [~a = b] contingent is this project's premise.
+      - F27 literature - twelfth pass item (a) restated accordingly; French and Krause 2006 (via Hawley 2009 p. 109) credited with the circularity worry.
+      - Bibliography - shumener2017 relevance and the reviewer's published locators.
   - version: 0.9.18-draft
     date: 2026-12-05
     changes:
@@ -4914,19 +4966,22 @@ findings:
       copyrighted; a chapter searched by pattern only counts as not checked). VERDICT - in these
       books, no explicit antecedent of the mixed modal status or of the collapse was found in the
       passages checked; this does not change D20 (torza2020 p. 581 is an implicit antecedent of
-      the mixed modal status, by reconstruction). (a) MIXED-MODAL PRECEDENT, recorded beside
-      torza2020 - shumener2017, read from an undated draft on her website (sect. III.A.2, draft
-      pp. 5-7; correspondence with the published text not checked). On the Weak Discernibility
-      Proposal, [~a = b] is grounded by [Mab] with the universal, and "[~a = b] will partially
-      ground [(∀x)(∀y)(Mxy ⊃ ~x = y)]"; "Thus, by transitivity, [~a = b] grounds itself, and we
-      violate irreflexivity" (M is being two miles from). So [~a = b] and the universal help
-      ground each other. THE MODAL RECONSTRUCTION IS OURS - the universal is necessary if the
-      relation is necessarily irreflexive ("an object cannot be two miles from itself"), and [~a =
-      b] is contingent if it requires both objects to exist; she does not draw that conclusion,
-      and her circle uses a substantive account of what grounds distinctness. Cite it with
-      torza2020 wherever mixed-modal circles are discussed; under D20 no priority claim for them
-      is made. F27 keeps the narrower claim that its two arrows follow from the conjunction rule
-      and propositional existential grounding alone. (b) correia2026 pp. 2559-2561 - the weak
+      the mixed modal status, by reconstruction). (a) EARLIER CONDITIONAL IMPLICIT ANTECEDENT OF
+      THE MIXED MODAL STATUS (D21, 2026-12-06; recorded beside torza2020 until then) -
+      shumener2017 (published sect. 3.1.2, pp. 4-5, per the reviewer), read from an undated draft
+      on her website (sect. III.A.2, draft pp. 5-7; correspondence with the published text not
+      checked). On the Weak Discernibility Proposal, [~a = b] is grounded by [Mab] with the
+      universal, and "[~a = b] will partially ground [(∀x)(∀y)(Mxy ⊃ ~x = y)]"; "Thus, by
+      transitivity, [~a = b] grounds itself, and we violate irreflexivity" (M is being two miles
+      from). So [~a = b] and the universal help ground each other. THE MODAL RECONSTRUCTION IS
+      OURS - the universal is necessary if the relation is necessarily irreflexive ("an object
+      cannot be two miles from itself"), and [~a = b] is contingent if it requires both objects to
+      exist; she does not draw that conclusion, and her circle uses a substantive account of what
+      grounds distinctness. D21 - she supplies the circle, the existence condition is our premise,
+      and she has priority over torza2020 for the conditional mixed-modal example; the circularity
+      worry itself is French and Krause 2006, quoted in Hawley 2009 p. 109 (published fn. 21,
+      draft fn. 20). F27 keeps the narrower claim that its two arrows follow from the conjunction
+      rule and propositional existential grounding alone. (b) correia2026 pp. 2559-2561 - the weak
       circle between E and E ∧ q is a direct consequence of his unrestricted weak rules, and
       condition (C), p. 2559 ("P < p iff P ⩽ p and for no q ∈ P is it the case that p ≼ q"),
       excludes both strict partial arrows, even with additional co-grounds (the application to E
@@ -5031,8 +5086,9 @@ bibliography:
   shumener2017:
     cite: "Shumener, E. (2017). The Metaphysics of Identity: Is Identity Fundamental? Philosophy Compass 12(1): e12397. doi:10.1111/phc3.12397"
     read: 'undated draft on the author''s website ("The Metaphysics of Identity 10.01.16.pdf", own pagination), sects. III.A.2 and III.B read through web fetches 2026-12-05; correspondence with the published text not checked'
-    relevance: 'closest mixed-modal precedent for F27 (sect. III.A.2, modal reconstruction ours); explicit identity cycle (sect. III.B)'
-    needed_from_reviewer: 'published version, for locators'
+    relevance: 'earlier conditional implicit antecedent of the mixed modal status of F27 (D21; draft sect. III.A.2 = published 3.1.2, modal reading ours); explicit identity cycle (sect. III.B)'
+    locators_from_reviewer: 'published sect. 3.1.2, pp. 4-5; fn. 21 credits French and Krause 2006, quoted in Hawley 2009 p. 109 (draft fn. 20)'
+    needed_from_reviewer: false
   elgin2026:
     cite: "Elgin, S. Z. Indiscernibility and the grounds of identity. Philosophical Studies 183 (2026): 2693-2715. doi:10.1007/s11098-024-02124-8"
     read: supplied 2026-11-27; not mined
