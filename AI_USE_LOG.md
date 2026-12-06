@@ -972,6 +972,55 @@ AI-use disclosure. One entry per working session.
   summarize.py and index.py regenerated.
 - Human review: pending.
 
+## 2026-12-05 - Finding F27: Woods's uniform substitution, decision D19, and Torza 2020 (registry 0.9.17-draft)
+
+- Tool: Claude Code (cloud session). Model: to be filled in by the reviewer.
+- Prompt (reviewer, 2026-12-05, on the two questions put to him with the check of 0.9.14):
+  "Include the second circle as a short conditional result." "Keep the qualification 'with
+  partial substantive irreflexivity' attached to 'only the weaker restriction survives.'"
+  "Keep membership substitution for this paper and label its scope." "Also state explicitly
+  that up_pvac_cut, the result for every total ground, assumes mINT." He gave a hand test
+  for E embedded in q (q = □E → r, B = ¬r, two mutually accessible worlds) and noted that
+  "Joint satisfiability of the full package under uniform substitution remains to be
+  checked."
+- What the model did: wrote isabelle/Vacuity_Uniform.thy - uniform substitution as a
+  parameter of the lean signature, an agreement lemma with substitution by membership, the
+  theorems that carry over (udown_vac, udown_pvac, uup_vac_cut, usecond_circle,
+  uboth_identifies, uboth_psi_collapse), the reviewer's test as a theorem
+  (embedded_defeats), and models LU (Cut) and LW (no Cut) for joint satisfiability. Recorded
+  decision D19; restated the limits, the reading and way out (3) of F27; quoted the
+  reviewer's proof of the second result beside the theorem names.
+- Order of events, for the record: the model had recommended keeping substitution by
+  membership, then, asked why, revised its recommendation to "check the uniform reading as
+  well" and began the theory; the reviewer's decision to keep membership arrived while that
+  work was under way. The theory adds a second definition and changes nothing in
+  isabelle/Vacuity_Antisymmetry.thy.
+- Checks: Isabelle2026 build of Ground_Map_Checks passes; check_no_sorry; registry parses;
+  verify_models.py, summarize.py, index.py and fidelity_dossier.py regenerated.
+- Also in this version, at the reviewer's request through the project chat (he supplied the
+  article): Torza 2020, "Ground and modality", read in full and recorded as the eleventh (tenth until pull request 29 merged first)
+  literature pass of F27. The whole text was read from a text extraction; page images were
+  checked for the symbols on pp. 564-573 and 580-583; pp. 574-579 were read as text only.
+  The modal classification of the cycle on p. 581 is the model's inference, not Torza's.
+  The article is not open access and is not committed.
+- Decision D20, same day. The model's first verdict on Torza was "not an antecedent; a
+  near case for the mixed modal status". The reviewer, who had read the article in full
+  himself, decided otherwise: p. 581 is an implicit antecedent, by reconstruction, of the
+  mixed modal status, and F27's "no antecedent found" is narrowed to the direct two-rule
+  derivation and the collapse under antisymmetry; he supplied the reconstruction and the
+  replacement wording. The model compared his three lines with the page (they agree),
+  machine-checked the reconstruction (isabelle/F27_Reconstructions.thy, Part 4:
+  torza_lines, torza_mixed, torza_anti_necessitation, MT_certificate, MT_torza_instance,
+  torza_lines_need_trans), recorded D20 and replaced the wording. Four readings of the
+  model's own are recorded beside the reviewer's wording, flagged as its own (D20, choices).
+  The rules behind two of Torza's lines are not stated by him; the check names the rules
+  it assumes.
+- Merge: pull request 29 merged first, so main (0.9.16-draft) was merged into this branch
+  and the Torza pass renumbered from tenth to eleventh.
+- Not checked: occurrences that are only embedded (Woods p. 640 counts them); simultaneous
+  substitution (Woods fn. 29); whether up_pvac_cut has a general analogue on the uniform
+  reading (it holds in LU for q without E inside); the models are of the lean signature.
+
 ## 2026-12-05 - Vogt's Conjunction Elimination, Correia and Skiles, precedent search (registry 0.9.18-draft)
 
 - Prompt (reviewer, in the project thread): a precedent search of all uploaded anthologies
@@ -999,3 +1048,7 @@ AI-use disclosure. One entry per working session.
 - Not checked: Shumener's published text (the draft on her website was read); page numbers
   of Correia and Skiles (section numbers used).
 - Human review: pending.
+- 2026-12-06 addendum: main (PR #31, D19, D20) merged into the branch. The precedent-search
+  pass is numbered TWELFTH, and its verdict sentence is restated so that it does not
+  contradict D20 (torza2020 p. 581 is the implicit antecedent of the mixed modal status).
+  Shumener 2017 is recorded beside Torza, not as the closest precedent.

@@ -5465,10 +5465,16 @@ candidate:
   falsifiers: an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance
     E ∧ q, blocks the derivation (model LD shows the existential entry is essential)
   literature: seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and
-    fn. 33, and goodman2023 sect. 5.2; torza2020 not read (no full text available); added by D18 - fine2012a
-    p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 -
-    woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule
-    pattern; no antecedent found for the mixed modal status or the collapse
+    fn. 33, and goodman2023 sect. 5.2; torza2020 read in full 0.9.17 (eleventh pass - a different inconsistency
+    of the existential rule with modality; for the mixed modal status see the end of this field); added
+    by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3
+    (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member
+    circle and its rule pattern; no antecedent found for the mixed modal status or the collapse (narrowed
+    by D20); 0.9.17 (D20, the reviewer''s wording) - Torza (2020, §5, p. 581) gives a cycle that, under
+    transitivity and the stated modal interpretation, yields mutual partial ground between a necessary
+    and a contingent truth. He does not draw out the modal difference. F27 supplies a direct two-rule
+    derivation and an antisymmetry-to-collapse result for arbitrary truths; no antecedent found for those
+    two
   fidelity: D18 (2026-12-05) - faithful; readings and literature extended (existence premise; fine2012a
     p. 59; woods2018 fn. 4, p. 633, Objection 3)
 date: 2026-11-28
@@ -5561,26 +5567,62 @@ proof: isabelle/Antisymmetry_Collapse.thy. Structural form - mutual_ground (the 
   and plain antisymmetry fail); LR_model (two worlds, four propositions, conjunction pointwise so that
   E ∧ q is q - ANTI_BOTH with Cut, amalgamation and a contingent truth; PSI fails, as both_psi_collapse
   requires); LT_model (one world, the two truth values - all premises of both_psi_collapse hold together,
-  so they are not contradictory). LIMITS - substitution is by membership, so occurrences of x inside other
-  members of Γ are not replaced; this agrees with Woods's uniform substitution for the grounding facts
-  of the theorems when x is not a constituent of another member. INFERENCE, not checked - for a q in which
-  E occurs, uniform substitution also replaces E inside q, and E then need not be vacuous in E, q < E
-  ∧ q even with Cut. The models are of the lean signature, not of the registry's packages; LP's ground
-  is not closed under amalgamation; that down_pvac needs more than the singleton existential rule is not
-  shown by a model. CONJUNCTION ELIMINATION (0.9.18, at the reviewer's request of 2026-12-05) - isabelle/Conj_Elim.thy,
-  in the lean signature. vogt_step and vogt_F27_singleton - Vogt's rule (proposed CONJ.ELIM, vogt2026
-  p. 2826) with irreflexivity excludes E ∧ q < E as a singleton full ground; no contingency, antisymmetry,
-  conjunction or existential rule is used. kramer_first - the singleton existential rule for every true
-  instance already contradicts irreflexivity through the instance E; so the step is checked against L_EX_NS,
-  the singleton rule for instances other than E (a construction of this project), and ns_refuted, ns_refuted_contingent
-  show L_EX_NS, CONJ.BIN, CONJ.ELIM and irreflexivity inconsistent once E ∧ q differs from E. The checked
-  theorem of this finding uses EX.PART, which puts E ∧ q into some full ground of E, possibly with other
-  members. Model LV (LV_model) - CONJ.BIN, the partial existential rule for instances other than E, CONJ.ELIM,
-  irreflexivity, classical truth and a contingent truth, with E and E ∧ q helping to ground each other;
-  Cut and transitivity of partial ground fail. cut_refutes, trans_refutes - with Cut, or with TRANS.P,
-  the same package without CONJ.ELIM is inconsistent (Cut eliminates the conjunction inside a larger ground,
-  given CONJ.BIN). LIMITS - lean signature, not the registry's packages; LV's ground of E is any set of
-  at least two actual truths not containing E.
+  so they are not contradictory). LIMITS (RESTATED 0.9.17, decision D19) - substitution is by membership,
+  so occurrences of x inside other members of Γ are not replaced. SCOPE - this agrees with Woods's uniform
+  substitution on a grounding fact when x is not a constituent of another member of its grounds. That
+  holds for the displayed grounds of the theorems - E ∧ q < E (one ground), E, A < E ∧ A with A = E ∧
+  q (A is not inside E), and E, q < E ∧ q when E is not inside q. It does not hold for every total ground
+  - other total grounds can have the substituted proposition inside another member (E, E ∧ s, q is a total
+  ground of E ∧ q in LP) - so down_pvac and up_pvac_cut, which speak of every total ground, are theorems
+  about membership substitution; up_pvac_cut assumes mINT. The models are of the lean signature, not of
+  the registry's packages; LP's ground is not closed under amalgamation; that down_pvac needs more than
+  the singleton existential rule is not shown by a model. UNIFORM SUBSTITUTION (0.9.17, decision D19)
+  - isabelle/Vacuity_Uniform.thy adds a substitution operation sb to the lean signature as a parameter
+  (locale vsub; one assumption, sb x b x = b) and defines uvac, upvac, UPSI, UANTI_ONE and UANTI_BOTH
+  as before, with the image of the grounds under sb in the place of "b and the other members"; the conclusion
+  is held fixed (Woods p. 641). (a) agree - the two definitions coincide on Γ < c when substitution for
+  x changes no other member of Γ. (b) Carried over to the uniform reading - udown_vac; udown_pvac (every
+  total ground of E, embedded occurrences included - whatever the substitution does, the modified grounds
+  are a non-empty set of truths; existential rule and amalgamation); usecond_circle, uboth_identifies,
+  uboth_psi_collapse (given INERT - substitution for a conjunction E ∧ q other than E leaves E alone)
+  - the second circle and the collapse are the same on Woods's reading, because A has no occurrence inside
+  the other ground E and one failed substitution in one total ground defeats his "for all" condition;
+  uup_vac_cut (Cut suffices for the displayed grounds E, q when substitution for E leaves q alone). NOT
+  carried over - up_pvac_cut; in model LU its conclusion holds for a q without E inside (LU_up_upvac),
+  and nothing general is proved. (c) E inside q - embedded_defeats, the reviewer's test of 2026-12-05
+  ("take two mutually accessible worlds, with r true here and false there. Set q = (□E → r). Uniformly
+  replace E by B = ¬r in the grounds {E, q}. At the other world, B and □B → r are both true, while the
+  fixed conclusion E ∧ q is false. Factivity defeats uniform vacuity; Cut cannot repair that instance").
+  Proved for any b true at a world w that sees a world where b is false, with r false at w; the hypotheses
+  are factivity, classical conjunction with E true everywhere, and the truth conditions of □ and →; Cut
+  is not among them. In LU the instance is vacuous by membership (LU_q0_vac, by Cut) and not vacuous uniformly
+  (LU_q0_not_uvac). Without modal vocabulary the readings also differ in LU for q = E ∧ r (LU_conj_not_uvac);
+  that is a fact about LU's ground relation, not a consequence of factivity. (d) Joint satisfiability
+  under uniform substitution - LU_model (formulas from atoms and E by a free conjunction, negation and
+  necessity; worlds all sets of atoms, every world sees every world; ground as in LP, negations and necessity
+  formulas ungrounded - the two rules at every world, factivity, Cut, mINT, transitivity of partial ground,
+  contingent truths, UPSI and UANTI_ONE; UANTI_BOTH and plain antisymmetry fail); LW_model (the same without
+  Cut, as LQ - E is uniformly non-vacuous in every total ground of E ∧ p0 of which it is a member); LR_uniform
+  and LT_uniform (where propositions have no constituents the only substitution is the replacement of
+  a proposition, and the uniform principles are the membership principles; LT satisfies INERT, so the
+  premises of uboth_psi_collapse are jointly satisfiable). LIMITS - only occurrences that include an occurrence
+  as a member are treated, while Woods also counts a proposition as occurring when it is only embedded
+  (p. 640); substitution is one pass, and Woods's fn. 29 leaves simultaneous substitution open; the premises
+  of udown_pvac are certified together only in LR, where substitution is trivial. CONJUNCTION ELIMINATION
+  (0.9.18, at the reviewer's request of 2026-12-05) - isabelle/Conj_Elim.thy, in the lean signature. vogt_step
+  and vogt_F27_singleton - Vogt's rule (proposed CONJ.ELIM, vogt2026 p. 2826) with irreflexivity excludes
+  E ∧ q < E as a singleton full ground; no contingency, antisymmetry, conjunction or existential rule
+  is used. kramer_first - the singleton existential rule for every true instance already contradicts irreflexivity
+  through the instance E; so the step is checked against L_EX_NS, the singleton rule for instances other
+  than E (a construction of this project), and ns_refuted, ns_refuted_contingent show L_EX_NS, CONJ.BIN,
+  CONJ.ELIM and irreflexivity inconsistent once E ∧ q differs from E. The checked theorem of this finding
+  uses EX.PART, which puts E ∧ q into some full ground of E, possibly with other members. Model LV (LV_model)
+  - CONJ.BIN, the partial existential rule for instances other than E, CONJ.ELIM, irreflexivity, classical
+  truth and a contingent truth, with E and E ∧ q helping to ground each other; Cut and transitivity of
+  partial ground fail. cut_refutes, trans_refutes - with Cut, or with TRANS.P, the same package without
+  CONJ.ELIM is inconsistent (Cut eliminates the conjunction inside a larger ground, given CONJ.BIN). LIMITS
+  - lean signature, not the registry's packages; LV's ground of E is any set of at least two actual truths
+  not containing E.
 modal_extension: 'The registry has one world. The theory adds a valuation V :: ''w ⇒ prp ⇒ bool (truth
   of a proposition at a world) as a parameter of the theorems, with named clauses - M_CONJ (a true conjunction
   has a true second conjunct, at every world), M_EX (an existential with a true instance is true, at every
@@ -5629,11 +5671,13 @@ readings:
     in itself"; F27's corollary bears on the footnote, read as antisymmetry for all partial ground, and
     not on the thesis.
 - point: FLAGGED - vacuity and the restricted antisymmetries (ADDED 0.9.14)
-  chosen: Woods's vacuity read modally and by membership; his "for all" clause for partial ground; two
-    restrictions of antisymmetry, ANTI_ONE and ANTI_BOTH, both constructions of this project
+  chosen: Woods's vacuity read modally and by membership (kept by decision D19, with its scope labelled);
+    his "for all" clause for partial ground; two restrictions of antisymmetry, ANTI_ONE and ANTI_BOTH,
+    both constructions of this project
   alternatives:
-  - uniform substitution in embedded occurrences as well (Woods p. 640 allows the proposition to occur
-    "by being embedded in some more complex proposition")
+  - uniform substitution in embedded occurrences as well (Woods p. 640 - "let γ A/B be the result of uniformly
+    substituting the proposition B for A in the grounds of γ. Suppose γ is A, A ∨ C < G. γ A/B is then
+    B, B ∨ C < G"); checked beside the chosen reading in isabelle/Vacuity_Uniform.thy (0.9.17)
   - vacuity in some total ground instead of every one
   - the one-world test of decision D2 (vacW)
   why: woods2018 p. 640 - "A proposition A occurs vacuously in a grounding fact γ when A occurs in the
@@ -5643,7 +5687,11 @@ readings:
     principle, restricted or not (fn. 4 has the only occurrence of the word), and no conjunction rule.
     INFERENCE, not checked - on the alternative "some total ground", with Cut the direction from E ∧ q
     to E ∧ (E ∧ q) is vacuous in the total ground q, E ∧ q; so both_identifies and both_psi_collapse depend
-    on the "for all" clause, which is Woods's text.
+    on the "for all" clause, which is Woods's text. SCOPE of substitution by membership (ADDED 0.9.17,
+    D19) - it agrees with uniform substitution for the displayed grounds of the theorems and not for every
+    total ground (see proof, LIMITS); the verdict on the two restrictions, the second circle and the collapse
+    are the same on both readings; the one statement that differs is "Cut suffices for the direction from
+    E to E ∧ q", which on the uniform reading fails for a q with E inside (embedded_defeats).
 - point: FLAGGED - identity
   chosen: HOL identity on prp; V w is a function of the proposition
   why: So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument
@@ -5687,41 +5735,58 @@ consequence: 'F16 gave an identity between necessarily equivalent propositions, 
   has two forms. ANTI_ONE (identical unless at least one direction is vacuous) exempts the circle through
   the vacuity of the direction from E ∧ q to E, needs no Cut, and is consistent with Cut, PSI, structured
   conjunction and contingent truths (LP_model). ANTI_BOTH (identical unless both directions are vacuous)
-  needs the direction from E to E ∧ q to be vacuous, for which Cut suffices, and is then defeated by a
-  second circle, between E ∧ q and E ∧ (E ∧ q) - with PSI no truth is contingent (both_psi_collapse);
-  without PSI and with Cut any two truths are comparable by necessitation (both_chain). So (3) is available
-  only in the form ANTI_ONE. INFERENCE, not checked - in the rule-generated model MR (F19) the circle
-  through ∀p(p ∨ ¬p) and its conjunction with a truth is not vacuous, so (3) would not cover the universal
-  case there. ADDED 0.9.13 - (4) Fine''s weak existential grounding (EX.WEAK, fine2010 p. 108; restated
-  in mcsweeney2020 p. 456) - LB satisfies its lean analogue (some truth helps ground E) with ground asymmetric,
-  a contingent truth and no mutual ground (LB_weak_way_out, isabelle/Handbook_Leads.thy); like (2) it
-  also removes Krämer''s puzzle. (5) Leave "something is the case" ungrounded (EX.BOLZANO, after roski2020
-  pp. 82-83) - model LE (LE_model) has the conjunction rule, asymmetry, a contingent truth and E ungrounded;
-  E helps ground E ∧ q and nothing grounds E. In the lean signature E is the only existential, so EX.BOLZANO''s
-  clause for other existentials is vacuous there. ADDED 0.9.16 - (6) Make the relata of ground typed proxies
-  (t-complexes) for structured propositions, as fritz2021proxy proposes (ms pp. 9-14), with "(∃S*) ∀p(φ
-  → (φ ≺ ⦃∃, λpφ⦄))" and "(∃Q*) ∀f∀p(fp → (⦃f, p⦄ ≺ ⦃∃, f⦄))" (ms pp. 11-12). INFERENCE, not checked -
-  E ≺ ⦃⦃∧, E⦄, q⦄ (the proxied conjunction rule, on the pattern of (G2*), ms p. 10) and E ∧ q ≺ ⦃∃, T⦄
-  by (∃S*); nothing in the paper makes ⦃∃, T⦄ ground E, so no circle follows. Not encodable in v1 (one
-  type of propositions, one ground relation). The cost Fritz names (ms p. 14) is that claims quantifying
-  over all relata of ground cannot be stated; by the same reasoning (INFERENCE) antisymmetry can only
-  be stated within a type, so the collapse corollary cannot be formulated in general on this view. LIMITS
-  - the lean models are not models of the registry''s packages; a two-world model of a full package without
-  ASYM.ANTI is not built (MV with a second truth value per proposition is the candidate). ADDED 0.9.18
-  - TWO PUBLISHED BLOCKS ON THE SECOND ARROW, neither a way out that keeps both rules. (a) Vogt''s Conjunction
-  Elimination (proposed CONJ.ELIM, vogt2026 p. 2826) blocks the SINGLETON FULL-GROUND DERIVATION of the
-  reverse direction - E ∧ q < E gives E, q < E, with E among its own grounds, against irreflexivity (vogt_step);
-  it does not block E ∧ q as one member of a larger full ground (LV_model), which is what EX.PART gives.
-  Elimination inside a larger ground follows from Cut with CONJ.BIN, and Cut or TRANS.P refutes the package
-  without CONJ.ELIM (cut_refutes, trans_refutes); so the stated rule does independent work only in packages
-  with irreflexivity, an existential rule that spares the instance E, and neither Cut nor TRANS.P. (b)
-  Correia and Skiles''s FACTUAL-GROUNDING (correiaskiles2019 sect. 3) blocks the EX.PART witness itself
-  - "p1, p2, … < q iff: (i) p1 ∧ p2 ∧ … ⊑∨ q; and (ii) neither q ⊑∧∨ p1, nor q ⊑∧∨ p2, nor …", where p
-  ⊑∧∨ q iff "there''s some r such that p ∧ r ⊑∨ q". INFERENCE from their definitions, not checked in Isabelle
-  - E ⊑∧∨ E ∧ q (take r = q; E ∧ q is its own "improper disjunctive part", their sect. 3.2, by the idempotence
-  axiom A3 "p ≡ p ∨ p"), so clause (ii) fails for the member E ∧ q of any ground of E, and adding co-grounds
-  cannot help. RECORDED AS A LEAD, NOT AN ENTRY - the registry signature has no disjunctive parthood,
-  and the condition defines ground rather than restricting a rule.'
+  needs the direction from E to E ∧ q to be vacuous, for which Cut suffices (by membership; for every
+  total ground, up_pvac_cut, on the further assumption mINT that an actual grounding fact holds wherever
+  its grounds are true; on Woods''s uniform substitution not for a q with E inside - embedded_defeats),
+  and is then defeated by a second circle, between E ∧ q and E ∧ (E ∧ q). QUALIFIED 0.9.17 (decision D19)
+  - with partial substantive irreflexivity, (3) is available only in the form ANTI_ONE. Without PSI the
+  stronger form is consistent with Cut, amalgamation and a contingent truth (LR_model, conjunction unstructured).
+  NOTE - with Cut and without PSI the stronger form makes any two truths comparable by necessitation (both_chain).
+  SECOND RESULT (decision D19), conditional on its premises - given factivity, the conjunction rule, the
+  existential rule, classical conjunction with E true at every world, and transitivity of partial ground,
+  ANTI_BOTH and PSI together leave no contingent truth; no Cut is used (both_psi_collapse; on uniform
+  substitution uboth_psi_collapse; premises jointly satisfiable, LT_model). The reviewer''s proof (2026-12-05)
+  - "Let q be an actually true contingent proposition, A = E ∧ q, and C = E ∧ A. Conjunction gives A ≺
+  C. The existential rule gives C ≺ E, and E ≺ A, so transitivity gives C ≺ A. Now replace A by E in the
+  total grounds {E, A} of C. At a world where q is false, the modified grounds are true and C is false.
+  By factivity, that occurrence is non-vacuous. The stronger restriction therefore identifies A and C,
+  making this very occurrence a non-vacuous case of self-grounding. Partial substantive irreflexivity
+  rules it out." Of the premises, the conjunction rule is not in Woods; transitivity of partial ground
+  is granted in his Objection 6 (p. 645 - "By transitivity for partial grounding"), which he answers by
+  vacuity (p. 646) and not by questioning the step; ANTI_BOTH is this project''s construction, so the
+  result tests the project''s proposed restriction and not a principle Woods states. INFERENCE, not checked
+  - in the rule-generated model MR (F19) the circle through ∀p(p ∨ ¬p) and its conjunction with a truth
+  is not vacuous, so (3) would not cover the universal case there. ADDED 0.9.13 - (4) Fine''s weak existential
+  grounding (EX.WEAK, fine2010 p. 108; restated in mcsweeney2020 p. 456) - LB satisfies its lean analogue
+  (some truth helps ground E) with ground asymmetric, a contingent truth and no mutual ground (LB_weak_way_out,
+  isabelle/Handbook_Leads.thy); like (2) it also removes Krämer''s puzzle. (5) Leave "something is the
+  case" ungrounded (EX.BOLZANO, after roski2020 pp. 82-83) - model LE (LE_model) has the conjunction rule,
+  asymmetry, a contingent truth and E ungrounded; E helps ground E ∧ q and nothing grounds E. In the lean
+  signature E is the only existential, so EX.BOLZANO''s clause for other existentials is vacuous there.
+  ADDED 0.9.16 - (6) Make the relata of ground typed proxies (t-complexes) for structured propositions,
+  as fritz2021proxy proposes (ms pp. 9-14), with "(∃S*) ∀p(φ → (φ ≺ ⦃∃, λpφ⦄))" and "(∃Q*) ∀f∀p(fp → (⦃f,
+  p⦄ ≺ ⦃∃, f⦄))" (ms pp. 11-12). INFERENCE, not checked - E ≺ ⦃⦃∧, E⦄, q⦄ (the proxied conjunction rule,
+  on the pattern of (G2*), ms p. 10) and E ∧ q ≺ ⦃∃, T⦄ by (∃S*); nothing in the paper makes ⦃∃, T⦄ ground
+  E, so no circle follows. Not encodable in v1 (one type of propositions, one ground relation). The cost
+  Fritz names (ms p. 14) is that claims quantifying over all relata of ground cannot be stated; by the
+  same reasoning (INFERENCE) antisymmetry can only be stated within a type, so the collapse corollary
+  cannot be formulated in general on this view. LIMITS - the lean models are not models of the registry''s
+  packages; a two-world model of a full package without ASYM.ANTI is not built (MV with a second truth
+  value per proposition is the candidate). ADDED 0.9.18 - TWO PUBLISHED BLOCKS ON THE SECOND ARROW, neither
+  a way out that keeps both rules. (a) Vogt''s Conjunction Elimination (proposed CONJ.ELIM, vogt2026 p.
+  2826) blocks the SINGLETON FULL-GROUND DERIVATION of the reverse direction - E ∧ q < E gives E, q <
+  E, with E among its own grounds, against irreflexivity (vogt_step); it does not block E ∧ q as one member
+  of a larger full ground (LV_model), which is what EX.PART gives. Elimination inside a larger ground
+  follows from Cut with CONJ.BIN, and Cut or TRANS.P refutes the package without CONJ.ELIM (cut_refutes,
+  trans_refutes); so the stated rule does independent work only in packages with irreflexivity, an existential
+  rule that spares the instance E, and neither Cut nor TRANS.P. (b) Correia and Skiles''s FACTUAL-GROUNDING
+  (correiaskiles2019 sect. 3) blocks the EX.PART witness itself - "p1, p2, … < q iff: (i) p1 ∧ p2 ∧ …
+  ⊑∨ q; and (ii) neither q ⊑∧∨ p1, nor q ⊑∧∨ p2, nor …", where p ⊑∧∨ q iff "there''s some r such that
+  p ∧ r ⊑∨ q". INFERENCE from their definitions, not checked in Isabelle - E ⊑∧∨ E ∧ q (take r = q; E
+  ∧ q is its own "improper disjunctive part", their sect. 3.2, by the idempotence axiom A3 "p ≡ p ∨ p"),
+  so clause (ii) fails for the member E ∧ q of any ground of E, and adding co-grounds cannot help. RECORDED
+  AS A LEAD, NOT AN ENTRY - the registry signature has no disjunctive parthood, and the condition defines
+  ground rather than restricting a rule.'
 literature: 'NOVELTY - not claimed. Read in full or in the relevant part, from the project''s files -
   kramer2013; lovett2020; goodman2023; correia2026; litland2015 sect. 6.8; genco2021 (which uses "antisymmetry"
   for asymmetry, p. 1418). Read through fetches, fragments only - woods2018 (whole paper), Kovacs 2018
@@ -5910,38 +5975,38 @@ literature: 'NOVELTY - not claimed. Read in full or in the relevant part, from t
   there is no modal difference, and antisymmetry is not named. INFERENCE, flagged - it is a second case,
   besides correia2014, in which the ∃ and ∧ rules jointly close a circle. Leads located 2026-11-30 in
   the ontology.co annotated bibliography supplied by the reviewer, known only from its abstracts and NOT
-  READ - Torza 2020 "Ground and modality" (Inquiry 63, pp. 563-585; abstract - a subset of the logical
-  postulates of ground "is incompatible with a minimal characterization of metaphysical modality"; the
-  closest lead); Zanetti 2021 "Grounding and auto-abstraction" (Synthese 198, pp. 10187-10205; circles
-  of partial ground from abstraction principles, after Donaldson); Rabin 2018 "Grounding orthodoxy and
-  the layered conception" (Bliss and Priest (eds.), pp. 37-49; considers abandoning antisymmetry); Litland
-  2018 "In defense of the (moderate) disunity of grounding" (Thought 7); Amijee 2021 (Philosophical Studies
-  178; against the principle that necessary facts alone cannot explain a contingent one). The chapter
-  17 above is Thompson, "Strict partial order", Routledge Handbook pp. 259-270; the published version
-  of Thompson''s paper is in Jago (ed.), Reality Making (OUP 2016), pp. 38-56; Barnes 2018 is in Bliss
-  and Priest (eds.), pp. 50-69. SEVENTH PASS (2026-11-30) - the reviewer supplied rabin2018 (April 2016
-  manuscript), zanetti2021 (submitted manuscript), litland2018thought, litland2018analysis and melamedoff2018
-  (all in sources/), with a priority-check note (external, not by this project); all five read in full,
-  and the note''s two reconstructions checked by hand (machine-checked 2026-12-03, see MACHINE CHECK below).
-  (a) rabin2018 sect. 4 (ms pp. 12-14) - antisymmetry rejected for Barnes''s Dunkirk/WWII case; symmetric
-  grounders go to the same level ("pseudo-same level" by transitivity, p. 14); no logical rules, no modal
-  difference, no identification. (b) zanetti2021 sect. 2 (ms pp. 5-6) derives [1 = 1] ≺ [x=1 ≈ x=1] (identity
-  pairing, ∧, universal, conditional, unique-existence and existential rules) and the converse by Donaldson''s
-  strengthened GHP; p. 8 - "anyone who accepts that the right-to-left direction of (1) is a legitimate
-  claim of grounding must give up on the anti-symmetry of partial grounding". So a mutual partial ground
-  with the antisymmetry remark is in print, but both relata are necessary and the return arrow needs a
-  non-logical abstraction principle. Not an antecedent. (c) RECONSTRUCTIONS in the reviewer''s note, not
-  in either text, checked by hand and then in Isabelle - (c1) from donaldson_arith appendix (pp. 25-27):
-  D = ∃X X(1), P = λx((∃X X(x)) ∧ q), q a contingent truth; D ≺ D ∧ q (∧ rule), D ∧ q ≺ P(1) (λ rule,
-  a grounding step), P(1) ≺ D (2nd ∃ rule), so D ∧ q ≺ D by transitivity; D necessary, D ∧ q contingent.
-  Correct under the naive rules; Donaldson''s levels block it (P quantifies at the level of X, so P(1)
-  is no instance of ∃X X(1)). With λ-conversion as identity (BETA.ID) in place of the λ rule, P(1) = D
-  ∧ q and the return is one step, as in F27. (c2) from zanetti2021 - F(x) = (x = 1 ∧ q), G(x) = (x = 1);
-  with q true both hold of 1 only, so strengthened GHP gives [F ≈ G] < [1 = 1], and Zanetti''s identity-pairing
-  steps (first conjunct only) give [1 = 1] ≺ [F ≈ G]; [F ≈ G] is false where q is false. Correct, and
-  it also goes through with Donaldson''s restricted rules (draft sect. 8, Simple and Skiles'' rule). Neither
-  author prints the substitution or a modal conclusion. Both reconstructions use transitivity and a grounding
-  step that F27 does not. MACHINE CHECK (2026-12-03, at the reviewer''s request; isabelle/F27_Reconstructions.thy)
+  READ (Torza 2020 has since been read in full, see ELEVENTH PASS) - Torza 2020 "Ground and modality"
+  (Inquiry 63, pp. 563-585; abstract - a subset of the logical postulates of ground "is incompatible with
+  a minimal characterization of metaphysical modality"; the closest lead); Zanetti 2021 "Grounding and
+  auto-abstraction" (Synthese 198, pp. 10187-10205; circles of partial ground from abstraction principles,
+  after Donaldson); Rabin 2018 "Grounding orthodoxy and the layered conception" (Bliss and Priest (eds.),
+  pp. 37-49; considers abandoning antisymmetry); Litland 2018 "In defense of the (moderate) disunity of
+  grounding" (Thought 7); Amijee 2021 (Philosophical Studies 178; against the principle that necessary
+  facts alone cannot explain a contingent one). The chapter 17 above is Thompson, "Strict partial order",
+  Routledge Handbook pp. 259-270; the published version of Thompson''s paper is in Jago (ed.), Reality
+  Making (OUP 2016), pp. 38-56; Barnes 2018 is in Bliss and Priest (eds.), pp. 50-69. SEVENTH PASS (2026-11-30)
+  - the reviewer supplied rabin2018 (April 2016 manuscript), zanetti2021 (submitted manuscript), litland2018thought,
+  litland2018analysis and melamedoff2018 (all in sources/), with a priority-check note (external, not
+  by this project); all five read in full, and the note''s two reconstructions checked by hand (machine-checked
+  2026-12-03, see MACHINE CHECK below). (a) rabin2018 sect. 4 (ms pp. 12-14) - antisymmetry rejected for
+  Barnes''s Dunkirk/WWII case; symmetric grounders go to the same level ("pseudo-same level" by transitivity,
+  p. 14); no logical rules, no modal difference, no identification. (b) zanetti2021 sect. 2 (ms pp. 5-6)
+  derives [1 = 1] ≺ [x=1 ≈ x=1] (identity pairing, ∧, universal, conditional, unique-existence and existential
+  rules) and the converse by Donaldson''s strengthened GHP; p. 8 - "anyone who accepts that the right-to-left
+  direction of (1) is a legitimate claim of grounding must give up on the anti-symmetry of partial grounding".
+  So a mutual partial ground with the antisymmetry remark is in print, but both relata are necessary and
+  the return arrow needs a non-logical abstraction principle. Not an antecedent. (c) RECONSTRUCTIONS in
+  the reviewer''s note, not in either text, checked by hand and then in Isabelle - (c1) from donaldson_arith
+  appendix (pp. 25-27): D = ∃X X(1), P = λx((∃X X(x)) ∧ q), q a contingent truth; D ≺ D ∧ q (∧ rule),
+  D ∧ q ≺ P(1) (λ rule, a grounding step), P(1) ≺ D (2nd ∃ rule), so D ∧ q ≺ D by transitivity; D necessary,
+  D ∧ q contingent. Correct under the naive rules; Donaldson''s levels block it (P quantifies at the level
+  of X, so P(1) is no instance of ∃X X(1)). With λ-conversion as identity (BETA.ID) in place of the λ
+  rule, P(1) = D ∧ q and the return is one step, as in F27. (c2) from zanetti2021 - F(x) = (x = 1 ∧ q),
+  G(x) = (x = 1); with q true both hold of 1 only, so strengthened GHP gives [F ≈ G] < [1 = 1], and Zanetti''s
+  identity-pairing steps (first conjunct only) give [1 = 1] ≺ [F ≈ G]; [F ≈ G] is false where q is false.
+  Correct, and it also goes through with Donaldson''s restricted rules (draft sect. 8, Simple and Skiles''
+  rule). Neither author prints the substitution or a modal conclusion. Both reconstructions use transitivity
+  and a grounding step that F27 does not. MACHINE CHECK (2026-12-03, at the reviewer''s request; isabelle/F27_Reconstructions.thy)
   - each reconstruction in its own lean signature (a locale; individuals, properties or concepts, relations,
   worlds, partial ground as a primitive relation; every rule a named hypothesis, no order entry). donaldson_mixed_lam
   - the ∧ rule, Donaldson''s λ rule, his naive 2nd ∃ rule and transitivity, with classical truth conditions
@@ -5970,89 +6035,162 @@ literature: 'NOVELTY - not claimed. Read in full or in the relevant part, from t
   separate puzzles (candidates P.LITLAND.GROUNDING.GROUND, P.MELAMEDOFF); no circle between distinct relata
   of different modal status. VERDICT ON THE SEVENTH PASS - checked; no published antecedent of F27''s
   direct two-rule derivation, its modal difference or the antisymmetry corollary. torza2020 remains NOT
-  READ (no full text available) and is the first open check. WHAT WOULD FALSIFY A NOVELTY CLAIM - the
-  E, E ∧ q circle, or any mutual partial ground between a necessary and a contingent truth derived from
-  the logical introduction rules, with the remark that antisymmetry or identification then fails, in any
-  of the works not read. ADDED 0.9.12 (D18, fidelity review) - (i) fine2012a CUP p. 59, a related modal
-  objection to unrestricted ∃I, not an antecedent - "Then Socrates being identical to Socrates will ground
-  the truth that something exists ... And so necessarily, something exists - which is not so (at least
-  on most views of the matter)"; Fine adopts "B(a), Ea < ∃xB(x)". The argument runs through necessitation
-  by grounds, which F27 does not use. (ii) woods2018, checked against the published version - fn. 4 (p.
-  632) is the antisymmetry the corollary bears on; the thesis (p. 633) is untouched; Objection 3 (p. 643)
-  is the closest case in Woods - the circle through R = ∃p(p ∨ A) and its instance R ∨ A by the disjunction
-  and existential rules, answered by vacuity. INFERENCE, not checked in Isabelle - with classical truth
-  at every world and some truth at every world, R and R ∨ A are both necessary even when A is contingent,
-  so that circle carries no modal difference; F27''s conjunction rule is what lets the two members of
-  its circle differ in modal status (point made by the reviewer, 2026-12-05). (iii) fine_derosset2024b
-  (draft pp. 6-10) - its ∃I is for first-order quantification over a set domain of individuals; propositional
-  quantification with impredicative instances is outside it. EIGHTH PASS 2026-12-05 (reviewer''s text
-  extraction of the Routledge Handbook; page footers checked against the ch. 18 PDF) - correia2020 ("Granularity"),
-  thompson2020 ("Strict Partial Order") and mcsweeney2020 ("Logic") read in full; the Introduction, Roski
-  (ch. 5), Glazier (ch. 8), Litland (ch. 9), Skiles (ch. 10), Dixon (ch. 16), Fine (ch. 36) read in the
-  relevant part; the other chapters searched by term only. No antecedent. Thompson''s two-member circle
-  (p. 266) is between ⟨P2 is true⟩ and ⟨P1 is true⟩, which are necessarily equivalent; Correia contrasts
-  p with p and p only (p. 238); McSweeney restates EX.WEAK (p. 456). No chapter by Torza; Torza appears
-  only as an editor in a bibliography (Skiles, p. 161). Glazier fn. 6 (p. 129) uses "antisymmetry" for
-  asymmetry. Raven''s Introduction defines partial ground as being "part of some full ground" (p. 9),
-  the registry''s PG. NINTH PASS 2026-12-05 - woods2018 read in full from the published version (sources/,
-  pp. 631-648), at the reviewer''s request, to check a note on Woods supplied by the reviewer (external,
-  not by this project). The note''s page references are correct - fn. 4 (p. 632); the thesis (p. 633;
-  stated as SUBSTANTIVE IRREFLEXIVITY on p. 641); Objection 3 (p. 643). PRECEDENT, credited at the reviewer''s
-  direction - Objection 3 is a published two-member circle of ground obtained from a propositional introduction
-  rule and the existential rule. With R = ∃p(p ∨ A), R grounds R ∨ A (DISJUNCTIVE GROUNDING) and R ∨ A,
-  an instance of R, grounds R (EXISTENTIAL GROUNDING); Woods concludes that R grounds R and answers by
-  vacuity ("but also B < ∃p(p ∨ A) for any proposition B", p. 643). F27''s circle has the same two-member
-  shape and the same rule pattern, with conjunction in place of disjunction and the null context in place
-  of p ∨ A. NOT FOUND in Woods - a conjunction rule (he states none); a circle whose members differ in
-  modal status (R and R ∨ A are both necessary on the classical reading, the inference recorded under
-  D18; Objection 6, p. 645, has a contingent relatum but runs through a non-logical principle about knowledge
-  and transitivity); any statement or restriction of antisymmetry beyond fn. 4. So the mixed modal status
-  of the circle and the collapse under antisymmetry remain the features of F27 for which no antecedent
-  has been found; the two-member circle and its rule pattern have precedents in woods2018 Objection 3,
-  goodman2023 sect. 5.2, correia2014 sect. 7.3 (unstated) and correia2024 p. 74. Also from the full reading
-  - fn. 2 (p. 632) and p. 644 define partial ground as being "part of a set of total grounds", the registry''s
-  PG, so F27 applies to fn. 4 without translation; ∃p p is "trivially necessitated by anything" (p. 636),
-  so Woods agrees that E is necessary. The restricted antisymmetries that his vacuity suggests are checked
-  in isabelle/Vacuity_Antisymmetry.thy (see proof). TENTH PASS 2026-12-05 - fritz2021proxy (accepted manuscript)
-  and fritz2023 (published) read in full, from PDFs supplied by the reviewer. No antecedent. fritz2021proxy
-  separates Krämer''s (∃S) from the quantified (∃Q) with β-conversion (ms p. 11), F27''s route (EX.PART
-  with BETA.ID), and repairs both with proxies - a chain, "∃T grounds both ⦃∃, T⦄ and ⦃T, ∃T⦄; among the
-  latter two, ⦃T, ∃T⦄ grounds ⦃∃, T⦄" (ms p. 13), no mutual ground, no modal difference, no antisymmetry;
-  see way out (6). fritz2023 has no ground relation; its Theorem 8 (p. 195) is the identity-theoretic
-  counterpart of P.FRITZ.MAIN. PRECEDENT SEARCH 2026-12-05 (pattern search of the reviewer''s uploaded
-  anthologies and monographs and the Philosophical Studies 183 issue, footnotes included, then full reads
-  of the finds; the notes stay in the project files because the extractions are copyrighted; a chapter
-  searched by pattern only counts as not checked). VERDICT - no explicit antecedent for the mixed modal
-  status or the collapse found in the passages checked. (a) CLOSEST MIXED-MODAL PRECEDENT - shumener2017,
-  read from an undated draft on her website (sect. III.A.2, draft pp. 5-7; correspondence with the published
-  text not checked). On the Weak Discernibility Proposal, [~a = b] is grounded by [Mab] with the universal,
-  and "[~a = b] will partially ground [(∀x)(∀y)(Mxy ⊃ ~x = y)]"; "Thus, by transitivity, [~a = b] grounds
-  itself, and we violate irreflexivity" (M is being two miles from). So [~a = b] and the universal help
-  ground each other. THE MODAL RECONSTRUCTION IS OURS - the universal is necessary if the relation is
-  necessarily irreflexive ("an object cannot be two miles from itself"), and [~a = b] is contingent if
-  it requires both objects to exist; she does not draw that conclusion, and her circle uses a substantive
-  account of what grounds distinctness. To be cited before any priority claim for mixed-modal circles.
-  F27 keeps the narrower claim that its two arrows follow from the conjunction rule and propositional
-  existential grounding alone. (b) correia2026 pp. 2559-2561 - the weak circle between E and E ∧ q is
-  a direct consequence of his unrestricted weak rules, and condition (C), p. 2559 ("P < p iff P ⩽ p and
-  for no q ∈ P is it the case that p ≼ q"), excludes both strict partial arrows, even with additional
-  co-grounds (the application to E and E ∧ q is mine). He makes no modal comparison; that is this project''s
-  contribution. (c) IDENTITY CYCLE - shumener2017 sect. III.B (draft p. 7) gives it explicitly ("If [a
-  =a] is grounded in [(∃x)(x=a)], and [(∃x)(x=a)] is grounded in [a=a], then [a=a] grounds itself"), before
-  her Handbook chapter; Burgess supplies the existence proposal (as reported by Shumener; Burgess 2012
-  not in the project); Rubenstein 2024 belongs among the ways to avoid the circle - he distinguishes a''s
-  existence from ∃x(x = a), leaving a chain of three facts (reviewer''s report; Lo, Phil Studies 183,
-  p. 2726 fn. 34, cites Rubenstein 2024 pp. 23-4; Rubenstein not in the project). (d) Bliss, Reality and
-  Its Structure ch. 3, pp. 82-84 - no entailment from self-grounding to necessity; with transitivity F27
-  yields CONTINGENT PARTIAL SELF-GROUNDING (partial, in the registry''s sense). Her p. 72 is a hedged
-  remark, not a principle F27 refutes. (e) Litland, Reality and Its Structure ch. 7 - p. 146 (truths with
-  exactly the same grounds forced to be identical, treated as an objection) and pp. 155, 161-162 (mutual
-  weak full ground between distinct collections, a precedent against identifying mutually grounding collections);
-  neither has mutual partial ground across a modal difference. (f) vogt2026 sect. 5.3, p. 2827 - for a
-  Leibnizian god G and the actual world @, "□_G (G exists → @ exists) and □_@ (@ exists → G exists)" (essence
-  operators restored by me, the text layer drops them); given that what is essential is necessary (Fine
-  1994; Vogt does not state it), the two existence claims hold at the same worlds, which excludes the
-  mixed profile. Her Conjunction Elimination (p. 2826) is the proposed CONJ.ELIM (see consequence).'
+  READ (no full text available) and is the first open check (CLOSED 0.9.17 by the ELEVENTH PASS; for the
+  modal difference the verdict is narrowed by decision D20 - torza2020 p. 581). WHAT WOULD FALSIFY A NOVELTY
+  CLAIM - the E, E ∧ q circle, or any mutual partial ground between a necessary and a contingent truth
+  derived from the logical introduction rules, with the remark that antisymmetry or identification then
+  fails, in any of the works not read. NOTE 0.9.17 (D20) - torza2020 p. 581 meets the second description
+  in part - mutual partial ground between a necessary and a contingent truth follows from its displayed
+  lines by reconstruction, without the remark, and under a revised rule, not the introduction rules its
+  author accepts. ADDED 0.9.12 (D18, fidelity review) - (i) fine2012a CUP p. 59, a related modal objection
+  to unrestricted ∃I, not an antecedent - "Then Socrates being identical to Socrates will ground the truth
+  that something exists ... And so necessarily, something exists - which is not so (at least on most views
+  of the matter)"; Fine adopts "B(a), Ea < ∃xB(x)". The argument runs through necessitation by grounds,
+  which F27 does not use. (ii) woods2018, checked against the published version - fn. 4 (p. 632) is the
+  antisymmetry the corollary bears on; the thesis (p. 633) is untouched; Objection 3 (p. 643) is the closest
+  case in Woods - the circle through R = ∃p(p ∨ A) and its instance R ∨ A by the disjunction and existential
+  rules, answered by vacuity. INFERENCE, not checked in Isabelle - with classical truth at every world
+  and some truth at every world, R and R ∨ A are both necessary even when A is contingent, so that circle
+  carries no modal difference; F27''s conjunction rule is what lets the two members of its circle differ
+  in modal status (point made by the reviewer, 2026-12-05). (iii) fine_derosset2024b (draft pp. 6-10)
+  - its ∃I is for first-order quantification over a set domain of individuals; propositional quantification
+  with impredicative instances is outside it. EIGHTH PASS 2026-12-05 (reviewer''s text extraction of the
+  Routledge Handbook; page footers checked against the ch. 18 PDF) - correia2020 ("Granularity"), thompson2020
+  ("Strict Partial Order") and mcsweeney2020 ("Logic") read in full; the Introduction, Roski (ch. 5),
+  Glazier (ch. 8), Litland (ch. 9), Skiles (ch. 10), Dixon (ch. 16), Fine (ch. 36) read in the relevant
+  part; the other chapters searched by term only. No antecedent. Thompson''s two-member circle (p. 266)
+  is between ⟨P2 is true⟩ and ⟨P1 is true⟩, which are necessarily equivalent; Correia contrasts p with
+  p and p only (p. 238); McSweeney restates EX.WEAK (p. 456). No chapter by Torza; Torza appears only
+  as an editor in a bibliography (Skiles, p. 161). Glazier fn. 6 (p. 129) uses "antisymmetry" for asymmetry.
+  Raven''s Introduction defines partial ground as being "part of some full ground" (p. 9), the registry''s
+  PG. NINTH PASS 2026-12-05 - woods2018 read in full from the published version (sources/, pp. 631-648),
+  at the reviewer''s request, to check a note on Woods supplied by the reviewer (external, not by this
+  project). The note''s page references are correct - fn. 4 (p. 632); the thesis (p. 633; stated as SUBSTANTIVE
+  IRREFLEXIVITY on p. 641); Objection 3 (p. 643). PRECEDENT, credited at the reviewer''s direction - Objection
+  3 is a published two-member circle of ground obtained from a propositional introduction rule and the
+  existential rule. With R = ∃p(p ∨ A), R grounds R ∨ A (DISJUNCTIVE GROUNDING) and R ∨ A, an instance
+  of R, grounds R (EXISTENTIAL GROUNDING); Woods concludes that R grounds R and answers by vacuity ("but
+  also B < ∃p(p ∨ A) for any proposition B", p. 643). F27''s circle has the same two-member shape and
+  the same rule pattern, with conjunction in place of disjunction and the null context in place of p ∨
+  A. NOT FOUND in Woods - a conjunction rule (he states none); a circle whose members differ in modal
+  status (R and R ∨ A are both necessary on the classical reading, the inference recorded under D18; Objection
+  6, p. 645, has a contingent relatum but runs through a non-logical principle about knowledge and transitivity);
+  any statement or restriction of antisymmetry beyond fn. 4. So the mixed modal status of the circle and
+  the collapse under antisymmetry remain the features of F27 for which no antecedent has been found (NARROWED
+  0.9.17, decision D20 - for the mixed modal status see torza2020 p. 581 in the ELEVENTH PASS); the two-member
+  circle and its rule pattern have precedents in woods2018 Objection 3, goodman2023 sect. 5.2, correia2014
+  sect. 7.3 (unstated) and correia2024 p. 74. Also from the full reading - fn. 2 (p. 632) and p. 644 define
+  partial ground as being "part of a set of total grounds", the registry''s PG, so F27 applies to fn.
+  4 without translation; ∃p p is "trivially necessitated by anything" (p. 636), so Woods agrees that E
+  is necessary. The restricted antisymmetries that his vacuity suggests are checked in isabelle/Vacuity_Antisymmetry.thy
+  (see proof). TENTH PASS 2026-12-05 - fritz2021proxy (accepted manuscript) and fritz2023 (published)
+  read in full, from PDFs supplied by the reviewer. No antecedent. fritz2021proxy separates Krämer''s
+  (∃S) from the quantified (∃Q) with β-conversion (ms p. 11), F27''s route (EX.PART with BETA.ID), and
+  repairs both with proxies - a chain, "∃T grounds both ⦃∃, T⦄ and ⦃T, ∃T⦄; among the latter two, ⦃T,
+  ∃T⦄ grounds ⦃∃, T⦄" (ms p. 13), no mutual ground, no modal difference, no antisymmetry; see way out
+  (6). fritz2023 has no ground relation; its Theorem 8 (p. 195) is the identity-theoretic counterpart
+  of P.FRITZ.MAIN. ELEVENTH PASS 2026-12-05 - torza2020 read in full from the published article supplied
+  by the reviewer (sources/Torza-2020-Ground-and-modality-Inquiry.pdf, pp. 563-585; the whole text read
+  from the extraction, page images checked for the symbols on pp. 564-573 and 580-583; pp. 574-579, on
+  parsimony, naturalness and functorese, read as text only). This was the first open check since the seventh
+  pass. Quotation is kept to one short phrase because the article is not open access; the rest is paraphrase
+  with pages. WHAT IT HAS - (a) a reductio (p. 565) - the objectual existential rule (from Pa, the fact
+  that Pa fully grounds the fact that something is P), R-factivity (if necessarily Γ grounds the fact
+  that p, then necessarily p), Contingentism (it is not necessary that everything is necessarily something)
+  and the normality of metaphysical modality are jointly inconsistent; the proof necessitates the instance
+  of the rule at a = a and applies R-factivity. Fine''s related argument from necessitarianism is restated
+  on pp. 565-566 (fine2012a p. 59, already in the reading on the existence premise). Torza''s remedy is
+  negative free logic with predicate abstraction (sect. 3); sects. 4-5 reject revisions of the rule -
+  Fine''s existence premise (pp. 570-580), a premise that a has some existence-entailing property (pp.
+  580-581), a totality premise (p. 581), strict partial ground without full ground (pp. 582-583). (b)
+  Reflexive ground obtained from revised rules and used against them by irreflexivity - p. 570 (the existence
+  premise with existence analysed by the quantifier), p. 573 with fn. 8 (a second-order existential rule;
+  kramer2013 p. 88 is cited for the impredicativity), and p. 581. (c) The derivation on p. 581 displays
+  three claims - S ≺ U; U together with another fact ≺ X; and X together with the fact that a = a fully
+  grounds S - where S is the fact that a is something, U the fact that everything Q is something, and
+  X the second-order premise of the revised rule. Torza concludes S ≺ S by the transitivity of partial
+  ground, "against the irreflexivity of partial ground". INFERENCE, this project''s and not in Torza -
+  U is a theorem of free logic with quantifiers over each world''s domain, so it is necessary given Normality,
+  while S is contingent for a contingent a given Contingentism; so the displayed lines, with the one use
+  of transitivity that Torza makes, give mutual partial ground between a contingent fact and a necessary
+  one. Torza does not classify the members modally, does not speak of mutual ground, and takes the cycle
+  as a refutation of the revised rule. The second-order ground rules he relies on are not stated. MACHINE
+  CHECK (added under D20; isabelle/F27_Reconstructions.thy, Part 4) - torza_lines, torza_mixed, MT_certificate;
+  see below. NOT FOUND - the word antisymmetry or any principle identifying mutual grounders (the related
+  terms are irreflexivity, pp. 570, 571, 573 and 581, and one remark that grounding is asymmetric, p.
+  577); a conjunction rule used with the existential rule to close a circle; propositional quantification
+  (quantification is first-order, with second-order variables in sects. 4-5); the pair E, E ∧ q; any consequence
+  that every truth is necessary - the modal conclusion of the reductio is necessitism about objects. woods2018
+  is cited once (fn. 4, p. 571), for the challenge to irreflexivity; nothing is said of Woods''s fn. 4
+  or of vacuity. FIRST VERDICT (mine, before the reviewer''s reading; kept as record) - not an antecedent
+  of the direct two-rule derivation or of the collapse; for the mixed modal status a further near case,
+  of the kind recorded for Fine''s fn. 15 and for the Donaldson and Zanetti reconstructions. VERDICT AS
+  DECIDED (D20, the reviewer, who read the article in full; his wording) - "Torza (2020, §5, p. 581) gives
+  a cycle that, under transitivity and the stated modal interpretation, yields mutual partial ground between
+  a necessary and a contingent truth. He does not draw out the modal difference. F27 supplies a direct
+  two-rule derivation and an antisymmetry-to-collapse result for arbitrary truths." So torza2020 is an
+  IMPLICIT ANTECEDENT, BY RECONSTRUCTION, OF THE MIXED MODAL STATUS (T1), and no claim that F27 has the
+  first circle between a necessary and a contingent truth is made. The reviewer''s reconstruction - with
+  D(a) for "something is identical to a", U(Q) for "everything Q is identical to something" and H(a) for
+  "a has some property Q such that U(Q)", the displayed lines are D(a) ≺ U(Q), U(Q) ≺ H(a) and H(a) ≺
+  D(a); Torza''s transitivity gives D(a) ≺ D(a), and the same steps give U(Q) ≺ D(a). "Choose an a that
+  actually has the stipulated property but could have failed to exist. Then D(a) is contingent. Yet U_Q
+  ... is necessary on ordinary varying-domain semantics" (the reviewer). CHECKED against p. 581 (text
+  and page image) - the three lines are as he gives them; the first is displayed as full ground with the
+  fact that a = a, the second as partial ground with the fact that Qa. MACHINE-CHECKED - torza_lines (order-theoretic
+  core), torza_mixed (for an actual a with an existence-entailing property that is absent from some world
+  - for some Q, D(a) and U(Q) partially ground each other, U(Q) is necessary, D(a) is true and not necessary),
+  MT_certificate and MT_torza_instance (two worlds; the hypotheses hold together), torza_anti_necessitation
+  (with antisymmetry, which Torza does not use, a exists at every world). WHAT REMAINS OF F27 WITHOUT
+  AN ANTECEDENT FOUND - the direct derivation from the conjunction rule and the propositional existential
+  rule, with no use of transitivity (torza_lines_need_trans - Torza''s three lines give no two-member
+  circle without it); the pair for an arbitrary truth q; the collapse under antisymmetry to "every truth
+  is necessary". READINGS OF MINE, beside the reviewer''s wording (D20, choices) - the cycle is derived
+  under a revised rule that Torza states in order to reject it; the contingent member needs an actual
+  object that could have failed to exist, which is more than his Contingentism says; the step that gives
+  the return arrow also gives the reflexive instance, so the pair is not available with irreflexivity
+  kept; the antisymmetry step on his pair would give necessary existence of objects, the kind of conclusion
+  his own reductio reaches, not the necessity of every truth. ALSO - Torza defines partial ground as belonging
+  to some full ground (p. 564), calls it partial strict ground and separates it from Fine''s strict partial
+  ground (p. 582, citing fine2012a p. 53) - the registry''s PG and the distinction of the reading "which
+  partial ground". INFERENCE, not checked - his remedy does not reach F27 as it stands, since F27''s quantifier
+  is sentential and E is necessary; it would only if propositions exist contingently (the reading "existence
+  premise"). TWELFTH PASS 2026-12-05 - PRECEDENT SEARCH (pattern search of the reviewer''s uploaded anthologies
+  and monographs and the Philosophical Studies 183 issue, footnotes included, then full reads of the finds;
+  the notes stay in the project files because the extractions are copyrighted; a chapter searched by pattern
+  only counts as not checked). VERDICT - in these books, no explicit antecedent of the mixed modal status
+  or of the collapse was found in the passages checked; this does not change D20 (torza2020 p. 581 is
+  an implicit antecedent of the mixed modal status, by reconstruction). (a) MIXED-MODAL PRECEDENT, recorded
+  beside torza2020 - shumener2017, read from an undated draft on her website (sect. III.A.2, draft pp.
+  5-7; correspondence with the published text not checked). On the Weak Discernibility Proposal, [~a =
+  b] is grounded by [Mab] with the universal, and "[~a = b] will partially ground [(∀x)(∀y)(Mxy ⊃ ~x =
+  y)]"; "Thus, by transitivity, [~a = b] grounds itself, and we violate irreflexivity" (M is being two
+  miles from). So [~a = b] and the universal help ground each other. THE MODAL RECONSTRUCTION IS OURS
+  - the universal is necessary if the relation is necessarily irreflexive ("an object cannot be two miles
+  from itself"), and [~a = b] is contingent if it requires both objects to exist; she does not draw that
+  conclusion, and her circle uses a substantive account of what grounds distinctness. Cite it with torza2020
+  wherever mixed-modal circles are discussed; under D20 no priority claim for them is made. F27 keeps
+  the narrower claim that its two arrows follow from the conjunction rule and propositional existential
+  grounding alone. (b) correia2026 pp. 2559-2561 - the weak circle between E and E ∧ q is a direct consequence
+  of his unrestricted weak rules, and condition (C), p. 2559 ("P < p iff P ⩽ p and for no q ∈ P is it
+  the case that p ≼ q"), excludes both strict partial arrows, even with additional co-grounds (the application
+  to E and E ∧ q is mine). He makes no modal comparison; that is this project''s contribution. (c) IDENTITY
+  CYCLE - shumener2017 sect. III.B (draft p. 7) gives it explicitly ("If [a =a] is grounded in [(∃x)(x=a)],
+  and [(∃x)(x=a)] is grounded in [a=a], then [a=a] grounds itself"), before her Handbook chapter; Burgess
+  supplies the existence proposal (as reported by Shumener; Burgess 2012 not in the project); Rubenstein
+  2024 belongs among the ways to avoid the circle - he distinguishes a''s existence from ∃x(x = a), leaving
+  a chain of three facts (reviewer''s report; Lo, Phil Studies 183, p. 2726 fn. 34, cites Rubenstein 2024
+  pp. 23-4; Rubenstein not in the project). (d) Bliss, Reality and Its Structure ch. 3, pp. 82-84 - no
+  entailment from self-grounding to necessity; with transitivity F27 yields CONTINGENT PARTIAL SELF-GROUNDING
+  (partial, in the registry''s sense). Her p. 72 is a hedged remark, not a principle F27 refutes. (e)
+  Litland, Reality and Its Structure ch. 7 - p. 146 (truths with exactly the same grounds forced to be
+  identical, treated as an objection) and pp. 155, 161-162 (mutual weak full ground between distinct collections,
+  a precedent against identifying mutually grounding collections); neither has mutual partial ground across
+  a modal difference. (f) vogt2026 sect. 5.3, p. 2827 - for a Leibnizian god G and the actual world @,
+  "□_G (G exists → @ exists) and □_@ (@ exists → G exists)" (essence operators restored by me, the text
+  layer drops them); given that what is essential is necessary (Fine 1994; Vogt does not state it), the
+  two existence claims hold at the same worlds, which excludes the mixed profile. Her Conjunction Elimination
+  (p. 2826) is the proposed CONJ.ELIM (see consequence).'
 ```
 
 ### Target P.KRAMER
