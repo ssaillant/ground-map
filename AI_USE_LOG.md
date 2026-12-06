@@ -1052,3 +1052,19 @@ AI-use disclosure. One entry per working session.
   pass is numbered TWELFTH, and its verdict sentence is restated so that it does not
   contradict D20 (torza2020 p. 581 is the implicit antecedent of the mixed modal status).
   Shumener 2017 is recorded beside Torza, not as the closest precedent.
+
+## 2026-12-06 - Decision D21: Shumener 2017 as an earlier conditional implicit antecedent (registry 0.9.19-draft)
+
+- Prompt (reviewer, in the project thread): "Yes. Shumener (2017) qualifies under D20 as an
+  earlier, conditional implicit antecedent of F27's mixed-modal circle." With the modal
+  qualification ("that existence condition is our premise") and the attribution to French
+  and Krause (2006) via Hawley (2009) p. 109 (published fn. 21).
+- Model: Claude Opus 5.5 (claude-opus-5-5), Claude Code.
+- Work: decision D21; F27 literature twelfth pass item (a) restated; shumener2017
+  bibliography entry. No theory changed. Version and decision numbers agreed with the
+  thread handling the reviewer's points 1 and 2 (it takes 0.9.20-draft and D22).
+- Checks: the two grounding directions and the French and Krause quotation (draft fn. 20,
+  via Hawley 2009 p. 109) compared with the author's draft; the published locators (sect.
+  3.1.2, pp. 4-5, fn. 21) are the reviewer's and were not checked here. Registry parses;
+  summarize.py, index.py, fidelity_dossier.py regenerated.
+- Human review: decision by the reviewer; wording of D21 pending his check.
