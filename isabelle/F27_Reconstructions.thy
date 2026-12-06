@@ -641,6 +641,18 @@ proof (rule ccontr)
   thus False using m(3,4) by simp
 qed
 
+text \<open>The same result in the reviewer's second form (2026-12-06, decision D22): one eligible
+  object that is absent from some world refutes antisymmetry for this package.\<close>
+corollary torza_contingent_refutes_anti:
+  assumes "EXS_R" "EX2_R" "CONJ_R" "ALL_R" "IMP_R" "TRANS_R" "M_FREE"
+      and ex: "a0 \<in> dm a" and hq: "T (Hx a0)" and ct: "\<exists>w. a0 \<notin> dm w"
+  shows "\<not> ANTI_R"
+proof
+  assume "ANTI_R"
+  hence "\<forall>w. a0 \<in> dm w" using torza_anti_necessitation[OF assms(1-7) _ ex hq] by blast
+  thus False using ct by blast
+qed
+
 end
 
 text \<open>CERTIFICATE. Two worlds, True actual; one individual, which exists at the actual

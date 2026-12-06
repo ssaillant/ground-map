@@ -55,11 +55,16 @@
 # Version 0.9.18-draft changes no adopted entry, target or verdict: it adds
 # the proposed entry CONJ.ELIM (Vogt 2026) with its checks against F27
 # (isabelle/Conj_Elim.thy), a lead from Correia and Skiles 2019, and the results of a
-# precedent search of the uploaded books to F27's literature. Reviewer
+# precedent search of the uploaded books to F27's literature. Version 0.9.20-draft
+# changes no entry, target or verdict: it records decision D22 (the reviewer's answers
+# on two of the readings recorded under D20 - F27's package is itself inconsistent with
+# unrestricted irreflexivity; the antisymmetry step on Torza's pair in its general
+# form). The number 0.9.19 and the decision D21 belong to a change open at the same
+# time (Shumener 2017). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.18-draft
+registry_version: 0.9.20-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -397,7 +402,70 @@ decisions:
       - >-
         The earlier verdict sentences of the seventh, ninth and eleventh passes are kept as
         dated record, each with a pointer to this decision.
+  - id: D22
+    date: 2026-12-06
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-06, answering two of the four readings recorded
+      beside his wording under D20. On (iii) - "Yes, as a distinction between the
+      derivations. The transitivity Torza uses to obtain the mixed pair also yields
+      D(a) ≺ D(a). Anyone who accepts those grounding steps must therefore give up
+      unrestricted irreflexivity. Torza himself uses the self-loop as a reductio. F27
+      derives its two arrows directly, without transitivity. One qualification matters:
+      F27's unrestricted existential rule independently yields E ≺ E by taking E as its
+      own true instance. So F27 avoids Torza's transitivity step, but its full package is
+      still incompatible with unrestricted irreflexivity." On (iv) - "Yes. 'That particular
+      a' understated the result. The proof is schematic in a: under antisymmetry, every
+      object satisfying the construction's hypotheses exists necessarily. Equivalently, a
+      single eligible object that exists contingently refutes antisymmetry for that
+      package. The remaining difference from F27 is the scope of the conclusion: Torza's
+      reconstruction ranges over eligible objects and their existence; F27 ranges over
+      arbitrary actual truths."
+    implemented_in: 0.9.20-draft
+    question: >-
+      which of the readings recorded beside the reviewer's wording under D20 stand, and in
+      what form
+    decision: >-
+      Reading (iii) stands as a distinction between the two derivations, with the
+      reviewer's correction - F27 does not use Torza's transitivity step, but its package
+      with the unrestricted existential rule is itself inconsistent with unrestricted
+      irreflexivity, because E is a true instance of itself. Reading (iv) stands in the
+      reviewer's form - under antisymmetry every object satisfying the hypotheses of the
+      reconstruction exists necessarily; equivalently one eligible object that exists
+      contingently refutes antisymmetry for that package; the difference from F27 is the
+      scope of the conclusion. Readings (i) and (ii) were not addressed and remain mine.
+    checks: >-
+      For (iii) no new theorem was needed - kramer_first (isabelle/Conj_Elim.thy; the
+      unrestricted singleton existential rule, irreflexivity and the truth of E are
+      inconsistent; in the registry's signature this is the first step of P.KRAMER),
+      torza_lines (isabelle/F27_Reconstructions.thy). For (iv) - torza_anti_necessitation
+      and the new corollary torza_contingent_refutes_anti.
+    choices_made_in_applying_it:
+      - >-
+        A sentence of mine in the assessment of 2026-12-05, that F27's pair "conflicts with
+        nothing but antisymmetry", was false of the package and is withdrawn. Reading (iii)
+        as recorded under D20 did not say this, but invited it.
+      - >-
+        Added, mine, not yet seen by the reviewer - what does separate the two cases once
+        his correction is made. In Torza's reconstruction the return arrow and the
+        reflexive instance come from the same three lines by the same transitivity, so
+        nothing short of giving up a line or transitivity separates them (torza_lines). In
+        F27 the reflexive instance comes from one instance of the existential rule (E
+        itself) and the return arrow from another (E ∧ q). An existential rule that spares
+        only the self-instance therefore keeps F27's pair together with irreflexivity,
+        provided partial ground is not transitive - LV_model has both (isabelle/Conj_Elim.thy,
+        0.9.18), and trans_refutes shows the proviso is needed. That rule (L_EX_PART_NS) is
+        a construction of this project, not a published entry.
+      - >-
+        The version is 0.9.20 and the decision D22 because 0.9.19 and D21 are used by a
+        change open at the same time (Shumener 2017, the reviewer's third point of the same
+        message), by agreement with the thread that makes it.
 changelog:
+  - version: 0.9.20-draft
+    date: 2026-12-06
+    changes:
+      - No entry, statement, target or verdict changed; nothing added to scripts/driver.py. Decision D22 recorded - the reviewer's answers on readings (iii) and (iv) of D20.
+      - F27 literature, ELEVENTH PASS - the sentences on the readings beside the reviewer's wording restated. (iii) - F27 avoids Torza's transitivity step, but its package is itself inconsistent with unrestricted irreflexivity (E is a true instance of itself; kramer_first); what separates the cases is that a rule sparing only the self-instance keeps F27's pair with irreflexivity where partial ground is not transitive (LV_model, trans_refutes). (iv) - in the reviewer's form, with the new corollary torza_contingent_refutes_anti (isabelle/F27_Reconstructions.thy, Part 4).
+      - 0.9.19 and D21 are left to a change open at the same time (Shumener 2017).
   - version: 0.9.18-draft
     date: 2026-12-05
     changes:
@@ -4814,13 +4882,26 @@ findings:
       from the conjunction rule and the propositional existential rule, with no use of
       transitivity (torza_lines_need_trans - Torza's three lines give no two-member circle
       without it); the pair for an arbitrary truth q; the collapse under antisymmetry to
-      "every truth is necessary". READINGS OF MINE, beside the reviewer's wording (D20,
-      choices) - the cycle is derived under a revised rule that Torza states in order to
-      reject it; the contingent member needs an actual object that could have failed to
-      exist, which is more than his Contingentism says; the step that gives the return arrow
-      also gives the reflexive instance, so the pair is not available with irreflexivity
-      kept; the antisymmetry step on his pair would give necessary existence of objects, the
-      kind of conclusion his own reductio reaches, not the necessity of every truth. ALSO - Torza defines partial ground as belonging to some
+      "every truth is necessary". READINGS BESIDE THE REVIEWER'S WORDING (D20,
+      choices; the third and fourth answered by him 2026-12-06, decision D22) - (i), mine,
+      not addressed - the cycle is derived under a revised rule that Torza states in order
+      to reject it; (ii), mine, not addressed - the contingent member needs an actual
+      object that could have failed to exist, which is more than his Contingentism says;
+      (iii), accepted by him "as a distinction between the derivations" and corrected -
+      Torza's transitivity step gives the reflexive instance together with the return
+      arrow, and F27 derives its two arrows without transitivity; but F27's package is
+      itself inconsistent with unrestricted irreflexivity, since the unrestricted
+      existential rule gives E ≺ E with E as its own true instance (kramer_first; the first
+      step of P.KRAMER). What separates the cases (mine) - under an existential rule that
+      spares only the self-instance, F27's pair stands with irreflexivity kept, provided
+      partial ground is not transitive (LV_model, trans_refutes), whereas Torza's lines
+      admit no such separation (torza_lines); (iv), accepted in his form - under
+      antisymmetry every object satisfying the hypotheses of the reconstruction exists
+      necessarily (torza_anti_necessitation, schematic in a); equivalently, one eligible
+      object that exists contingently refutes antisymmetry for that package
+      (torza_contingent_refutes_anti); the difference from F27 is the scope of the
+      conclusion - eligible objects and their existence there, arbitrary actual truths
+      here. ALSO - Torza defines partial ground as belonging to some
       full ground (p. 564), calls it partial strict ground and separates it from Fine's
       strict partial ground (p. 582, citing fine2012a p. 53) - the registry's PG and the
       distinction of the reading "which partial ground". INFERENCE, not checked - his
