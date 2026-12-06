@@ -1068,3 +1068,26 @@ AI-use disclosure. One entry per working session.
   3.1.2, pp. 4-5, fn. 21) are the reviewer's and were not checked here. Registry parses;
   summarize.py, index.py, fidelity_dossier.py regenerated.
 - Human review: decision by the reviewer; wording of D21 pending his check.
+
+## 2026-12-06 - Finding F27: the reviewer's answers on the Torza readings, decision D22 (registry 0.9.20-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the reviewer answered two of the four readings the model had recorded beside
+  his wording under D20, accepting both and correcting one.
+- What the model did: recorded decision D22 with his words; restated the readings in F27
+  (literature, eleventh pass); added the corollary torza_contingent_refutes_anti
+  (isabelle/F27_Reconstructions.thy, Part 4), his "equivalently" form of the antisymmetry
+  step.
+- Error of the model's, corrected by the reviewer: the model had written in the assessment
+  that F27's pair "conflicts with nothing but antisymmetry". The package with the
+  unrestricted existential rule gives E ≺ E (E is a true instance of itself), so it is
+  inconsistent with unrestricted irreflexivity. This was already machine-checked
+  (kramer_first, isabelle/Conj_Elim.thy; the first step of Krämer's puzzle) and already
+  noted in the header of isabelle/Antisymmetry_Collapse.thy; the model's sentence
+  ignored it.
+- Added by the model, not yet seen by the reviewer: the statement of what still separates
+  the two cases (a rule sparing only the self-instance keeps F27's pair with irreflexivity
+  where partial ground is not transitive: LV_model, trans_refutes). No new theorem.
+- Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;
+  generated docs regenerated.
+- Human review: pending.
