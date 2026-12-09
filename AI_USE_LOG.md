@@ -1091,3 +1091,28 @@ AI-use disclosure. One entry per working session.
 - Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;
   generated docs regenerated.
 - Human review: pending.
+
+## 2026-12-09 - Finding F27: the author's answers on the reconstruction of Torza 2020 p. 581, decision D23 (registry 0.9.21-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the reviewer asked the model (2026-12-06) to draft an email to Alessandro Torza
+  setting out how p. 581 changed the record and checking the reconstruction; the model
+  drafted it and rewrote it once at his request; the reviewer sent it from his own account.
+  The author replied on 2026-12-07. The reviewer then chose, of three options the model put
+  to him, to record the answers as personal communication in paraphrase.
+- What the model did: read the reply in the reviewer's mailbox; recorded decision D23;
+  restated readings (i) and (ii) in F27 (literature, eleventh pass) as accepted; marked the
+  rules behind the second and third lines as confirmed by the author (registry and the
+  header text of Part 4 of isabelle/F27_Reconstructions.thy); noted the communication in
+  the bibliography. No theorem, definition or proof changed. No words of the
+  correspondence are quoted.
+- Error of the model's: the email as sent said, in its second question, that the author
+  endorses none of the three displayed claims. Only the first line depends on the rule he
+  rejects. The model did not catch this before the email was sent and reported it to
+  the reviewer after the reply. The author's answer is recorded as acceptance of the label only.
+- Limits stated in the record: the answers cover the rules, the label and the existence
+  premise, not the return arrow, the modal evaluation or the antisymmetry consequence; the
+  author was not separately asked whether his answers may be cited.
+- Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;
+  generated docs regenerated.
+- Human review: pending.
