@@ -61,11 +61,15 @@
 # 0.9.20-draft changes no entry, target or verdict: it records decision D22 (the
 # reviewer's answers on two of the readings recorded under D20 - F27's package is itself
 # inconsistent with unrestricted irreflexivity; the antisymmetry step on Torza's pair in
-# its general form). Reviewer
+# its general form). Version 0.9.21-draft changes no entry, target or verdict: it records
+# decision D23 (the author's answers, by personal communication, on the reconstruction of
+# Torza 2020 p. 581 - the rules behind the second and third lines, the label "implicit
+# antecedent", the existence premise - and the reviewer's acceptance of readings (i) and
+# (ii) of D20). Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.20-draft
+registry_version: 0.9.21-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -505,7 +509,79 @@ decisions:
         The version is 0.9.20 and the decision D22 because 0.9.19 and D21 are used by pull
         request 33 (Shumener 2017, the reviewer's third point of the same message), which
         was open at the same time and merged first.
+  - id: D23
+    date: 2026-12-09
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-09, choosing among three options put to him (record
+      the answers as personal communication; ask the author first; keep them out of the
+      repository) the first, in the wording offered - the answers are paraphrased "as pers.
+      comm., 7 Dec 2026, with no quotation of his email", and qualifications 1 and 2 (the
+      readings (i) and (ii) recorded under D20) are accepted.
+    implemented_in: 0.9.21-draft
+    question: >-
+      whether and how to record the answers that Alessandro Torza gave the reviewer on this
+      project's reconstruction of torza2020 sect. 5, p. 581, and whether readings (i) and
+      (ii) of D20, which the reviewer had not yet addressed, stand
+    decision: >-
+      The answers are recorded in paraphrase as a personal communication from Alessandro
+      Torza to the reviewer, 7 December 2026, in reply to the reviewer's email of 6 December
+      2026, which set out the reconstruction and put three questions. (a) The rules of
+      ground that this project assumed behind the second and third displayed lines of
+      p. 581 are the ones he had in mind, and he had no others in mind - for the second
+      line, that a second-order existential is grounded by its true instances and a
+      conjunction by its conjuncts; for the third, with his own statement that a universal
+      is partially grounded by its true instances, that the conditional is grounded by its
+      true consequent. (b) He accepts "implicit antecedent" as a description of how p. 581
+      stands to the mixed pair. (c) He accepts the premise that some actual object with an
+      existence-entailing property could have failed to exist. Readings (i) and (ii) of
+      D20 stand and are accepted by the reviewer - (i) the cycle is derived under a
+      revised rule that Torza states in order to reject it; (ii) the contingent member
+      needs an actual object that could have failed to exist, which his Contingentism
+      (p. 564) does not give, so that premise is this project's and not the article's.
+    checks: >-
+      None in Isabelle; no theorem changed. The reading choices (i) and (ii) in the header
+      of Part 4 of isabelle/F27_Reconstructions.thy (the rules EX2_R, CONJ_R, ALL_R, IMP_R)
+      are now marked as confirmed by the author. The gloss of Contingentism put to him -
+      that there could have been something that could have failed to exist, which does not
+      say that some actual thing could have - is this project's paraphrase of the formula
+      on p. 564; he did not object to it.
+    choices_made_in_applying_it:
+      - >-
+        No words of the correspondence are quoted and the emails are not in the
+        repository; the reviewer holds them. The questions were put to the author as a
+        check on this public record. He was not separately asked whether his answers may
+        be cited; recording them in paraphrase is the reviewer's decision.
+      - >-
+        Scope of the answers - they cover the rules, the label and the premise. The email
+        also set out the step that gives the return arrow U(Q) ≺ D(a), the modal
+        evaluation of the two members, the consequence under antisymmetry
+        (torza_contingent_refutes_anti) and the mention of shumener2017. The reply does not
+        comment on these, and no confirmation of them is claimed.
+      - >-
+        An overstatement of the model's in the email as sent - question (b) said that he
+        endorses none of the three displayed claims. On p. 581 only the first line depends
+        on the revised rule that he rejects; the second is said to follow from plausible
+        rules and the third from rules he states without reservation. His answer to (b) is
+        therefore recorded as acceptance of the label only, not of that sentence. Reading
+        (i) as worded under D20 does not make the overstatement.
+      - >-
+        Question (c) stated the premise, said that this project marks it as its own, and
+        asked whether he would accept it. His answer is recorded as acceptance of the
+        premise, the natural reading; on the other reading he accepts that it is marked as
+        ours. On either, the premise is not in the article and stays marked as this
+        project's (hypotheses ex, hq and ct of torza_mixed).
+      - >-
+        Still the model's and not yet addressed by the reviewer - the statement, recorded
+        under D22, of what separates F27 from Torza's reconstruction once irreflexivity is
+        considered.
 changelog:
+  - version: 0.9.21-draft
+    date: 2026-12-09
+    changes:
+      - No entry, statement, target or verdict changed; nothing added to scripts/driver.py; no theorem changed. Decision D23 recorded - the answers of the author of torza2020, by personal communication of 7 December 2026, on the reconstruction of p. 581, in paraphrase; readings (i) and (ii) of D20 accepted by the reviewer.
+      - F27 literature, ELEVENTH PASS - readings (i) and (ii) restated as accepted; the rules read into the second and third lines of p. 581 marked as confirmed by the author; the limits of his answers stated.
+      - isabelle/F27_Reconstructions.thy, Part 4 - a note on reading choices (i) and (ii) in the header text; no definition, lemma or proof touched.
+      - Bibliography - torza2020 notes the personal communication.
   - version: 0.9.20-draft
     date: 2026-12-06
     changes:
@@ -4935,10 +5011,19 @@ findings:
       transitivity (torza_lines_need_trans - Torza's three lines give no two-member circle
       without it); the pair for an arbitrary truth q; the collapse under antisymmetry to
       "every truth is necessary". READINGS BESIDE THE REVIEWER'S WORDING (D20,
-      choices; the third and fourth answered by him 2026-12-06, decision D22) - (i), mine,
-      not addressed - the cycle is derived under a revised rule that Torza states in order
-      to reject it; (ii), mine, not addressed - the contingent member needs an actual
-      object that could have failed to exist, which is more than his Contingentism says;
+      choices; the third and fourth answered by him 2026-12-06, decision D22; the first and
+      second accepted by him 2026-12-09, decision D23, after the author's answers) - (i),
+      accepted - the cycle is derived under a revised rule that Torza states in order to
+      reject it; Torza accepts "implicit antecedent" as a description of how p. 581 stands
+      to the mixed pair (personal communication to the reviewer, 7 December 2026;
+      paraphrase); (ii), accepted - the contingent member needs an actual object that
+      could have failed to exist, which is more than his Contingentism says; the premise
+      is this project's, and Torza accepts it (same communication). THE AUTHOR ON THE
+      RULES (same communication; D23) - the rules read into the second and third lines
+      (a second-order existential by its true instances and a conjunction by its
+      conjuncts; the conditional by its true consequent) are the ones he had in mind, and
+      no others. His answers do not address the step to U(Q) ≺ D(a), the modal evaluation
+      or the consequence under antisymmetry, which remain this project's;
       (iii), accepted by him "as a distinction between the derivations" and corrected -
       Torza's transitivity step gives the reflexive instance together with the return
       arrow, and F27 derives its two arrows without transitivity; but F27's package is
@@ -5239,7 +5324,7 @@ bibliography:
   torza2020:
     cite: "Torza, A. (2020). Ground and Modality. Inquiry 63(6): 563-585. doi:10.1080/0020174X.2020.1758769"
     read: 'published article supplied by the reviewer 2026-12-05 (sources/Torza-2020-Ground-and-modality-Inquiry.pdf, pp. 563-585); read in full for F27 (2026-12-05) - whole text from the extraction, page images checked for symbols on pp. 564-573 and 580-583'
-    relevance: 'F27 literature, eleventh pass - the existential rule, R-factivity, Contingentism and normality are inconsistent (p. 565); p. 581 has a three-member cycle of partial ground - by decision D20 an implicit antecedent, by reconstruction, of the mixed modal status of F27''s circle, and not of the direct derivation or the collapse; partial ground defined as PG (p. 564, p. 582)'
+    relevance: 'F27 literature, eleventh pass - the existential rule, R-factivity, Contingentism and normality are inconsistent (p. 565); p. 581 has a three-member cycle of partial ground - by decision D20 an implicit antecedent, by reconstruction, of the mixed modal status of F27''s circle, and not of the direct derivation or the collapse; partial ground defined as PG (p. 564, p. 582); the author confirmed the rules read into the second and third lines of p. 581, the label and the existence premise (personal communication to the reviewer, 7 December 2026; decision D23)'
   correia2017:
     cite: "Correia, F. (2017). An Impure Logic of Representational Grounding. Journal of Philosophical Logic 46(5): 507-538. doi:10.1007/s10992-016-9409-7"
     read: 'author manuscript supplied by the reviewer 2026-11-29 (31 pp., own pagination; sources/Correia-2017-Impure-logic-of-representational-grounding-JPL-author-ms.pdf); read in full for F27 (2026-11-29); journal pages not checked'

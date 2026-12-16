@@ -495,6 +495,11 @@ text \<open>
   is constrained only by: x = y is true only of identical objects, and x = x is true where
   x exists. This is neutral between positive and negative free logic.
 
+  NOTE 0.9.21 (decision D23). The author has confirmed, in a personal communication to the
+  reviewer of 7 December 2026 (recorded in paraphrase), that the rules in (i) and (ii)
+  are the ones he had in mind, and no others. The step that gives the return arrow, the
+  modal evaluation and Part 4's use of antisymmetry remain this project's.
+
   WHAT IS NOT ASSUMED. No order entry, no factivity beyond the truths the rules fire on,
   no principle that grounds necessitate, nothing about ground at other worlds.
 \<close>
