@@ -1116,3 +1116,15 @@ AI-use disclosure. One entry per working session.
 - Checks: Isabelle2026 build of Ground_Map_Checks; check_no_sorry; registry parses;
   generated docs regenerated.
 - Human review: pending.
+
+## 2026-12-16 - Finding F27: candidate summary brought up to date (registry 0.9.22-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the reviewer asked what remains to be done on the candidate results. Answering,
+  the model found that F27's candidate summary, printed in docs/results.md section 7, was
+  out of date with the finding (it said seven passes and omitted D21 and D23).
+- What the model did: rewrote that one summary field from the finding's own literature
+  record; regenerated the docs. No decision, entry, verdict or theory file changed.
+- Checks: registry parses; generated docs regenerated; the Isabelle build runs in CI (no
+  theory file changed).
+- Human review: pending.

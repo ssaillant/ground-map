@@ -65,11 +65,14 @@
 # decision D23 (the author's answers, by personal communication, on the reconstruction of
 # Torza 2020 p. 581 - the rules behind the second and third lines, the label "implicit
 # antecedent", the existence premise - and the reviewer's acceptance of readings (i) and
-# (ii) of D20). Reviewer
+# (ii) of D20). Version 0.9.22-draft changes no entry, target, verdict or decision: it
+# brings the summary of F27's literature check in its candidate block, which docs/results.md
+# section 7 prints, up to date with the finding (twelve passes; decisions D20, D21, D23).
+# Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.21-draft
+registry_version: 0.9.22-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -575,6 +578,10 @@ decisions:
         under D22, of what separates F27 from Torza's reconstruction once irreflexivity is
         considered.
 changelog:
+  - version: 0.9.22-draft
+    date: 2026-12-16
+    changes:
+      - No entry, statement, target, verdict or decision changed; no theory file touched. F27's candidate block - the summary of the literature check (printed in docs/results.md section 7) still said "seven passes" and did not mention shumener2017 (D21) or the author's answers on torza2020 (D23); it now agrees with the finding's literature record.
   - version: 0.9.21-draft
     date: 2026-12-09
     changes:
@@ -4263,7 +4270,7 @@ findings:
       decided: D14
       evidence: "isabelle/Antisymmetry_Collapse.thy - mutual_ground and the corollaries named in the finding"
       falsifiers: "an antecedent in the literature; formally, giving up CONJ.BIN, or EX.PART at the instance E ∧ q, blocks the derivation (model LD shows the existential entry is essential)"
-      literature: "seven passes, recorded in the finding (literature); closest are lovett2020 sect. 7.2 and fn. 33, and goodman2023 sect. 5.2; torza2020 read in full 0.9.17 (eleventh pass - a different inconsistency of the existential rule with modality; for the mixed modal status see the end of this field); added by D18 - fine2012a p. 59 (related modal objection to ∃I), woods2018 fn. 4, p. 633 and Objection 3 (p. 643); 0.9.14 - woods2018 read in full, Objection 3 credited as a precedent for the two-member circle and its rule pattern; no antecedent found for the mixed modal status or the collapse (narrowed by D20); 0.9.17 (D20, the reviewer''s wording) - Torza (2020, §5, p. 581) gives a cycle that, under transitivity and the stated modal interpretation, yields mutual partial ground between a necessary and a contingent truth. He does not draw out the modal difference. F27 supplies a direct two-rule derivation and an antisymmetry-to-collapse result for arbitrary truths; no antecedent found for those two"
+      literature: "twelve passes, recorded in the finding (literature). STRUCTURE - closest are lovett2020 sect. 7.2 and fn. 33, goodman2023 sect. 5.2 and woods2018 Objection 3 (p. 643), which is credited as a precedent for the two-member circle and its rule pattern; related - fine2012a p. 59 (modal objection to ∃I), woods2018 fn. 4 and p. 633. MIXED MODAL STATUS - two implicit antecedents, each by a reconstruction of this project's - shumener2017 sect. 3.1.2 (earlier and conditional; the existence condition is this project's premise; D21; read in the author's draft only) and torza2020 sect. 5, p. 581 (D20, the reviewer's wording) - Torza (2020, §5, p. 581) gives a cycle that, under transitivity and the stated modal interpretation, yields mutual partial ground between a necessary and a contingent truth. He does not draw out the modal difference. F27 supplies a direct two-rule derivation and an antisymmetry-to-collapse result for arbitrary truths. The author of torza2020 confirmed the rules read into p. 581, the label and the existence premise (personal communication, 7 December 2026, in paraphrase; D23). NO ANTECEDENT FOUND, in the passages checked, for the direct two-rule derivation for an arbitrary truth q or for the collapse under antisymmetry. NOT READ - the works citing woods2018 other than torza2020, listed in the twelfth pass; book chapters searched by pattern only count as not checked"
       fidelity: "D18 (2026-12-05) - faithful; readings and literature extended (existence premise; fine2012a p. 59; woods2018 fn. 4, p. 633, Objection 3)"
     date: 2026-11-28
     status: checked (the theorems); the readings and the literature check are by hand; pending review (0.9.6-draft)
