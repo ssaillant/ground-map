@@ -69,7 +69,7 @@
 # brings the summary of F27's literature check in its candidate block, which docs/results.md
 # section 7 prints, up to date with the finding (twelve passes; decisions D20, D21, D23).
 # Version 0.9.23-draft changes no entry, target or verdict: it records decision D24 (the
-# reviewer's acceptance of four leans on F27 - see the decision).
+# reviewer's acceptance of four leans on F27, and of the reading "identity" - see the decision).
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
@@ -584,7 +584,8 @@ decisions:
     decided_by: >-
       Said Saillant (reviewer), 2026-12-19 - "Accept all four leans" - answering four open
       points on F27 put to him that day in the project's main channel, each with a lean of
-      the model's.
+      the model's; and the same day, after the model reported its reading of jones2026,
+      "Accept and update" to the question whether to accept the reading "identity".
     implemented_in: 0.9.23-draft
     question: >-
       the four points on F27 still open after D23 - (1) the statement recorded under D22 of
@@ -606,8 +607,8 @@ decisions:
       unpublished draft, and says that his hierarchy of levels blocks the first
       reconstruction by a hand check, not a machine check. (4) The readings "Krämer's rule",
       "antisymmetry" and "necessity of E" are accepted as chosen. "Which partial ground" is
-      settled by (2). "Identity" was to be held until jones2026 was read; it has been read
-      (choices below) and its acceptance is with the reviewer.
+      settled by (2). "Identity" was held until jones2026 was read; after that reading
+      (choices below) the reviewer accepted it as chosen. All five readings are now settled.
     checks: None; no theorem, entry or verdict changed.
     choices_made_in_applying_it:
       - >-
@@ -623,7 +624,7 @@ decisions:
         as opaque for propositional identity, so it is not a source for the alternative to
         the chosen reading, and the registry still knows none. bacon_russell2019 ("The logic
         of opacity", cited by Jones on p. 2576) is the general treatment and is unread. The
-        reading stays FLAGGED until the reviewer accepts it.
+        reviewer then accepted the reading; the alternative remains recorded in its why.
       - >-
         Not changed - F27's status (pending review). Lifting it is the reviewer's.
       - >-
@@ -633,7 +634,7 @@ changelog:
   - version: 0.9.23-draft
     date: 2026-12-19
     changes:
-      - No entry, statement, target or verdict changed; no theory file touched. Decision D24 recorded - the reviewer's acceptance of four leans on F27 (the separation of F27 from Torza's reconstruction as a conditional remark; both notions of partial ground, strict-first leading, crediting lovett2020; the two reconstructions in a footnote; three of the five FLAGGED readings accepted, one settled by the choice of notion, "identity" held for the reviewer after reading jones2026).
+      - No entry, statement, target or verdict changed; no theory file touched. Decision D24 recorded - the reviewer's acceptance of four leans on F27 (the separation of F27 from Torza's reconstruction as a conditional remark; both notions of partial ground, strict-first leading, crediting lovett2020; the two reconstructions in a footnote; all five FLAGGED readings settled - four accepted as chosen, "identity" after reading jones2026, and "which partial ground" by the choice of notion).
       - F27 readings - "identity" records the reading of jones2026.
       - Bibliography - jones2026 added.
   - version: 0.9.22-draft
@@ -4537,7 +4538,7 @@ findings:
         why: 'woods2018 p. 640 - "A proposition A occurs vacuously in a grounding fact γ when A occurs in the grounds of γ and, for any proposition B, γ A/B holds anywhere the (modified) grounds of γ A/B are true." P. 644 - "we define vacuous occurrence for partial grounding in terms of a component occurring vacuously in any set of total grounds extending the partial grounds". Woods states no antisymmetry principle, restricted or not (fn. 4 has the only occurrence of the word), and no conjunction rule. INFERENCE, not checked - on the alternative "some total ground", with Cut the direction from E ∧ q to E ∧ (E ∧ q) is vacuous in the total ground q, E ∧ q; so both_identifies and both_psi_collapse depend on the "for all" clause, which is Woods''s text. SCOPE of substitution by membership (ADDED 0.9.17, D19) - it agrees with uniform substitution for the displayed grounds of the theorems and not for every total ground (see proof, LIMITS); the verdict on the two restrictions, the second circle and the collapse are the same on both readings; the one statement that differs is "Cut suffices for the direction from E to E ∧ q", which on the uniform reading fails for a q with E inside (embedded_defeats).'
       - point: FLAGGED - identity
         chosen: HOL identity on prp; V w is a function of the proposition
-        why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry. ADDED 0.9.23 - jones2026 (read in full) argues that the vocabulary of fundamentality may be opaque, not that of necessity, and states Intensionalism with "necessarily" transparent (p. 2581, fn. 6); bacon_russell2019 is unread. Held for the reviewer under D24.'
+        why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry. ADDED 0.9.23 - jones2026 (read in full) argues that the vocabulary of fundamentality may be opaque, not that of necessity, and states Intensionalism with "necessarily" transparent (p. 2581, fn. 6); bacon_russell2019 is unread. Accepted by the reviewer under D24.'
       - point: existence premise (ADDED 0.9.12, D18)
         chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
         alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']

@@ -1139,7 +1139,8 @@ AI-use disclosure. One entry per working session.
 - What the model did: recorded decision D24; read jones2026 in full, as the accepted lean
   on reading "identity" required, and recorded what it does and does not say; added
   jones2026 to the bibliography; regenerated the docs. No entry, verdict or theory file
-  changed. Reading "identity" stays FLAGGED for the reviewer.
+  changed. After the model reported that reading, the reviewer accepted reading
+  "identity" ("Accept and update"), recorded in the same decision.
 - Checks: registry parses; check_no_sorry; generated docs regenerated; models re-verified
   unchanged; the Isabelle build runs in CI (no theory file changed).
 - Human review: pending.
