@@ -68,11 +68,13 @@
 # (ii) of D20). Version 0.9.22-draft changes no entry, target, verdict or decision: it
 # brings the summary of F27's literature check in its candidate block, which docs/results.md
 # section 7 prints, up to date with the finding (twelve passes; decisions D20, D21, D23).
+# Version 0.9.23-draft changes no entry, target or verdict: it records decision D24 (the
+# reviewer's acceptance of four leans on F27, and of the reading "identity" - see the decision).
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.22-draft
+registry_version: 0.9.23-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -577,7 +579,64 @@ decisions:
         Still the model's and not yet addressed by the reviewer - the statement, recorded
         under D22, of what separates F27 from Torza's reconstruction once irreflexivity is
         considered.
+  - id: D24
+    date: 2026-12-19
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-19 - "Accept all four leans" - answering four open
+      points on F27 put to him that day in the project's main channel, each with a lean of
+      the model's; and the same day, after the model reported its reading of jones2026,
+      "Accept and update" to the question whether to accept the reading "identity".
+    implemented_in: 0.9.23-draft
+    question: >-
+      the four points on F27 still open after D23 - (1) the statement recorded under D22 of
+      what separates F27 from Torza's reconstruction once irreflexivity is considered;
+      (2) which notion of partial ground the F27 paper is stated for (judgment 1 of the
+      assessment); (3) how the paper uses the two reconstructions from Donaldson's and
+      Zanetti's premises (judgment 4); (4) the five FLAGGED readings of F27 (judgment 5)
+    decision: >-
+      (1) The statement recorded under D22 stands. It goes into the paper as a remark,
+      conditional on partial ground not being transitive (LV_model, trans_refutes), with the
+      restricted rule L_EX_PART_NS marked as a construction of this project; F27's
+      originality claim does not rest on it. (2) Both notions are stated, the strict-first
+      form (the registry's PG, partial strict ground) leading and the weak-first form second;
+      the weak-first form credits lovett2020 sect. 7.2 (pp. 2556, 2559, fn. 33) as containing
+      it in substance. (3) The two reconstructions (F27_Reconstructions.thy) are reported in
+      a footnote as constructions of this project from those authors' premises, with
+      zanetti2021's own remark on antisymmetry (ms p. 8) cited in the text. The footnote
+      cites zanetti2021 by its journal pagination, says that Donaldson's text is an
+      unpublished draft, and says that his hierarchy of levels blocks the first
+      reconstruction by a hand check, not a machine check. (4) The readings "Krämer's rule",
+      "antisymmetry" and "necessity of E" are accepted as chosen. "Which partial ground" is
+      settled by (2). "Identity" was held until jones2026 was read; after that reading
+      (choices below) the reviewer accepted it as chosen. All five readings are now settled.
+    checks: None; no theorem, entry or verdict changed.
+    choices_made_in_applying_it:
+      - >-
+        The four leans were the model's. The reviewer's message accepts them as put. Each is
+        set out with its options in the assessment ("Judgments that are yours") and in the
+        model's report of 2026-12-19.
+      - >-
+        Reading "identity". jones2026 read in full on 2026-12-19 (open access). It argues
+        that the vocabulary of fundamentality may be opaque on a structural conception
+        (sect. 4.2, pp. 2594-2597), and that generative fundamentality, the conception of
+        the ground literature, is not (sect. 4.1, p. 2593). It states Intensionalism with
+        "necessarily" used transparently (p. 2581, fn. 6). It does not treat "necessarily"
+        as opaque for propositional identity, so it is not a source for the alternative to
+        the chosen reading, and the registry still knows none. bacon_russell2019 ("The logic
+        of opacity", cited by Jones on p. 2576) is the general treatment and is unread. The
+        reviewer then accepted the reading; the alternative remains recorded in its why.
+      - >-
+        Not changed - F27's status (pending review). Lifting it is the reviewer's.
+      - >-
+        zanetti2021's journal pagination is still not checked (bibliography); the footnote
+        in (3) needs it.
 changelog:
+  - version: 0.9.23-draft
+    date: 2026-12-19
+    changes:
+      - No entry, statement, target or verdict changed; no theory file touched. Decision D24 recorded - the reviewer's acceptance of four leans on F27 (the separation of F27 from Torza's reconstruction as a conditional remark; both notions of partial ground, strict-first leading, crediting lovett2020; the two reconstructions in a footnote; all five FLAGGED readings settled - four accepted as chosen, "identity" after reading jones2026, and "which partial ground" by the choice of notion).
+      - F27 readings - "identity" records the reading of jones2026.
+      - Bibliography - jones2026 added.
   - version: 0.9.22-draft
     date: 2026-12-16
     changes:
@@ -4479,7 +4538,7 @@ findings:
         why: 'woods2018 p. 640 - "A proposition A occurs vacuously in a grounding fact γ when A occurs in the grounds of γ and, for any proposition B, γ A/B holds anywhere the (modified) grounds of γ A/B are true." P. 644 - "we define vacuous occurrence for partial grounding in terms of a component occurring vacuously in any set of total grounds extending the partial grounds". Woods states no antisymmetry principle, restricted or not (fn. 4 has the only occurrence of the word), and no conjunction rule. INFERENCE, not checked - on the alternative "some total ground", with Cut the direction from E ∧ q to E ∧ (E ∧ q) is vacuous in the total ground q, E ∧ q; so both_identifies and both_psi_collapse depend on the "for all" clause, which is Woods''s text. SCOPE of substitution by membership (ADDED 0.9.17, D19) - it agrees with uniform substitution for the displayed grounds of the theorems and not for every total ground (see proof, LIMITS); the verdict on the two restrictions, the second circle and the collapse are the same on both readings; the one statement that differs is "Cut suffices for the direction from E to E ∧ q", which on the uniform reading fails for a q with E inside (embedded_defeats).'
       - point: FLAGGED - identity
         chosen: HOL identity on prp; V w is a function of the proposition
-        why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry.'
+        why: 'So identical propositions are true at the same worlds. anti_necessitation_rel shows what the argument needs when antisymmetry is stated with a relation I in place of identity - only that if I p r and p is necessary then r is necessary (SUBST). For identity this is one application of Leibniz''s law, inside "necessarily", to an identity that holds actually. The necessity of identity is not used. A view on which "necessarily" is opaque escapes; none is known to the registry. ADDED 0.9.23 - jones2026 (read in full) argues that the vocabulary of fundamentality may be opaque, not that of necessity, and states Intensionalism with "necessarily" transparent (p. 2581, fn. 6); bacon_russell2019 is unread. Accepted by the reviewer under D24.'
       - point: existence premise (ADDED 0.9.12, D18)
         chosen: none - EX.PART has no existence premise, as Krämer's (EG-S)
         alternatives: ['Fine 2010 p. 101 - "A(y), E(y)/A(y) ≺ ∃xA(x)", E(y) a side premise', 'Fine 2012a CUP p. 59 - "B(a), Ea < ∃xB(x)", Ea in the full ground']
@@ -5312,6 +5371,10 @@ bibliography:
     cite: "Rabin, G. O. (2018). Grounding Orthodoxy and the Layered Conception. In R. Bliss and G. Priest (eds.), Reality and its Structure, OUP, pp. 37-49"
     read: 'manuscript of April 2016 (24 pp., own pagination) supplied by the reviewer 2026-11-30 (sources/Rabin-2018-Grounding-orthodoxy-layered-conception-ms.pdf); read in full for F27; published pagination not checked'
     relevance: 'sect. 4 - antisymmetry rejected for Barnes''s cases, symmetric grounders at the same level; see F27 seventh pass (a)'
+  jones2026:
+    cite: "Jones, N. K. (2026). Opacity in the Book of the World? Philosophical Studies 183: 2575-2602. doi:10.1007/s11098-025-02310-2"
+    read: 'published version (open access, sources/phil-studies-2026-higher-order-ground/Jones-opacity-02310-2.pdf); read in full 2026-12-19 for F27 (reading "identity")'
+    relevance: 'opacity of fundamentality vocabulary on a structural conception (sect. 4.2); generative fundamentality, the conception of the ground literature, transparent (sect. 4.1, p. 2593); Intensionalism stated with transparent necessity (p. 2581, fn. 6). Not a source for opaque "necessarily"; see D24'
   zanetti2021:
     cite: "Zanetti, L. (2021). Grounding and Auto-abstraction. Synthese 198: 10187-10205"
     read: 'blinded submitted manuscript (20 pp., own pagination) supplied by the reviewer 2026-11-30 (sources/Zanetti-2021-Grounding-and-auto-abstraction-Synthese-ms.pdf); read in full for F27; journal pagination not checked'

@@ -1128,3 +1128,19 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; generated docs regenerated; the Isabelle build runs in CI (no
   theory file changed).
 - Human review: pending.
+
+## 2026-12-19 - Finding F27: decision D24, four leans accepted (registry 0.9.23-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the reviewer handed over the open F27 choices. The model listed four (the
+  separation of F27 from Torza's reconstruction recorded under D22, and judgments 1, 4 and
+  5 of the assessment), each with options, evidence and a lean. The reviewer replied
+  "Accept all four leans".
+- What the model did: recorded decision D24; read jones2026 in full, as the accepted lean
+  on reading "identity" required, and recorded what it does and does not say; added
+  jones2026 to the bibliography; regenerated the docs. No entry, verdict or theory file
+  changed. After the model reported that reading, the reviewer accepted reading
+  "identity" ("Accept and update"), recorded in the same decision.
+- Checks: registry parses; check_no_sorry; generated docs regenerated; models re-verified
+  unchanged; the Isabelle build runs in CI (no theory file changed).
+- Human review: pending.
