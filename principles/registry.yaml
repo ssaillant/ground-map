@@ -70,11 +70,13 @@
 # section 7 prints, up to date with the finding (twelve passes; decisions D20, D21, D23).
 # Version 0.9.23-draft changes no entry, target or verdict: it records decision D24 (the
 # reviewer's acceptance of four leans on F27, and of the reading "identity" - see the decision).
+# Version 0.9.24-draft changes no adopted entry, target or verdict: it adds finding F28
+# (a ramified block of Fritz's predicative argument, after Berneri 2026; isabelle/Berneri_Ramified.thy).
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.23-draft
+registry_version: 0.9.24-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -631,6 +633,11 @@ decisions:
         zanetti2021's journal pagination is still not checked (bibliography); the footnote
         in (3) needs it.
 changelog:
+  - version: 0.9.24-draft
+    date: 2026-12-21
+    changes:
+      - No adopted entry, statement, target or verdict changed. New finding F28 (pending review) - Fritz's predicative argument (fritz2022 p. 315) is the ground-theoretic form of the revenge Russell-Myhill argument, and a ramified comprehension in the manner of berneri2026 blocks it; new theory isabelle/Berneri_Ramified.thy (standalone, imports only HOL-Library.FSet). Bears on the open item R4 (ranked proposition type) of the 2026-12-02 reconstruction audit.
+      - Bibliography - berneri2026 and ditter2026 added (both read in full 2026-12-21, supplied by the reviewer after the weekly literature scan of 2026-12-16).
   - version: 0.9.23-draft
     date: 2026-12-19
     changes:
@@ -5157,10 +5164,60 @@ findings:
       excludes the mixed profile. Her Conjunction Elimination (p. 2826) is the proposed CONJ.ELIM
       (see consequence).
 
+  - id: F28
+    date: 2026-12-21
+    status: checked; pending review (0.9.24-draft)
+    claim: >-
+      (a) Fritz's predicative variant (fritz2022 p. 315) needs exactly one instance of
+      (⋀≺), one of (⋀T) and the one plural comprehension instance "∀p(p ε rr ↔ p ∧ p ⊀ p)",
+      which "involves no quantifiers or free variables of any kind" (p. 315); no
+      irreflexivity, comprehension schema or negation. (b) In a ramified model - orders as in
+      berneri2026 sect. 4 (CompR, p. 7; application clause 1, p. 7), a conjunction of a
+      plurality drawn from order-≤n propositions having order n + 1 - (⋀≺) for every plurality
+      of truths, (⋀T), injectivity of ⋀ (Structure), irreflexive immediate partial ground and
+      full plural comprehension at every order hold together with a falsehood and a grounding
+      fact; Fritz's instance holds at every order, and Fritz's argument run on it proves that
+      the conjunction of the order-n instance is not of order n, not a contradiction.
+    proof: >-
+      isabelle/Berneri_Ramified.thy - (a) p315_minimal; (b) conj_imm, conj_T, structure_inj,
+      irreflexive, comp_ramified (via finite_V), nontrivial, fritz_instance_ramified,
+      conj_rr_true, conj_rr_order; no_unramified_plurality (the unramified instance has no
+      plurality in the model, by p315_minimal).
+    consequence: >-
+      Fritz cites Uzquiano 2019, the source of the revenge argument that berneri2026 answers;
+      immediate partial ground plays the role of Berneri's decomposition δ (p. 5). Berneri's
+      Extended VCP (p. 6), with presupposition read as strict partial ground - an option he
+      offers and leaves open (p. 5) - classifies Fritz's instance as impredicative, since ⋀rr
+      presupposes rr and rr's condition ranges over ⋀rr. READINGS - Berneri orders properties
+      of propositions; Fritz uses pluralities, here given the order CompR gives a property
+      defined from order-n material; the order of ⋀rr is taken from Berneri's application
+      clause. LIMITS - (1) each order of the model is finite (two atoms, finite conjunction),
+      so the model does not separate ramification from a finiteness restriction on
+      pluralities; a model with infinitely many atoms and infinitary conjunction at each order
+      (a type of size beth-omega, e.g. AFP ZFC_in_HOL) would. (2) One connective; not a model
+      of any registry package, the registry's proposition type being unranked (open item R4,
+      docs/audit-reconstructions-2026-12-02.md). (3) INFERENCE, not checked - the registry's
+      C2 and C3d could block Fritz's p. 315 witness only because the formula layer fm has no
+      ground constructor; with one, the witness would be at quantifier level 0. Whether
+      P.FRITZ.CANTOR or the p. 315 argument is consistent at C3d remains open (C3s readings).
+      NOVELTY - not claimed. berneri2026 does not cite fritz2022 (it cites Fritz only for The
+      Foundations of Modality, fn. 8) and does not discuss ground beyond the presupposition
+      reading (pp. 5, 8); fritz2022 p. 315 does not discuss ramification. Not read - Uzquiano
+      2022 "Ramified Structure" (Phil. Stud. 180: 1651-1674), Walsh 2016; either may treat
+      the ground case.
+
 # ---------------------------------------------------------------------------
 # Bibliography and access status
 # ---------------------------------------------------------------------------
 bibliography:
+  berneri2026:
+    cite: "Berneri, J. (2026). Revenge Russell-Myhill and the Ramified Hierarchy. Theoria, e70119. doi:10.1111/theo.70119"
+    read: 'published version (open access, CC BY-NC-ND), full text, 2026-12-21 (sources/Berneri-2026-Revenge-Russell-Myhill-ramified-hierarchy-Theoria.pdf, supplied by the reviewer)'
+    relevance: 'F28 - Extended VCP (p. 6), ramified comprehension CompR and application clause (p. 7), presupposition read as strict partial ground (p. 5), irreflexivity of presupposition from strict partial ground (p. 8), ramified model (Appendix A, pp. 10-11)'
+  ditter2026:
+    cite: "Ditter, A. (2026). Essence and Grain. Philosophers' Imprint 26(32). doi:10.3998/phimp.8528"
+    read: 'published version (open access), full text, 2026-12-21 (sources/Ditter-2026-Essence-and-grain-PhilImprint.pdf, supplied by the reviewer)'
+    relevance: 'peripheral - logic of essence HE without ground; propositions are pairs of an existence set and an intension (pp. 8-9), too coarse for (⋀≺); consistency by a two-world model (p. 11); cites fritz2022 for Russell-Myhill pressure on ground (p. 2)'
   korbmacher2015:
     cite: "Korbmacher, J. (2015). Yet another puzzle of ground. Kriterion 29(2): 1-10."
     read: 'talk slides (SOPhiA, 4 Sept 2015) read 2026-11-27; the paper itself supplied by the reviewer 2026-11-27 and read in full (sources/Korbmacher-2015-Yet-another-puzzle-of-ground-Kriterion-PAPER.pdf; journal pages). Locators "slide n" refer to the slides, "p. n" to the paper'
