@@ -1144,3 +1144,18 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; check_no_sorry; generated docs regenerated; models re-verified
   unchanged; the Isabelle build runs in CI (no theory file changed).
 - Human review: pending.
+
+## 2026-12-21 - Finding F28: ramified block of Fritz's predicative argument (registry 0.9.24-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the weekly literature scan set up 2026-12-16 listed Berneri 2026 (Theoria) as a
+  candidate; the reviewer supplied the PDFs of Berneri 2026 and Ditter 2026 and asked to
+  "process and machine check", then asked whether to merge.
+- What the model did: read both papers in full and Fritz 2022 p. 315 from the page image;
+  wrote isabelle/Berneri_Ramified.thy (a minimal form of Fritz's p. 315 argument and a
+  ramified model in which it yields an order fact instead of a contradiction); recorded
+  finding F28 with its readings and limits; added berneri2026 and ditter2026 to the
+  bibliography; regenerated the docs. No adopted entry, target or verdict changed.
+- Checks: theory builds in Isabelle2026 (standalone session, about 7 s); check_no_sorry;
+  registry parses; generated docs regenerated; full build runs in CI.
+- Human review: pending.
