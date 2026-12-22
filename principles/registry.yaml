@@ -72,11 +72,13 @@
 # reviewer's acceptance of four leans on F27, and of the reading "identity" - see the decision).
 # Version 0.9.24-draft changes no adopted entry, target or verdict: it adds finding F28
 # (a ramified block of Fritz's predicative argument, after Berneri 2026; isabelle/Berneri_Ramified.thy).
+# Version 0.9.25-draft changes no statement, target or verdict: it records decision D25 (a flagged
+# reading of how EMPTY.SOME encodes zero-ground, and lo_rp_skiles2025 as a source for EMPTY.NONE).
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.9.24-draft
+registry_version: 0.9.25-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -632,7 +634,43 @@ decisions:
       - >-
         zanetti2021's journal pagination is still not checked (bibliography); the footnote
         in (3) needs it.
+  - id: D25
+    date: 2026-12-22
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-22 - "yes, add it" - answering the model's
+      recommendation of 2026-12-21, after the weekly literature scan, to record how the
+      registry encodes zero-ground and to add lo_rp_skiles2025.
+    implemented_in: 0.9.25-draft
+    question: >-
+      whether to record that EMPTY.SOME encodes zero-ground as ground by the empty set, the
+      reading lo_rp_skiles2025 reject (pp. 8-9), and to add that paper as a source
+    decision: >-
+      Yes. EMPTY.SOME gains a FLAGGED reading "how zero-ground is encoded" (chosen - G {} p);
+      EMPTY.NONE gains lo_rp_skiles2025 as a source; lo_rp_skiles2025 and elgin_nonground are
+      added to the bibliography.
+    checks: None; no statement, theorem, target or verdict changed.
+    choices_made_in_applying_it:
+      - >-
+        lo_rp_skiles2025 is listed under EMPTY.NONE as a philosophical defence (check -
+        manuscript, since the text read is the author version), with quote null; its
+        arguments are conceptual and propose no formal principle.
+      - >-
+        The three consequences in the new reading are the model's inferences from the
+        definitions, marked as such and not separately checked in Isabelle.
+      - >-
+        elgin_nonground is added because the reading cites its p. 16. Its checks
+        (notes/weekly-scan/checks/Elgin_Nonground.thy) stay outside the repository; no
+        family for propositions about ground was opened (the reviewer has not decided that).
+      - >-
+        Before this decision the registry's signature note said only that grounds "may be
+        empty or infinite unless EMPTY or FIN says otherwise", and EMPTY.SOME's one reading
+        was which truths are zero-grounded; neither recorded the encoding as a reading.
 changelog:
+  - version: 0.9.25-draft
+    date: 2026-12-22
+    changes:
+      - No statement, target, theorem or verdict changed. Decision D25 recorded. EMPTY.SOME - new FLAGGED reading "how zero-ground is encoded" (ground by the empty set, the empty-plurality reading that lo_rp_skiles2025 pp. 8-9 reject). EMPTY.NONE - lo_rp_skiles2025 added as a source.
+      - Bibliography - lo_rp_skiles2025 and elgin_nonground added (both read in full 2026-12-21, supplied by the reviewer after the weekly literature scan of 2026-12-21).
   - version: 0.9.24-draft
     date: 2026-12-21
     changes:
@@ -2368,6 +2406,11 @@ families:
             check: manuscript
             quote: null
             note: '"If Γ Λ φ, then Γ ≠ ∅" (the ≠ sign is garbled in extraction).'
+          - work: lo_rp_skiles2025
+            locator: sects. 2-4, pp. 4-10 (author version, own pagination)
+            check: manuscript
+            quote: null
+            note: 'A philosophical defence, not a formal principle (D25). Zero-grounding is unintelligible - there is no distinction between being grounded in no truths and in zero truths (p. 4), and ground transfers truth, so it must link relata (pp. 5-6). Against the empty-plurality reading, which is how the registry encodes EMPTY.SOME, see the reading there.'
         readings: []
       - id: EMPTY.SOME
         name: Some truth is zero-grounded
@@ -2389,6 +2432,23 @@ families:
             chosen: existence only
             alternatives: ['named zero-grounded truths (e.g. the empty conjunction, which the signature cannot express since inst f is never empty)']
             why: Fine names the empty conjunction as his example (fine2012a pp. 47-48, read). INFERENCE - by FACT, G {} p already entails T p.
+          - point: how zero-ground is encoded
+            chosen: ground by the empty set (G {} p)
+            alternatives: ['a non-relational predicate "is zero-grounded", or ground as variably polyadic with a zero-place case (lo_rp_skiles2025 p. 10 considers both and rejects them)', 'no encoding, keeping only EMPTY.NONE, if zero-grounding is unintelligible (lo_rp_skiles2025 sects. 2-3, pp. 4-6)']
+            why: >-
+              FLAGGED (D25). The primitive has a set on the left, so zero-ground is the case
+              Γ = {}. This is the empty-plurality reading of Fine's distinction, which
+              lo_rp_skiles2025 attribute to De Rizzo 2020, Kappes 2021b and Litland 2023 (p. 8)
+              and reject (p. 9): on it the zero-grounded truth "would turn out to be grounded in
+              something", the empty plurality. Consequences inside the registry (INFERENCE, from
+              the definitions in isabelle/Signature.thy, not separately checked) - (1) G {} p
+              implies that some Γ has G Γ p, so a zero-grounded truth is grounded in the sense of
+              G; (2) it has no partial ground, since PG x p needs x ∈ Γ, so a definition of
+              fundamentality by partial ground (korbmacher2018a's Fund; the PG clause of
+              FOUND.ATOM) counts it as ungrounded; (3) by TRANS.CUT with H p = {}, a truth fully
+              grounded in zero-grounded truths is zero-grounded itself (elgin_nonground p. 16
+              uses this step). No verdict depends on the choice, since EMPTY.SOME asserts only
+              that some truth is zero-grounded.
 
   # 15 -----------------------------------------------------------------------
   - id: FIN
@@ -5210,6 +5270,14 @@ findings:
 # Bibliography and access status
 # ---------------------------------------------------------------------------
 bibliography:
+  lo_rp_skiles2025:
+    cite: "Lo, T.-C., Rodriguez-Pereyra, G. and Skiles, A. Against zero-grounding. Philosophical Studies, online first 2025-12-13. doi:10.1007/s11098-025-02466-x"
+    read: 'author version headed "Forthcoming in Philosophical Studies" (22 pp., own pagination), full text, 2026-12-21 (sources/Lo-RodriguezPereyra-Skiles-2025-Against-zero-grounding-PhilStud-forthcoming.pdf, supplied by the reviewer); journal pagination not checked'
+    relevance: 'EMPTY.NONE (defence) and the encoding reading of EMPTY.SOME (D25) - first argument p. 4, second argument pp. 5-6, empty plurality as relatum pp. 8-9, non-relational and variably polyadic readings p. 10, elucidations rejected pp. 11-18; cites leech2026 (as Leech 2025, sect. 3) in fn. 10, p. 13'
+  elgin_nonground:
+    cite: "Elgin, S. Z. The Grounds of Nonground. Manuscript, revise and resubmit at the Australasian Journal of Philosophy (PhilArchive ELGTGO)"
+    read: 'R&R version (26 pp., own pagination), full text, 2026-12-21 (sources/Elgin-ms-Grounds-of-nonground-AJP-RR.pdf, supplied by the reviewer); its pages differ from the PhilArchive v1'
+    relevance: 'grounds of nonground (distinctness view, p. 6); contingency puzzles (pp. 7-10), totality-fact self-ground (pp. 11, 13-14), zero-grounded nongrounds of the fundamental (p. 13), mediate zero-ground by transitivity (p. 16), Cantor argument (pp. 19-22). Not encodable in v1 (modal; needs propositions about ground). Checks outside the repository - notes/weekly-scan/checks/Elgin_Nonground.thy in the project files, report notes/weekly-scan/reports/2026-12-21.md'
   berneri2026:
     cite: "Berneri, J. (2026). Revenge Russell-Myhill and the Ramified Hierarchy. Theoria, e70119. doi:10.1111/theo.70119"
     read: 'published version (open access, CC BY-NC-ND), full text, 2026-12-21 (sources/Berneri-2026-Revenge-Russell-Myhill-ramified-hierarchy-Theoria.pdf, supplied by the reviewer)'
