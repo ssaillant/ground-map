@@ -1159,3 +1159,18 @@ AI-use disclosure. One entry per working session.
 - Checks: theory builds in Isabelle2026 (standalone session, about 7 s); check_no_sorry;
   registry parses; generated docs regenerated; full build runs in CI.
 - Human review: pending.
+
+## 2026-12-22 - Decision D25: how EMPTY.SOME encodes zero-ground (registry 0.9.25-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: after the weekly literature scan of 2026-12-21 the reviewer supplied Lo,
+  Rodriguez-Pereyra and Skiles, "Against zero-grounding", and Elgin, "The Grounds of
+  Nonground"; the model read both in full and recommended recording the registry's encoding
+  of zero-ground as a flagged reading. The reviewer replied "yes, add it".
+- What the model did: recorded decision D25; added the reading "how zero-ground is encoded"
+  to EMPTY.SOME and lo_rp_skiles2025 as a source for EMPTY.NONE; added lo_rp_skiles2025 and
+  elgin_nonground to the bibliography; regenerated the docs. No statement, theorem, target or
+  verdict changed.
+- Checks: registry parses; check_no_sorry; models re-verified unchanged; generated docs and
+  TPTP problems regenerated; the Isabelle build runs in CI (no theory file changed).
+- Human review: pending.
