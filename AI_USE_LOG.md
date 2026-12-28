@@ -1174,3 +1174,21 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; check_no_sorry; models re-verified unchanged; generated docs and
   TPTP problems regenerated; the Isabelle build runs in CI (no theory file changed).
 - Human review: pending.
+
+## 2026-12-27 - Decision D26: proposed family ITER, propositions about ground (registry 0.10.0-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: after the weekly scan's follow-up of 2026-12-21 (Elgin, "The Grounds of Nonground")
+  the model put to the reviewer whether to start a family for propositions about ground,
+  recommending to wait; the reviewer replied "Yes. Let's start it".
+- What the model did: designed the family (constants grd and pgd over propositional
+  functions, plural partial ground as in Litland 2018, factive truth clauses, no formula
+  constructor yet) and flagged the design choices; wrote isabelle/Iterated_Ground.thy with five
+  entries and six checked targets (Litland 2018 Props. 2.1-2.3 and the SQ case; the SQ case
+  with GG+, the model's own derivation; Elgin's Cantor argument against structural
+  individuation); added the family to the registry's proposed section with decision D26;
+  marked the candidate P.LITLAND.GROUNDING.GROUND as encoded; regenerated the docs. No adopted
+  entry, target or verdict changed; the family is not in the search.
+- Checks: full Ground_Map_Checks build in Isabelle2026 (3 min 22 s); check_no_sorry; registry
+  parses; models re-verified unchanged; generated docs and TPTP problems regenerated.
+- Human review: pending.

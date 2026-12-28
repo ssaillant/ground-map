@@ -1,0 +1,288 @@
+theory Iterated_Ground
+  imports Principles
+begin
+
+text \<open>
+  Proposed family ITER (registry 0.10.0-draft, decision D26): propositions about ground.
+  Not adopted; not in scripts/driver.py.
+
+  Two new constants. grd f q is the proposition that the instances of f fully ground q;
+  pgd f q is the proposition that the instances of f partially ground q, partial ground
+  with many propositions on the left as in Litland 2018 (preprint p. 2 and fn. 2). As
+  everywhere in the signature, a plurality is presented by a propositional function
+  (its instances, inst f), never by a constant of type prp set => prp; so HOL's set
+  comprehension alone yields no Cantor argument, and which pluralities have ground
+  propositions is governed by COMP. The formula layer has no constructor for these
+  constants yet: the functions used below exist at C3s, not at C2 or C3d.
+
+  Validation: Litland 2018 Props. 2.1-2.3 (p. 4) and his SQ case (sect. 3, p. 5),
+  and Elgin's Cantor argument (The Grounds of Nonground, sect. 8, pp. 19-22) against
+  structural individuation of ground propositions. Nothing here is an axiom.
+\<close>
+
+consts
+  grd :: "pfun \<Rightarrow> prp \<Rightarrow> prp"
+  pgd :: "pfun \<Rightarrow> prp \<Rightarrow> prp"
+
+text \<open>Plural partial ground (Litland p. 2): \<Delta> \<prec> q iff some \<Gamma> has \<Gamma>, \<Delta> < q.\<close>
+definition PPG :: "prp set \<Rightarrow> prp \<Rightarrow> bool" where
+  "PPG \<Delta> q \<longleftrightarrow> (\<exists>\<Gamma>. G (\<Gamma> \<union> \<Delta>) q)"
+
+lemma PPG_PG: "PPG \<Delta> q \<Longrightarrow> p \<in> \<Delta> \<Longrightarrow> PG p q"
+  unfolding PPG_def PG_def by blast
+
+lemma G_PPG: "G \<Gamma> q \<Longrightarrow> PPG \<Gamma> q"
+  unfolding PPG_def by (rule exI[of _ "{}"]) simp
+
+lemma PG_PPG_single: "PPG {p} q \<longleftrightarrow> PG p q"
+  unfolding PPG_def PG_def
+proof
+  assume "\<exists>\<Gamma>. G (\<Gamma> \<union> {p}) q"
+  then obtain \<Gamma> where "G (\<Gamma> \<union> {p}) q" by blast
+  thus "\<exists>\<Gamma>. p \<in> \<Gamma> \<and> G \<Gamma> q" by blast
+next
+  assume "\<exists>\<Gamma>. p \<in> \<Gamma> \<and> G \<Gamma> q"
+  then obtain \<Gamma> where "p \<in> \<Gamma>" "G \<Gamma> q" by blast
+  hence "G (\<Gamma> \<union> {p}) q" by (simp add: insert_absorb)
+  thus "\<exists>\<Gamma>. G (\<Gamma> \<union> {p}) q" by blast
+qed
+
+section \<open>Entries\<close>
+
+text \<open>ITER.T - truth clauses (the family's core; factive, since G is).\<close>
+definition ITER_T :: bool where
+  "ITER_T \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longleftrightarrow> G (inst f) q) \<and> (\<forall>f q. T (pgd f q) \<longleftrightarrow> PPG (inst f) q)"
+
+text \<open>ITER.SS - Strong Subsumption, (\<Gamma>, \<Delta> < \<psi>) < (\<Delta> \<prec> \<psi>) (Litland Figure 1, p. 3).\<close>
+definition ITER_SS :: bool where
+  "ITER_SS \<longleftrightarrow> (\<forall>f g q. G (inst f) q \<and> inst g \<subseteq> inst f \<longrightarrow> G {grd f q} (pgd g q))"
+
+text \<open>ITER.GG - \<Gamma> < \<phi> / \<Gamma> \<prec> (\<Gamma> < \<phi>) (Litland Figure 1, p. 3; his fn. 6 names
+  Bennett 2011, deRosset 2013, Litland 2017, Dasgupta 2014, Rosen 2010).\<close>
+definition ITER_GG :: bool where
+  "ITER_GG \<longleftrightarrow> (\<forall>f q. G (inst f) q \<longrightarrow> PPG (inst f) (grd f q))"
+
+text \<open>ITER.GGP - GG+, \<Gamma> < \<phi> / \<Gamma>, \<phi> \<prec> (\<Gamma> < \<phi>) (Litland Figure 1; fn. 8 credits Raven 2009).\<close>
+definition ITER_GGP :: bool where
+  "ITER_GGP \<longleftrightarrow> (\<forall>f q. G (inst f) q \<longrightarrow> PPG (insert q (inst f)) (grd f q))"
+
+text \<open>ITER.STRUCT - ground propositions are individuated by their plurality and
+  their groundee (Elgin p. 19: "a different ... fact for every plurality").\<close>
+definition ITER_STRUCT :: bool where
+  "ITER_STRUCT \<longleftrightarrow> (\<forall>f g q r. (grd f q = grd g r \<longrightarrow> inst f = inst g \<and> q = r)
+                           \<and> (pgd f q = pgd g r \<longrightarrow> inst f = inst g \<and> q = r))"
+
+section \<open>Comprehension supplies every non-empty plurality\<close>
+
+lemma C3s_inst:
+  assumes "C3s" "X \<noteq> {}" shows "\<exists>f. inst f = X"
+proof -
+  obtain x0 where x0: "x0 \<in> X" using assms(2) by blast
+  define h where "h = (\<lambda>p. if p \<in> X then p else x0)"
+  have rh: "range h = X" unfolding h_def using x0 by auto
+  obtain f where "app f = h" using assms(1) unfolding C3s_def by blast
+  hence "inst f = X" unfolding inst_def using rh by simp
+  thus ?thesis by blast
+qed
+
+lemma C3s_fun: "C3s \<Longrightarrow> \<exists>f. app f = h \<and> adm f"
+  unfolding C3s_def by blast
+
+lemma IRR_F_PG: "IRR_F \<Longrightarrow> \<not> PG c c"
+  unfolding IRR_F_def PG_def by blast
+
+section \<open>Litland 2018, Propositions 2.1-2.3 (preprint p. 4)\<close>
+
+text \<open>Prop. 2.1: with Strong Subsumption and GG, for no \<phi>, \<psi> do we have
+  (\<phi>, (\<phi> \<prec> \<psi>)) \<prec> \<psi>. Here \<phi> \<prec> \<psi> is pgd g \<psi> with inst g = {\<phi>}. Litland's
+  Transitivity, Subsumption and Non-circularity are TRANS.P, the definition of PG
+  from PPG, and IRR.F.\<close>
+
+theorem litland_prop21:
+  assumes "C3s" "ITER_SS" "ITER_GG" "TRANS_P" "IRR_F" and g: "inst g = {\<phi>}"
+  shows "\<not> PPG {\<phi>, pgd g \<psi>} \<psi>"
+proof
+  assume "PPG {\<phi>, pgd g \<psi>} \<psi>"
+  then obtain \<Gamma> where G0: "G (\<Gamma> \<union> {\<phi>, pgd g \<psi>}) \<psi>" unfolding PPG_def by blast
+  have ne: "\<Gamma> \<union> {\<phi>, pgd g \<psi>} \<noteq> {}" by simp
+  obtain f where f: "inst f = \<Gamma> \<union> {\<phi>, pgd g \<psi>}" using C3s_inst[OF assms(1) ne] by blast
+  have Gf: "G (inst f) \<psi>" using G0 f by simp
+  have sub: "inst g \<subseteq> inst f" using f g by auto
+  have "G {grd f \<psi>} (pgd g \<psi>)" using assms(2) Gf sub unfolding ITER_SS_def by blast
+  hence p1: "PG (grd f \<psi>) (pgd g \<psi>)" unfolding PG_def by blast
+  have "PPG (inst f) (grd f \<psi>)" using assms(3) Gf unfolding ITER_GG_def by blast
+  hence p2: "PG (pgd g \<psi>) (grd f \<psi>)" using PPG_PG f by blast
+  have "PG (pgd g \<psi>) (pgd g \<psi>)" using assms(4) p1 p2 unfolding TRANS_P_def by blast
+  thus False using IRR_F_PG[OF assms(5)] by blast
+qed
+
+text \<open>Prop. 2.2: with Strong Subsumption, GG and Amalgamation, for no \<phi>, \<psi> do
+  we have (\<phi> \<prec> \<psi>) \<prec> \<psi>. Amalgamation is used for two grounds only (AMALG.FIN).
+  Factivity of the partial-ground proposition comes from FACT and ITER.T.\<close>
+
+theorem litland_prop22:
+  assumes "C3s" "ITER_SS" "ITER_GG" "TRANS_P" "IRR_F" "AMALG_FIN" "FACT" "ITER_T"
+    and g: "inst g = {\<phi>}"
+  shows "\<not> PG (pgd g \<psi>) \<psi>"
+proof
+  assume "PG (pgd g \<psi>) \<psi>"
+  then obtain \<Gamma> where in\<Gamma>: "pgd g \<psi> \<in> \<Gamma>" and G1: "G \<Gamma> \<psi>" unfolding PG_def by blast
+  have "T (pgd g \<psi>)" using assms(7) G1 in\<Gamma> unfolding FACT_def by blast
+  hence "PPG {\<phi>} \<psi>" using assms(8) g unfolding ITER_T_def by simp
+  then obtain \<Delta> where G2: "G (\<Delta> \<union> {\<phi>}) \<psi>" unfolding PPG_def by blast
+  have G3: "G (\<Gamma> \<union> (\<Delta> \<union> {\<phi>})) \<psi>" using assms(6) G1 G2 unfolding AMALG_FIN_def by blast
+  have "\<Gamma> \<union> (\<Delta> \<union> {\<phi>}) = (\<Gamma> \<union> \<Delta>) \<union> {\<phi>, pgd g \<psi>}" using in\<Gamma> by auto
+  hence "PPG {\<phi>, pgd g \<psi>} \<psi>" using G3 unfolding PPG_def by metis
+  thus False using litland_prop21[OF assms(1-5) g] by blast
+qed
+
+text \<open>Prop. 2.3: with GG+ and Strong Subsumption, for no \<phi>, \<psi> do we have
+  (\<phi> \<prec> \<psi>) \<prec> \<psi>.\<close>
+
+theorem litland_prop23:
+  assumes "C3s" "ITER_SS" "ITER_GGP" "TRANS_P" "IRR_F" "FACT" "ITER_T"
+    and g: "inst g = {\<phi>}"
+  shows "\<not> PG (pgd g \<psi>) \<psi>"
+proof
+  assume pg: "PG (pgd g \<psi>) \<psi>"
+  then obtain \<Gamma>0 where in0: "pgd g \<psi> \<in> \<Gamma>0" and G0: "G \<Gamma>0 \<psi>" unfolding PG_def by blast
+  have "T (pgd g \<psi>)" using assms(6) G0 in0 unfolding FACT_def by blast
+  hence "PPG {\<phi>} \<psi>" using assms(7) g unfolding ITER_T_def by simp
+  then obtain \<Gamma> where G1: "G (\<Gamma> \<union> {\<phi>}) \<psi>" unfolding PPG_def by blast
+  have ne: "\<Gamma> \<union> {\<phi>} \<noteq> {}" by simp
+  obtain f where f: "inst f = \<Gamma> \<union> {\<phi>}" using C3s_inst[OF assms(1) ne] by blast
+  have Gf: "G (inst f) \<psi>" using G1 f by simp
+  have "PPG (insert \<psi> (inst f)) (grd f \<psi>)" using assms(3) Gf unfolding ITER_GGP_def by blast
+  hence p1: "PG \<psi> (grd f \<psi>)" using PPG_PG by blast
+  have "G {grd f \<psi>} (pgd g \<psi>)" using assms(2) Gf f g unfolding ITER_SS_def by auto
+  hence p2: "PG (grd f \<psi>) (pgd g \<psi>)" unfolding PG_def by blast
+  have "PG \<psi> (pgd g \<psi>)" using assms(4) p1 p2 unfolding TRANS_P_def by blast
+  hence "PG \<psi> \<psi>" using assms(4) pg unfolding TRANS_P_def by blast
+  thus False using IRR_F_PG[OF assms(5)] by blast
+qed
+
+section \<open>Litland 2018, sect. 3 (preprint p. 5): the case SQ\<close>
+
+text \<open>(SQ) = 0 = 0 \<or> \<exists>p(0 = 0 < p). Here a is any truth (Litland's 0 = 0), k a
+  function whose only instance is a, h the function p \<mapsto> grd k p, and SQ is
+  disj a (exq h). Litland's conclusion (0 = 0 < SQ) < SQ is litland_SQ. He uses
+  \<or>-grounding, the sentential \<exists>-grounding and transitivity of full ground
+  (DISJ.ONE, EX.FULL, TRANS.CUT here).\<close>
+
+theorem litland_SQ:
+  assumes "C3s" "FACT" "ITER_T" "DISJ_ONE" "EX_FULL" "TRANS_CUT"
+    and a: "T a" and k: "inst k = {a}" and h: "app h = (\<lambda>p. grd k p)" "adm h"
+  shows "G {grd k (disj a (exq h))} (disj a (exq h))"
+proof -
+  let ?SQ = "disj a (exq h)"
+  have G1: "G {a} ?SQ" using assms(4) a unfolding DISJ_ONE_def by blast
+  hence "T (grd k ?SQ)" using assms(3) k unfolding ITER_T_def by simp
+  hence "T (app h ?SQ)" using h by simp
+  hence G2: "G {app h ?SQ} (exq h)" using assms(5) h(2) unfolding EX_FULL_def by blast
+  hence G2': "G {grd k ?SQ} (exq h)" using h by simp
+  have "T (exq h)" using assms(2) G2 unfolding FACT_def by blast
+  hence G3: "G {exq h} ?SQ" using assms(4) unfolding DISJ_ONE_def by blast
+  have cut: "\<And>\<Gamma> \<Delta> H q. G \<Gamma> q \<Longrightarrow> \<Delta> \<subseteq> \<Gamma> \<Longrightarrow> (\<forall>p\<in>\<Delta>. G (H p) p)
+      \<Longrightarrow> G ((\<Gamma> - \<Delta>) \<union> (\<Union>p\<in>\<Delta>. H p)) q"
+    using assms(6) unfolding TRANS_CUT_def by blast
+  have "G (({exq h} - {exq h}) \<union> (\<Union>p\<in>{exq h}. (\<lambda>_. {grd k ?SQ}) p)) ?SQ"
+    using cut[OF G3, of "{exq h}" "\<lambda>_. {grd k ?SQ}"] G2' by simp
+  thus ?thesis by simp
+qed
+
+text \<open>With GG+ the SQ case is refuted (our derivation, not stated by Litland; his
+  pp. 6-7 say the cycles in sect. 3 arise only with Amalgamation or GG+): GG+ gives
+  SQ \<prec> (a < SQ), and litland_SQ gives (a < SQ) \<prec> SQ. CL.PROP supplies a truth.\<close>
+
+theorem SQ_GGP_refuted:
+  assumes "C3s" "FACT" "ITER_T" "DISJ_ONE" "EX_FULL" "TRANS_CUT" "ITER_GGP" "TRANS_P" "IRR_F" "CL_PROP"
+  shows False
+proof -
+  obtain a where a: "T a"
+  proof (cases "T (atom 0)")
+    case True thus ?thesis using that by blast
+  next
+    case False
+    hence "T (neg (atom 0))" using assms(10) unfolding CL_PROP_def by blast
+    thus ?thesis using that by blast
+  qed
+  have ne: "{a} \<noteq> {}" by simp
+  obtain k where k: "inst k = {a}" using C3s_inst[OF assms(1) ne] by blast
+  obtain h where h: "app h = (\<lambda>p. grd k p)" "adm h" using C3s_fun[OF assms(1)] by blast
+  let ?SQ = "disj a (exq h)"
+  have L: "G {grd k ?SQ} ?SQ" by (rule litland_SQ[OF assms(1-6) a k h])
+  hence p1: "PG (grd k ?SQ) ?SQ" unfolding PG_def by blast
+  have "G {a} ?SQ" using assms(4) a unfolding DISJ_ONE_def by blast
+  hence "G (inst k) ?SQ" using k by simp
+  hence "PPG (insert ?SQ (inst k)) (grd k ?SQ)" using assms(7) unfolding ITER_GGP_def by blast
+  hence p2: "PG ?SQ (grd k ?SQ)" using PPG_PG by blast
+  have "PG ?SQ ?SQ" using assms(8) p1 p2 unfolding TRANS_P_def by blast
+  thus False using IRR_F_PG[OF assms(9)] by blast
+qed
+
+section \<open>Elgin, sect. 8: structural individuation of ground propositions\<close>
+
+text \<open>An injection from the non-empty sets of a type with two distinct elements into
+  the type is impossible (a variant of Cantor's theorem; the empty set is excluded
+  because inst f is never empty).\<close>
+
+lemma no_inj_nonempty:
+  fixes g :: "'a set \<Rightarrow> 'a" and a b :: 'a
+  assumes inj: "inj_on g {X. X \<noteq> {}}" and ab: "a \<noteq> b"
+  shows False
+proof (cases "\<exists>X. X \<noteq> {} \<and> g X \<notin> X")
+  case True
+  define D where "D = {x. \<exists>X. X \<noteq> {} \<and> x = g X \<and> g X \<notin> X}"
+  have Dne: "D \<noteq> {}" using True unfolding D_def by blast
+  show False
+  proof (cases "g D \<in> D")
+    case True
+    then obtain X where X: "X \<noteq> {}" "g D = g X" "g X \<notin> X" unfolding D_def by blast
+    have "D = X" using inj_onD[OF inj X(2)] Dne X(1) by simp
+    with X(3) True show False by simp
+  next
+    case False
+    hence "\<exists>X. X \<noteq> {} \<and> g D = g X \<and> g X \<notin> X" using Dne by blast
+    hence "g D \<in> D" unfolding D_def by simp
+    with False show False by simp
+  qed
+next
+  case False
+  hence mem: "\<And>X. X \<noteq> {} \<Longrightarrow> g X \<in> X" by blast
+  have ga: "g {a} = a" using mem[of "{a}"] by simp
+  have gb: "g {b} = b" using mem[of "{b}"] by simp
+  have "g {a, b} \<in> {a, b}" using mem[of "{a, b}"] by simp
+  hence "g {a, b} = g {a} \<or> g {a, b} = g {b}" using ga gb by auto
+  hence "{a, b} = {a} \<or> {a, b} = {b}" using inj_onD[OF inj] by blast
+  thus False using ab by (auto simp: doubleton_eq_iff)
+qed
+
+text \<open>Structural individuation of full-ground propositions, full comprehension and
+  classical negation are inconsistent: for a fixed groundee q, X \<mapsto> grd f_X q is
+  injective on the non-empty pluralities (Elgin p. 21; his ng is neg (grd f q), whose
+  individuation follows if neg is injective; here grd itself is used). No ground
+  principle and no truth clause for grd is used, as Elgin says of truths (pp. 21-22).\<close>
+
+theorem iter_struct_cantor:
+  assumes "C3s" "CL_PROP" "ITER_STRUCT"
+  shows False
+proof -
+  define pick where "pick X = (SOME f. inst f = X)" for X
+  have pick: "X \<noteq> {} \<Longrightarrow> inst (pick X) = X" for X
+  proof -
+    assume "X \<noteq> {}"
+    hence "\<exists>f. inst f = X" by (rule C3s_inst[OF assms(1)])
+    thus "inst (pick X) = X" unfolding pick_def by (rule someI_ex)
+  qed
+  define g where "g X = grd (pick X) (atom 0)" for X
+  have "inj_on g {X. X \<noteq> {}}"
+  proof (rule inj_onI)
+    fix X Y assume X: "X \<in> {X. X \<noteq> {}}" and Y: "Y \<in> {X. X \<noteq> {}}" and eq: "g X = g Y"
+    hence "inst (pick X) = inst (pick Y)" using assms(3) unfolding g_def ITER_STRUCT_def by blast
+    thus "X = Y" using pick X Y by simp
+  qed
+  moreover have "atom 0 \<noteq> neg (atom 0)" using assms(2) unfolding CL_PROP_def by metis
+  ultimately show False by (rule no_inj_nonempty)
+qed
+
+end
