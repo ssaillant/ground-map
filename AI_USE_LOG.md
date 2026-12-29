@@ -1199,7 +1199,10 @@ AI-use disclosure. One entry per working session.
 - Trigger: the reviewer answered the three design readings flagged in D26 - "Confirm 1 for
   now. 2 for later. Not sure what to do about 3".
 - What the model did: recorded D27 (pluralities through propositional functions confirmed for
-  now; formula constructor deferred; truth clauses open); split ITER.T into ITER.T.IN and
+  now; formula constructor deferred; truth clauses open). After the project coordinator
+  proposed satisfiers (sat f) in place of instances, the model checked the variant in a scratch
+  Isabelle session, put the choice to the reviewer, who chose "Switch to satisfiers in PR #41",
+  and restated the family and its targets with sat f (Props. 2.1-2.3 gain CL.PROP); split ITER.T into ITER.T.IN and
   ITER.T.OUT in isabelle/Iterated_Ground.thy and the registry (lemmas ITER_T_split,
   ITER_T_OUT_factive) and restated four targets with the half each uses; put the options for
   the truth clauses to the reviewer with source passages (Litland 2018 p. 2; Elgin pp. 11-12, 22).
