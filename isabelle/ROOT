@@ -36,3 +36,5 @@ session Ground_Map_Checks = HOL +
     Conj_Elim
     Berneri_Ramified
     Iterated_Ground
+    Bevan_Logical_Grounds
+    Bevan_Complement

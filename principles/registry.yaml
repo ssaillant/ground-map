@@ -82,11 +82,14 @@
 # ITER.T.OUT. No adopted entry, target or verdict changes.
 # Version 0.10.2-draft adds the optional proposed entry ITER.EXT (decision D28) and corrects two
 # errors in the ITER plurality reading. No adopted entry, target or verdict changes.
+# Version 0.11.0-draft adds the proposed family TF, truth-functional grounding with a complement,
+# after Bevan 2025 (decision D29; isabelle/Bevan_Complement.thy, isabelle/Bevan_Logical_Grounds.thy).
+# It changes no adopted entry, target or verdict, and TF is not in the search.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.10.2-draft
+registry_version: 0.11.0-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -755,7 +758,36 @@ decisions:
         ITER.EXT is cited to litland2018analysis p. 2 and elgin_nonground sect. 8 only as
         motivation (they speak of pluralities); neither states it.
       - Version 0.10.2-draft (a proposed entry added, no adopted change).
+  - id: D29
+    date: 2026-12-29
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-29 - "new primitive" - answering, in the project chat, the
+      choice put to him after the reading of bevan2025: add Bevan's rule as a proposed entry, at
+      the cost of one new primitive (recommended by the model), or record the paper in the
+      bibliography only.
+    implemented_in: 0.11.0-draft
+    question: whether to enter principle (15) of bevan2025, which needs a complement operation on propositions
+    decision: >-
+      Yes, as the proposed family TF, not adopted and not in the search, with one new constant,
+      cmp (the complement).
+    checks: isabelle/Bevan_Complement.thy - TF_FACT_half, TF_CONJ_BIN, TF_DISJ_BOTH, TF_DISJ_PART, TF_CUT_NEG_DN, TF_cmp_not_neg, TF_ID_DN_refuted, fine_universal_sp_TF, fine_universal_TF, fine_particular_props_TF; isabelle/Bevan_Logical_Grounds.thy - the puzzle and the model, outside the signature; no sorry.
+    choices_made_in_applying_it:
+      - >-
+        Design (FLAGGED readings of the family, for the reviewer to confirm) - joint full ground;
+        false compounds included; (15) stated for neg, conj and disj only.
+      - >-
+        A family of its own, because (15) rivals the DISJ and NEG rules and covers three operators
+        at once; it has no place in the strength order of either family.
+      - >-
+        Bevan's puzzle is recorded as the candidate P.BEVAN.2025, not encoded (involvement of
+        entities and relative fundamentality are not in the signature).
+      - Version 0.11.0-draft (a new family, even though only proposed).
 changelog:
+  - version: 0.11.0-draft
+    date: 2026-12-29
+    changes:
+      - No adopted entry, target or verdict changed. Decision D29 recorded. New proposed family TF (truth-functional grounding with a complement, after bevan2025) - constant cmp, entries CMP.T, CMP.INV and TF.GRD, and three checked targets (Fine's disjunction-based puzzles with TF.GRD in place of DISJ.PART) in the new theory isabelle/Bevan_Complement.thy. New standalone theory isabelle/Bevan_Logical_Grounds.thy (his puzzle and model). New candidate P.BEVAN.2025, not encoded. TF is not in scripts/driver.py.
+      - Bibliography - bevan2025 added (author's draft read in full 2026-12-29, supplied by the reviewer after the weekly literature scan of 2026-12-28).
   - version: 0.10.2-draft
     date: 2026-12-29
     changes:
@@ -3364,6 +3396,12 @@ puzzles:
       claim_in_source: 'read in full 2026-11-30. Existential grounding (Fα ≺ ∃xFx), Russell''s thesis (o exists has the form ∃x(x = o)) and Kant''s thesis (no fact involving o grounds that o exists) are inconsistent, given singular existence facts - (o = o) ≺ ∃x(x = o) (p. 3). Fine 2012 avoids it with a primitive existence predicate (n. 3, n. 11); n. 10 considers λx[x = x]o identical to o = o.'
       registry_mapping: 'not done; out of the v1 signature (first-order objects, existence facts, and "involves o"). Bears on F27 only through the existential rule, which F27 applies to propositional quantification.'
       status: received and read; not encoded (out of v1 signature)
+    - id: P.BEVAN.2025
+      source: 'bevan2025, author''s draft, pp. 1-3 (principles (1)-(6)), p. 4 (principle (8))'
+      claim_in_source: '(6) "is inconsistent with (1)-(4)" (p. 3), given that some truths are ungrounded and that every entity is involved in some falsehood (fn. 1). (1) "If p is an ungrounded truth and q is false, p is the only ground of p ∨ q." (2) "If q involves x then p ∨ q involves x." (3) "If p has no grounds, then p is absolutely fundamental." (4) "If everything that helps ground p is absolutely fundamental then q is more fundamental than p only if q is absolutely fundamental." (6) some entity is involved in no low-level truth (paraphrase; low-level is defined on p. 2). Bevan rejects (1), by his (15).'
+      registry_mapping: 'not done; out of the v1 signature (entities, "involves", relative fundamentality). (1) is an exclusivity claim about the grounds of a disjunction; the nearest registry clause is the one in IMM.FRITZ7 that only disjuncts immediately ground a disjunction. INFERENCE.'
+      checked: 'isabelle/Bevan_Logical_Grounds.thy, standalone, on its own signature - bevan_puzzle (the inconsistency), link_gives_6 (the argument for (6) from (8), p. 3), m0a, m0b, m2-m6, m8, m15, m1_fails (his model, pp. 12-15), repair_debt (OURS - if p and the complement of q are both ungrounded and are the only things that help ground p ∨ q, then (2)-(4) and (6) still require an entity all of whose falsehoods have grounded complements; the paper does not argue for this)'
+      status: read in full 2026-12-29; checked outside the signature; not encoded. His principle (15) is the proposed family TF.
     - id: P.KORBMACHER.2015
       source: 'korbmacher2015 slides 8-9 (SOPhiA 2015 slides; the Kriterion 29(2) paper itself not received)'
       claim_in_source: 'over PA with a ground predicate, factivity (left) plus disjunction grounding is inconsistent, via a diagonal sentence d with d iff not (d partially grounds d or d); likewise with double-negation grounding (slide 9).'
@@ -3908,6 +3946,111 @@ proposed:
         - 'Consistency. No model is certified for any package with ITER entries. By hand, not certified - the empty ground relation satisfies the hypotheses of litland_prop21, litland_prop22 and litland_prop23, so those theorems are not vacuous; but such a model is trivial (N0). Litland''s positive claim, that without Amalgamation and GG+ the applications of sect. 3 are cycle-free (pp. 6-7, Figure 2), is a consistency target for a model with ITER.T, ITER.SS and ITER.GG.'
         - 'Elgin''s non-modal self-ground results (universal formulation, fn. 15 p. 7; totality account, pp. 13-14) need neg (grd f q) under allq and, for the universal formulation, distinctness propositions; checked outside the repository in the abstract form (notes/weekly-scan/checks/Elgin_Nonground.thy in the project files), not yet restated over grd.'
         - 'Stage 2 - a formula constructor for grd and pgd (see the reading above).'
+    - id: TF
+      name: Truth-functional grounding with a complement (Bevan)
+      status: proposed 2026-12-29 (D29); NOT adopted; not in scripts/driver.py. Statements are definitions in isabelle/Bevan_Complement.thy over one new constant, cmp.
+      order: alternatives
+      signature_note: >-
+        One constant. cmp p is what bevan2025 calls the "compliment" of p, written p′ (p. 11). star p
+        abbreviates his (p)* - p if T p, otherwise cmp p. The formula layer has no constructor for
+        cmp, so C2 and C3d supply no propositional functions built with it.
+      readings:
+        - point: complement as a primitive
+          chosen: a new constant cmp, distinct from neg
+          alternatives: ['identify the complement of an untruth with its negation - refuted with TF.GRD, CL.PROP and IRR.F (TF_cmp_not_neg)']
+          why: >-
+            Chosen by the reviewer (D29). Bevan p. 12 - "If we had ¬p = p′ then it would follow that
+            ¬p grounds itself whenever p is false."
+        - point: joint or separate grounds
+          chosen: joint - G {star p, star q} (disj p q)
+          alternatives: ['each starred argument helps ground the compound (PG only)', 'each true disjunct is also a full ground on its own (add DISJ.ONE)']
+          why: >-
+            FLAGGED. (15) says that the compound "is grounded in (p1)∗...(pn)∗", listing the grounds
+            together, and in his model the list is a full strict ground (m15) while a true disjunct
+            alone is not in general (m_disj_one_fails). TF.GRD does not by itself deny DISJ.ONE;
+            whether the two are jointly consistent is not checked.
+        - point: false compounds
+          chosen: included - when the compound is false, its complement is grounded in the starred arguments
+          alternatives: ['the clauses for true compounds only']
+          why: >-
+            FLAGGED. (15) stars the compound as well as its arguments, and Bevan uses this clause for
+            ¬¬p, ¬(p ∨ q) and ¬(p ∧ q) (p. 11).
+        - point: which operators
+          chosen: neg, conj and disj, the truth-functional operators of the signature
+          alternatives: ['a schema over all truth functions, as (15) is stated']
+          why: >-
+            FLAGGED. (15) covers every "n-adic truth-functional operator", and its uniformity is part
+            of Bevan's case for it (pp. 5-7). The registry form keeps the instances the puzzles need
+            and loses that generality. For composed operators (15) holds in his model when every
+            argument place occurs in the composition (m15_composed) and fails when one is idle
+            (m15_idle_argument).
+      entries:
+        - id: CMP.T
+          rank: standalone
+          name: Truth clause for the complement
+          statement: |
+            T (cmp p) ⟷ ¬ T p
+          sources:
+            - work: bevan2025
+              locator: draft p. 11
+              check: manuscript
+              quote: "a compliment p′ is true if and only if the proposition of which it is the compliment p is false"
+          readings:
+            - point: what the targets use
+              chosen: none of the targets below assumes this entry
+              why: 'with FACT, TF.GRD already gives ¬ T p ⟶ T (cmp p) (TF_FACT_half)'
+        - id: CMP.INV
+          rank: standalone
+          name: The complement is an involution
+          statement: |
+            cmp (cmp p) = p
+          sources:
+            - work: bevan2025
+              locator: draft p. 11
+              check: manuscript
+              quote: "p′′ = p for all p"
+          readings: []
+        - id: TF.GRD
+          rank: standalone
+          name: Truth-functional compounds are grounded in all their starred arguments
+          statement: |
+            G {star p} (star (neg p))
+            G {star p, star q} (star (conj p q))
+            G {star p, star q} (star (disj p q))
+          sources:
+            - work: bevan2025
+              locator: draft p. 11, principle (15)
+              check: manuscript
+              quote: "Wherever o is an n-adic truth-functional operator and p1, ..., pn are propositions: (op1...pn)∗ is grounded in (p1)∗...(pn)∗."
+              note: 'the notation is explained on the same page - "If p is true then (p)∗ is just p itself. If p is false then (p)∗ instead denotes what I will call the compliment of p, written p′." Bevan derives it from his reading of a principle of Schnieder 2008, a reading he says Schnieder does not intend (p. 7). Schnieder 2008 was not read for this entry.'
+          readings:
+            - point: relation to the DISJ, CONJ and NEG families
+              chosen: 'recorded, with the checks in isabelle/Bevan_Complement.thy'
+              why: 'With CL.PROP it implies CONJ.BIN, DISJ.BOTH and DISJ.PART (TF_CONJ_BIN, TF_DISJ_BOTH, TF_DISJ_PART), and with TRANS.CUT also NEG.DN (TF_CUT_NEG_DN). It is a rival, not a restriction, of DISJ.ONE and NEG.DM - in his model both fail, NEG.DM even for partial ground (m_disj_one_fails, m_neg_dm_fails), though TF.GRD does not contradict either by itself.'
+            - point: 'FLAGGED - the grain of his model'
+              chosen: 'recorded as a limit of the consistency claim, not of the entry'
+              why: 'OURS. In the model Bevan gives (pp. 12-15), conj p q = disj p q whenever p and q have the same truth value (bevan_conj_is_disj), because a compound''s correspondent carries no trace of its operator. Bevan does not mention this. With a label for each operator the identity goes (labelled_distinct) and every theorem proved about the model still holds. The model has no quantifiers and no truth predicate.'
+      targets:
+        - id: P.FINE.UNIVERSAL.SP/TF
+          claim: 'the sentence-position variant of Fine''s universal argument survives with TF.GRD in place of DISJ.PART'
+          package: [W.EM, BETA.ID, CL.PROP, CL.QUANT, ALL.PART, TF.GRD, TRANS.P, IRR.F]
+          theorem: fine_universal_sp_TF
+          status: checked; refuted
+        - id: P.FINE.UNIVERSAL/TF
+          claim: 'the same for P.FINE.UNIVERSAL'
+          package: [W.TEM, BETA.ID, CL.PROP, CL.QUANT, FACT, ALL.PART, TF.GRD, TR.PART, TRANS.P, IRR.F]
+          theorem: fine_universal_TF
+          status: checked; refuted
+        - id: P.FINE.PARTICULAR.PROPS/TF
+          claim: 'the same for P.FINE.PARTICULAR.PROPS'
+          package: [W.TEM, BETA.ID, CL.PROP, CL.QUANT, FACT, EX.PART, TF.GRD, TR.PART, TRANS.P, IRR.F]
+          theorem: fine_particular_props_TF
+          status: checked; refuted
+          note: OUR derivations, all three by TF_DISJ_PART. Bevan does not discuss these puzzles. TF.GRD with ID.DN, CL.PROP, TRANS.P and IRR.F is also refuted (TF_ID_DN_refuted), as NEG.DN with ID.DN is.
+      open:
+        - 'Consistency. No registry model is certified for any package with TF.GRD, so no non-triviality level is claimed. The model in isabelle/Bevan_Logical_Grounds.thy is stated on its own signature; it satisfies the analogues of TF.GRD, CMP.T, CMP.INV, CL.PROP for disj, IRR.F, TRANS.P and AMALG.INF. Cut was not checked there.'
+        - 'Whether TF.GRD and DISJ.ONE have a joint model.'
+        - 'Literature. Antecedents of (15) were not searched for.'
 
 # ---------------------------------------------------------------------------
 # Findings that bear on the search (step 4)
@@ -5582,6 +5725,10 @@ bibliography:
     cite: "Elgin, S. Z. The Grounds of Nonground. Manuscript, revise and resubmit at the Australasian Journal of Philosophy (PhilArchive ELGTGO)"
     read: 'R&R version (26 pp., own pagination), full text, 2026-12-21 (sources/Elgin-ms-Grounds-of-nonground-AJP-RR.pdf, supplied by the reviewer); its pages differ from the PhilArchive v1'
     relevance: 'ITER.STRUCT and target P.ELGIN.CANTOR (sect. 8) in the proposed family ITER (D26). Grounds of nonground (distinctness view, p. 6); contingency puzzles (pp. 7-10), totality-fact self-ground (pp. 11, 13-14), zero-grounded nongrounds of the fundamental (p. 13), mediate zero-ground by transitivity (p. 16), Cantor argument (pp. 19-22). Not encodable in v1 (modal; needs propositions about ground). Checks outside the repository - notes/weekly-scan/checks/Elgin_Nonground.thy in the project files, report notes/weekly-scan/reports/2026-12-21.md'
+  bevan2025:
+    cite: "Bevan, M. (2025). Logical Grounds Reconsidered. Ratio, online first"
+    read: 'author''s draft (16 pp., own pagination, "a draft of a paper forthcoming in Ratio", PDF dated 2025-11-22), full text, 2026-12-29 (sources/Bevan-2025-Logical-Grounds-Reconsidered-Ratio-author-draft.pdf, supplied by the reviewer); the published version was not seen, so page numbers are the draft''s'
+    relevance: 'principle (15) (p. 11) is TF.GRD in the proposed family TF (D29); puzzle about disjunction and fundamentality (pp. 1-3), candidate P.BEVAN.2025; model (pp. 12-15), isabelle/Bevan_Logical_Grounds.thy'
   berneri2026:
     cite: "Berneri, J. (2026). Revenge Russell-Myhill and the Ramified Hierarchy. Theoria, e70119. doi:10.1111/theo.70119"
     read: 'published version (open access, CC BY-NC-ND), full text, 2026-12-21 (sources/Berneri-2026-Revenge-Russell-Myhill-ramified-hierarchy-Theoria.pdf, supplied by the reviewer)'
