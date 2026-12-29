@@ -77,11 +77,14 @@
 # Version 0.10.0-draft adds the proposed family ITER, propositions about ground (decision D26;
 # isabelle/Iterated_Ground.thy). It changes no adopted entry, target or verdict, and ITER is not in
 # the search.
+# Version 0.10.1-draft records decision D27 on the design of ITER (pluralities through propositional
+# functions confirmed for now; formula constructor deferred) and splits ITER.T into ITER.T.IN and
+# ITER.T.OUT. No adopted entry, target or verdict changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.10.0-draft
+registry_version: 0.10.1-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -693,7 +696,35 @@ decisions:
         modal puzzles are not encoded; they need distinctness propositions and worlds.
       - >-
         Version 0.10.0-draft (a new family, even though only proposed).
+  - id: D27
+    date: 2026-12-29
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-29 - "Confirm 1 for now. 2 for later. Not sure what to do
+      about 3" - answering the three design readings of ITER flagged in D26.
+    implemented_in: 0.10.1-draft
+    question: the three flagged design readings of the proposed family ITER
+    decision: >-
+      (1) Pluralities enter ground propositions through propositional functions - confirmed for
+      now. (2) A formula constructor for ground propositions - deferred to a later stage; the
+      targets stay at C3s. (3) Factive and exact truth clauses - left open; the reviewer is
+      undecided.
+    checks: isabelle/Iterated_Ground.thy - ITER_T_split, ITER_T_OUT_factive; litland_prop22, litland_prop23 restated with ITER_T_OUT, litland_SQ and SQ_GGP_refuted with ITER_T_IN; no sorry.
+    choices_made_in_applying_it:
+      - >-
+        To keep (3) open without blocking work, the model split ITER.T into ITER.T.IN and
+        ITER.T.OUT (the conjunction is ITER.T, lemma ITER_T_split) and restated each target with
+        the half it uses. This weakens the packages of four targets and changes no verdict. The
+        options for (3) were put to the reviewer the same day; the split is the model's
+        recommendation, not his decision.
+      - >-
+        "For now" in (1) is recorded in the reading; the empty plurality stays unexpressible
+        (no zero-ground propositions).
+      - Version 0.10.1-draft (proposed entries added, no adopted change).
 changelog:
+  - version: 0.10.1-draft
+    date: 2026-12-29
+    changes:
+      - No adopted entry, target or verdict changed. Decision D27 recorded - ITER pluralities through propositional functions confirmed for now, formula constructor deferred, truth clauses left open. ITER.T split into the proposed entries ITER.T.IN and ITER.T.OUT; targets P.LITLAND.2018.P22 and P23 now use ITER.T.OUT, P.LITLAND.2018.SQ and SQ.GGP use ITER.T.IN (isabelle/Iterated_Ground.thy - ITER_T_split, ITER_T_OUT_factive).
   - version: 0.10.0-draft
     date: 2026-12-27
     changes:
@@ -3653,7 +3684,7 @@ proposed:
           chosen: through a propositional function (its instances, inst f)
           alternatives: ['a constant of type prp set ⇒ prp ⇒ prp', 'singular ground propositions only (p grounds q)']
           why: >-
-            FLAGGED (D26). Keeps the signature note that no constant maps prp set to prp, so which
+            CONFIRMED for now by the reviewer (D27, 2026-12-29); flagged in D26. Keeps the signature note that no constant maps prp set to prp, so which
             pluralities have ground propositions is governed by COMP, as for bigconj; with a set
             argument, ITER.STRUCT alone would be refuted by HOL's own set comprehension. Cost - inst f
             is never empty, so zero-ground propositions such as ¬(∅ < q) (elgin_nonground p. 15)
@@ -3663,14 +3694,21 @@ proposed:
           chosen: none yet (stage 1)
           alternatives: ['add Grd and PGd to the datatype fm, with den, fv, subf, lvl and tfree clauses']
           why: >-
-            FLAGGED (D26). A constructor changes every primrec over fm and the theories that
+            DEFERRED by the reviewer to a later stage (D27, 2026-12-29); flagged in D26. A constructor changes every primrec over fm and the theories that
             reason by cases on it (vacW, C2, C3d, TS.TYPED, the search's formula machinery); it is
             left for a second stage. Until then the targets below need C3s, and the question whether
             fritz_p315_imm holds at C3d (an instance of comprehension that mentions ground) stays open.
         - point: truth clauses
-          chosen: factive and exact (ITER.T)
-          alternatives: ['a non-factive conception, under which ground propositions may hold between falsehoods (elgin_nonground pp. 11-12)']
-          why: The primitive is factive (design decision), so grd f q is true exactly when the ground obtains. Elgin's preferred non-factive conception is out of scope with the primitive.
+          chosen: factive and exact (ITER.T), split since 0.10.1-draft into ITER.T.IN and ITER.T.OUT so that each target states which half it uses
+          alternatives: ['ITER.T.IN alone - a ground proposition is true if its ground obtains, and may be true otherwise', 'a non-factive conception, under which ground propositions may hold between falsehoods (elgin_nonground pp. 11-12)']
+          why: >-
+            FLAGGED (D26; still open after D27 - the reviewer is undecided). The primitive is
+            factive (design decision), so grd f q is true exactly when the ground obtains. With FACT,
+            ITER.T.OUT is what makes ground propositions factive (ITER_T_OUT_factive). Props. 2.2
+            and 2.3 use only ITER.T.OUT (for pgd); the SQ case uses only ITER.T.IN (for grd). A
+            non-factive conception would need a second, non-factive ground relation beside G, which
+            reopens the design decision on the primitive; elgin_nonground p. 22 himself finds it odd
+            to understand the grounds of nongrounding non-factively and the rest of ground factively.
       entries:
         - id: ITER.T
           rank: core of the family
@@ -3684,6 +3722,31 @@ proposed:
               check: manuscript
               quote: "If Γ is some collection of sentences and φ is a sentence, then Γ < φ and Γ ≺ φ are sentences."
               note: Litland's operators are sentential; the truth clauses are the registry's way of making the sentences propositions with the truth conditions he gives (factivity, p. 2).
+          readings: []
+        - id: ITER.T.IN
+          rank: weaker than ITER.T (half of it)
+          name: Truth introduction for ground propositions
+          statement: |
+            G (inst f) q ⟶ T (grd f q)
+            PPG (inst f) q ⟶ T (pgd f q)
+          sources:
+            - work: litland2018analysis
+              locator: p. 2
+              check: manuscript
+              note: as for ITER.T; Litland states the truth conditions only as a whole. Split by the registry (0.10.1-draft) to show which targets use which half.
+          readings: []
+        - id: ITER.T.OUT
+          rank: weaker than ITER.T (half of it)
+          name: Truth elimination for ground propositions (with FACT, factivity)
+          statement: |
+            T (grd f q) ⟶ G (inst f) q
+            T (pgd f q) ⟶ PPG (inst f) q
+          sources:
+            - work: litland2018analysis
+              locator: p. 2
+              check: manuscript
+              quote: "Throughout we assume that ground is factive in the sense that if Γ < φ then each γ ∈ Γ as well as φ is the case."
+              note: with FACT, ITER.T.OUT gives this factivity for true ground propositions (ITER_T_OUT_factive). Split by the registry (0.10.1-draft).
           readings: []
         - id: ITER.SS
           rank: standalone
@@ -3746,24 +3809,24 @@ proposed:
           note: 'Litland''s Transitivity(≺/≺), Subsumption and Non-circularity are TRANS.P, PPG_PG and IRR.F; φ ≺ ψ is pgd g ψ with inst g = {φ}.'
         - id: P.LITLAND.2018.P22
           claim: 'Prop. 2.2 (p. 4) - with Strong Subsumption, GG and Amalgamation, for no φ, ψ do we have (φ ≺ ψ) ≺ ψ'
-          package: [FACT, C3s, ITER.T, ITER.SS, ITER.GG, AMALG.FIN, TRANS.P, IRR.F]
+          package: [FACT, C3s, ITER.T.OUT, ITER.SS, ITER.GG, AMALG.FIN, TRANS.P, IRR.F]
           theorem: litland_prop22
           status: checked
-          note: Amalgamation is used for two grounds only, so AMALG.FIN (binary) suffices; Litland's is infinitary. Factivity of φ ≺ ψ comes from FACT and ITER.T.
+          note: Amalgamation is used for two grounds only, so AMALG.FIN (binary) suffices; Litland's is infinitary. Factivity of φ ≺ ψ comes from FACT and ITER.T.OUT.
         - id: P.LITLAND.2018.P23
           claim: 'Prop. 2.3 (p. 4) - with GG+ and Strong Subsumption, for no φ, ψ do we have (φ ≺ ψ) ≺ ψ'
-          package: [FACT, C3s, ITER.T, ITER.SS, ITER.GGP, TRANS.P, IRR.F]
+          package: [FACT, C3s, ITER.T.OUT, ITER.SS, ITER.GGP, TRANS.P, IRR.F]
           theorem: litland_prop23
           status: checked
         - id: P.LITLAND.2018.SQ
           claim: 'sect. 3 (p. 5) - for (SQ) 0 = 0 ∨ ∃p(0 = 0 < p), (0 = 0 < SQ) < SQ, by ∨-grounding, sentential ∃-grounding and transitivity of full ground'
-          package: [FACT, C3s, ITER.T, DISJ.ONE, EX.FULL, TRANS.CUT]
+          package: [FACT, C3s, ITER.T.IN, DISJ.ONE, EX.FULL, TRANS.CUT]
           theorem: litland_SQ
           status: checked
           note: 'a is any truth (Litland''s 0 = 0), k has the single instance a, h is p ↦ grd k p, SQ is disj a (exq h). A positive derivation, not a refutation.'
         - id: P.LITLAND.2018.SQ.GGP
           claim: 'with GG+ the SQ case gives a cycle - SQ ≺ (a < SQ) ≺ SQ'
-          package: [FACT, C3s, CL.PROP, ITER.T, DISJ.ONE, EX.FULL, TRANS.CUT, ITER.GGP, TRANS.P, IRR.F]
+          package: [FACT, C3s, CL.PROP, ITER.T.IN, DISJ.ONE, EX.FULL, TRANS.CUT, ITER.GGP, TRANS.P, IRR.F]
           theorem: SQ_GGP_refuted
           status: checked; refuted
           note: OUR derivation. Litland states only that the cycles of sect. 3 arise with Amalgamation or GG+ (pp. 6-7) and derives the self-referential case from Props. 2.2-2.3; he does not draw this consequence for SQ. Whether the SQ case is refuted with Amalgamation and GG in place of GG+ is not checked.

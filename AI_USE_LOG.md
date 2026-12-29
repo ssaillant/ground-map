@@ -1192,3 +1192,18 @@ AI-use disclosure. One entry per working session.
 - Checks: full Ground_Map_Checks build in Isabelle2026 (3 min 22 s); check_no_sorry; registry
   parses; models re-verified unchanged; generated docs and TPTP problems regenerated.
 - Human review: pending.
+
+## 2026-12-29 - Decision D27: design of the proposed family ITER (registry 0.10.1-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the reviewer answered the three design readings flagged in D26 - "Confirm 1 for
+  now. 2 for later. Not sure what to do about 3".
+- What the model did: recorded D27 (pluralities through propositional functions confirmed for
+  now; formula constructor deferred; truth clauses open); split ITER.T into ITER.T.IN and
+  ITER.T.OUT in isabelle/Iterated_Ground.thy and the registry (lemmas ITER_T_split,
+  ITER_T_OUT_factive) and restated four targets with the half each uses; put the options for
+  the truth clauses to the reviewer with source passages (Litland 2018 p. 2; Elgin pp. 11-12, 22).
+  The split is the model's recommendation, not the reviewer's decision.
+- Checks: Iterated_Ground built in Isabelle2026; check_no_sorry; registry parses; generated docs
+  and TPTP problems regenerated.
+- Human review: pending.

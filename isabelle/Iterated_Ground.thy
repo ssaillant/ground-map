@@ -53,6 +53,25 @@ text \<open>ITER.T - truth clauses (the family's core; factive, since G is).\<cl
 definition ITER_T :: bool where
   "ITER_T \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longleftrightarrow> G (inst f) q) \<and> (\<forall>f q. T (pgd f q) \<longleftrightarrow> PPG (inst f) q)"
 
+text \<open>ITER.T.IN and ITER.T.OUT - the two halves of ITER.T (D27). IN: a ground
+  proposition is true if its ground obtains. OUT: it is true only if its ground obtains;
+  with FACT, OUT is what makes ground propositions factive (their truth implies the truth
+  of the grounds and of the groundee). IN alone leaves open that a ground proposition is
+  true although its ground does not obtain.\<close>
+definition ITER_T_IN :: bool where
+  "ITER_T_IN \<longleftrightarrow> (\<forall>f q. G (inst f) q \<longrightarrow> T (grd f q)) \<and> (\<forall>f q. PPG (inst f) q \<longrightarrow> T (pgd f q))"
+
+definition ITER_T_OUT :: bool where
+  "ITER_T_OUT \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longrightarrow> G (inst f) q) \<and> (\<forall>f q. T (pgd f q) \<longrightarrow> PPG (inst f) q)"
+
+lemma ITER_T_split: "ITER_T \<longleftrightarrow> ITER_T_IN \<and> ITER_T_OUT"
+  unfolding ITER_T_def ITER_T_IN_def ITER_T_OUT_def by blast
+
+lemma ITER_T_OUT_factive:
+  assumes "FACT" "ITER_T_OUT" "T (grd f q)"
+  shows "T q \<and> (\<forall>p\<in>inst f. T p)"
+  using assms unfolding FACT_def ITER_T_OUT_def by blast
+
 text \<open>ITER.SS - Strong Subsumption, (\<Gamma>, \<Delta> < \<psi>) < (\<Delta> \<prec> \<psi>) (Litland Figure 1, p. 3).\<close>
 definition ITER_SS :: bool where
   "ITER_SS \<longleftrightarrow> (\<forall>f g q. G (inst f) q \<and> inst g \<subseteq> inst f \<longrightarrow> G {grd f q} (pgd g q))"
@@ -118,17 +137,17 @@ qed
 
 text \<open>Prop. 2.2: with Strong Subsumption, GG and Amalgamation, for no \<phi>, \<psi> do
   we have (\<phi> \<prec> \<psi>) \<prec> \<psi>. Amalgamation is used for two grounds only (AMALG.FIN).
-  Factivity of the partial-ground proposition comes from FACT and ITER.T.\<close>
+  Factivity of the partial-ground proposition comes from FACT and ITER.T.OUT (only that half of ITER.T is used; D27).\<close>
 
 theorem litland_prop22:
-  assumes "C3s" "ITER_SS" "ITER_GG" "TRANS_P" "IRR_F" "AMALG_FIN" "FACT" "ITER_T"
+  assumes "C3s" "ITER_SS" "ITER_GG" "TRANS_P" "IRR_F" "AMALG_FIN" "FACT" "ITER_T_OUT"
     and g: "inst g = {\<phi>}"
   shows "\<not> PG (pgd g \<psi>) \<psi>"
 proof
   assume "PG (pgd g \<psi>) \<psi>"
   then obtain \<Gamma> where in\<Gamma>: "pgd g \<psi> \<in> \<Gamma>" and G1: "G \<Gamma> \<psi>" unfolding PG_def by blast
   have "T (pgd g \<psi>)" using assms(7) G1 in\<Gamma> unfolding FACT_def by blast
-  hence "PPG {\<phi>} \<psi>" using assms(8) g unfolding ITER_T_def by simp
+  hence "PPG {\<phi>} \<psi>" using assms(8) g unfolding ITER_T_OUT_def by metis
   then obtain \<Delta> where G2: "G (\<Delta> \<union> {\<phi>}) \<psi>" unfolding PPG_def by blast
   have G3: "G (\<Gamma> \<union> (\<Delta> \<union> {\<phi>})) \<psi>" using assms(6) G1 G2 unfolding AMALG_FIN_def by blast
   have "\<Gamma> \<union> (\<Delta> \<union> {\<phi>}) = (\<Gamma> \<union> \<Delta>) \<union> {\<phi>, pgd g \<psi>}" using in\<Gamma> by auto
@@ -140,14 +159,14 @@ text \<open>Prop. 2.3: with GG+ and Strong Subsumption, for no \<phi>, \<psi> do
   (\<phi> \<prec> \<psi>) \<prec> \<psi>.\<close>
 
 theorem litland_prop23:
-  assumes "C3s" "ITER_SS" "ITER_GGP" "TRANS_P" "IRR_F" "FACT" "ITER_T"
+  assumes "C3s" "ITER_SS" "ITER_GGP" "TRANS_P" "IRR_F" "FACT" "ITER_T_OUT"
     and g: "inst g = {\<phi>}"
   shows "\<not> PG (pgd g \<psi>) \<psi>"
 proof
   assume pg: "PG (pgd g \<psi>) \<psi>"
   then obtain \<Gamma>0 where in0: "pgd g \<psi> \<in> \<Gamma>0" and G0: "G \<Gamma>0 \<psi>" unfolding PG_def by blast
   have "T (pgd g \<psi>)" using assms(6) G0 in0 unfolding FACT_def by blast
-  hence "PPG {\<phi>} \<psi>" using assms(7) g unfolding ITER_T_def by simp
+  hence "PPG {\<phi>} \<psi>" using assms(7) g unfolding ITER_T_OUT_def by metis
   then obtain \<Gamma> where G1: "G (\<Gamma> \<union> {\<phi>}) \<psi>" unfolding PPG_def by blast
   have ne: "\<Gamma> \<union> {\<phi>} \<noteq> {}" by simp
   obtain f where f: "inst f = \<Gamma> \<union> {\<phi>}" using C3s_inst[OF assms(1) ne] by blast
@@ -170,13 +189,13 @@ text \<open>(SQ) = 0 = 0 \<or> \<exists>p(0 = 0 < p). Here a is any truth (Litla
   (DISJ.ONE, EX.FULL, TRANS.CUT here).\<close>
 
 theorem litland_SQ:
-  assumes "C3s" "FACT" "ITER_T" "DISJ_ONE" "EX_FULL" "TRANS_CUT"
+  assumes "C3s" "FACT" "ITER_T_IN" "DISJ_ONE" "EX_FULL" "TRANS_CUT"
     and a: "T a" and k: "inst k = {a}" and h: "app h = (\<lambda>p. grd k p)" "adm h"
   shows "G {grd k (disj a (exq h))} (disj a (exq h))"
 proof -
   let ?SQ = "disj a (exq h)"
   have G1: "G {a} ?SQ" using assms(4) a unfolding DISJ_ONE_def by blast
-  hence "T (grd k ?SQ)" using assms(3) k unfolding ITER_T_def by simp
+  hence "T (grd k ?SQ)" using assms(3) k unfolding ITER_T_IN_def by simp
   hence "T (app h ?SQ)" using h by simp
   hence G2: "G {app h ?SQ} (exq h)" using assms(5) h(2) unfolding EX_FULL_def by blast
   hence G2': "G {grd k ?SQ} (exq h)" using h by simp
@@ -195,7 +214,7 @@ text \<open>With GG+ the SQ case is refuted (our derivation, not stated by Litla
   SQ \<prec> (a < SQ), and litland_SQ gives (a < SQ) \<prec> SQ. CL.PROP supplies a truth.\<close>
 
 theorem SQ_GGP_refuted:
-  assumes "C3s" "FACT" "ITER_T" "DISJ_ONE" "EX_FULL" "TRANS_CUT" "ITER_GGP" "TRANS_P" "IRR_F" "CL_PROP"
+  assumes "C3s" "FACT" "ITER_T_IN" "DISJ_ONE" "EX_FULL" "TRANS_CUT" "ITER_GGP" "TRANS_P" "IRR_F" "CL_PROP"
   shows False
 proof -
   obtain a where a: "T a"
