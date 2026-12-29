@@ -80,11 +80,13 @@
 # Version 0.10.1-draft records decision D27 on the design of ITER (pluralities as the satisfiers of
 # propositional functions; formula constructor deferred) and splits ITER.T into ITER.T.IN and
 # ITER.T.OUT. No adopted entry, target or verdict changes.
+# Version 0.10.2-draft adds the optional proposed entry ITER.EXT (decision D28) and corrects two
+# errors in the ITER plurality reading. No adopted entry, target or verdict changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.10.1-draft
+registry_version: 0.10.2-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -731,7 +733,33 @@ decisions:
         reading. The satisfier variant was first checked in a scratch session before the
         reviewer's choice.
       - Version 0.10.1-draft (proposed entries added, no adopted change).
+  - id: D28
+    date: 2026-12-29
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-29, as relayed by the project coordinator session: record
+      extensionality for ground propositions as an optional proposed entry, outside the family's
+      core and assumed only where named; and correct two errors in the plurality reading. The
+      reviewer's own words were not attached to the relay; his merge of this change confirms it.
+    implemented_in: 0.10.2-draft
+    question: whether ITER should have an extensionality entry, and with what status
+    decision: >-
+      Yes, as the optional proposed entry ITER.EXT - sat f = sat g ⟶ grd f q = grd g q, and the
+      same for pgd. Not part of the core; nothing assumes it unless it is named.
+    checks: isabelle/Iterated_Ground.thy - ITER_EXT, ITER_EXT_STRUCT; no target changed; no sorry.
+    choices_made_in_applying_it:
+      - >-
+        The two corrected errors were introduced by the model in 0.10.1-draft, when it replaced
+        inst by sat throughout the ITER section; the reading now says that D26 chose inst f, and
+        that the allq case needs g with sat g = inst f.
+      - >-
+        ITER.EXT is cited to litland2018analysis p. 2 and elgin_nonground sect. 8 only as
+        motivation (they speak of pluralities); neither states it.
+      - Version 0.10.2-draft (a proposed entry added, no adopted change).
 changelog:
+  - version: 0.10.2-draft
+    date: 2026-12-29
+    changes:
+      - No adopted entry, target or verdict changed. Decision D28 recorded. New optional proposed entry ITER.EXT (extensionality of ground propositions; isabelle/Iterated_Ground.thy - ITER_EXT, ITER_EXT_STRUCT), assumed by no target. Two errors in the ITER reading "how a plurality enters a ground proposition" corrected - D26 chose inst f (not sat f), and the allq case needs g with sat g = inst f (not sat f).
   - version: 0.10.1-draft
     date: 2026-12-29
     changes:
@@ -3695,7 +3723,7 @@ proposed:
           chosen: through a propositional function, as its satisfiers (sat f)
           alternatives: ['its instances (inst f) - the D26 reading, withdrawn in D27', 'a constant of type prp set ⇒ prp ⇒ prp', 'singular ground propositions only (p grounds q)']
           why: >-
-            Chosen by the reviewer (D27, 2026-12-29); flagged in D26, where sat f was chosen. A
+            Chosen by the reviewer (D27, 2026-12-29); flagged in D26, where inst f was chosen. A
             propositional function keeps the signature note that no constant maps prp set to prp,
             so which pluralities have ground propositions is governed by COMP; with a set argument,
             ITER.STRUCT alone would be refuted by HOL's own set comprehension. Satisfiers, not
@@ -3706,7 +3734,7 @@ proposed:
             hence one truth and one untruth (C3s_sat uses CL.PROP; Props. 2.1-2.3 gain it as a
             premise); which plurality grd f q presents depends on truth, which complicates a
             consistency model and a later modal stage; "the instances of f ground allq f" is not
-            directly a ground proposition (it needs g with sat g = sat f); with a formula
+            directly a ground proposition (it needs g with sat g = inst f); with a formula
             constructor, singletons need propositional identity. Singular propositions alone could
             not state GG, which has a plurality on the left of ≺ (litland2018analysis fn. 7).
         - point: formula constructor
@@ -3803,6 +3831,28 @@ proposed:
               quote: "Γ < φ / Γ, φ ≺ (Γ < φ)"
               note: fn. 8 credits Raven 2009 (dissertation) as the only proponent known to Litland. SECONDHAND for Raven.
           readings: []
+        - id: ITER.EXT
+          rank: standalone (optional; not in the core, assumed only where named)
+          name: Extensionality of ground propositions
+          statement: |
+            sat f = sat g ⟶ grd f q = grd g q ∧ pgd f q = pgd g q
+          sources:
+            - work: litland2018analysis
+              locator: p. 2
+              check: manuscript
+              note: Litland's Γ is "some collection of sentences", a plurality, not a way of presenting one; elgin_nonground likewise speaks of pluralities of facts (sect. 8). Neither states the principle; the entry makes the plurality, not the function, what a ground proposition is about.
+          readings:
+            - point: status in the family
+              chosen: optional proposed entry; no target uses it
+              alternatives: ['part of the core with ITER.T', 'omitted']
+              why: >-
+                The reviewer's choice (D28). ITER.STRUCT gives only the converse (same proposition,
+                so same plurality and groundee); with both, a ground proposition is determined by
+                exactly its plurality and groundee (ITER_EXT_STRUCT), and the Cantor argument
+                against ITER.STRUCT applies unchanged. Against making it core - sat f depends on
+                truth, so in a modal stage two functions with the same satisfiers at one world would
+                share a proposition whose truth clauses can come apart at another. INFERENCE, not
+                checked; v1 has one world.
         - id: ITER.STRUCT
           rank: standalone
           name: Ground propositions are individuated by plurality and groundee
