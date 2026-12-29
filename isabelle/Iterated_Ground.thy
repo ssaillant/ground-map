@@ -92,6 +92,19 @@ definition ITER_STRUCT :: bool where
   "ITER_STRUCT \<longleftrightarrow> (\<forall>f g q r. (grd f q = grd g r \<longrightarrow> sat f = sat g \<and> q = r)
                            \<and> (pgd f q = pgd g r \<longrightarrow> sat f = sat g \<and> q = r))"
 
+text \<open>ITER.EXT - extensionality: functions with the same satisfiers present the same
+  ground proposition (D28). Optional: not part of the family's core, and no target assumes
+  it. With ITER.STRUCT it makes a ground proposition a function of exactly its plurality and
+  groundee (ITER_EXT_STRUCT).\<close>
+definition ITER_EXT :: bool where
+  "ITER_EXT \<longleftrightarrow> (\<forall>f g q. sat f = sat g \<longrightarrow> grd f q = grd g q \<and> pgd f q = pgd g q)"
+
+lemma ITER_EXT_STRUCT:
+  assumes "ITER_EXT" "ITER_STRUCT"
+  shows "grd f q = grd g r \<longleftrightarrow> sat f = sat g \<and> q = r"
+    and "pgd f q = pgd g r \<longleftrightarrow> sat f = sat g \<and> q = r"
+  using assms unfolding ITER_EXT_def ITER_STRUCT_def by metis+
+
 section \<open>Comprehension supplies every non-empty plurality\<close>
 
 lemma CL_two: "CL_PROP \<Longrightarrow> \<exists>t u. T t \<and> \<not> T u"

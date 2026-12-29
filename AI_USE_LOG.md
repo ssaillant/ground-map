@@ -1211,3 +1211,17 @@ AI-use disclosure. One entry per working session.
 - Checks: Iterated_Ground built in Isabelle2026; check_no_sorry; registry parses; generated docs
   and TPTP problems regenerated.
 - Human review: pending.
+
+## 2026-12-29 - Decision D28: optional entry ITER.EXT (registry 0.10.2-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the project coordinator session relayed the reviewer's choice to record
+  extensionality for ground propositions as an optional proposed entry, and two corrections he
+  agreed to in the ITER plurality reading.
+- What the model did: added ITER.EXT (sat f = sat g gives the same grd and pgd propositions)
+  and the lemma ITER_EXT_STRUCT to isabelle/Iterated_Ground.thy; recorded the entry, D28 and
+  the changelog; corrected the two errors in the reading, which the model had introduced in
+  0.10.1-draft by replacing inst with sat throughout. No target assumes ITER.EXT.
+- Checks: Iterated_Ground built in Isabelle2026; check_no_sorry; registry parses; generated docs
+  and TPTP problems regenerated.
+- Human review: pending.
