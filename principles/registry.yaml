@@ -700,22 +700,24 @@ decisions:
     date: 2026-12-29
     decided_by: >-
       Said Saillant (reviewer), 2026-12-29 - "Confirm 1 for now. 2 for later. Not sure what to do
-      about 3" - answering the three design readings of ITER flagged in D26.
+      about 3" - answering the three design readings of ITER flagged in D26; and, on the
+      decision card put to him the same day for (3), "Keep the split, decide later".
     implemented_in: 0.10.1-draft
     question: the three flagged design readings of the proposed family ITER
     decision: >-
       (1) Pluralities enter ground propositions through propositional functions - confirmed for
       now. (2) A formula constructor for ground propositions - deferred to a later stage; the
-      targets stay at C3s. (3) Factive and exact truth clauses - left open; the reviewer is
-      undecided.
+      targets stay at C3s. (3) Factive and exact truth clauses - left open; ITER.T is kept
+      split into ITER.T.IN and ITER.T.OUT so that each target names the half it uses, and the
+      reading is to be decided later.
     checks: isabelle/Iterated_Ground.thy - ITER_T_split, ITER_T_OUT_factive; litland_prop22, litland_prop23 restated with ITER_T_OUT, litland_SQ and SQ_GGP_refuted with ITER_T_IN; no sorry.
     choices_made_in_applying_it:
       - >-
         To keep (3) open without blocking work, the model split ITER.T into ITER.T.IN and
         ITER.T.OUT (the conjunction is ITER.T, lemma ITER_T_split) and restated each target with
         the half it uses. This weakens the packages of four targets and changes no verdict. The
-        options for (3) were put to the reviewer the same day; the split is the model's
-        recommendation, not his decision.
+        model recommended the split; the reviewer chose it on the decision card (options were
+        keep the split, one exact clause, truth introduction only, a non-factive relation later).
       - >-
         "For now" in (1) is recorded in the reading; the empty plurality stays unexpressible
         (no zero-ground propositions).
@@ -3702,7 +3704,7 @@ proposed:
           chosen: factive and exact (ITER.T), split since 0.10.1-draft into ITER.T.IN and ITER.T.OUT so that each target states which half it uses
           alternatives: ['ITER.T.IN alone - a ground proposition is true if its ground obtains, and may be true otherwise', 'a non-factive conception, under which ground propositions may hold between falsehoods (elgin_nonground pp. 11-12)']
           why: >-
-            FLAGGED (D26; still open after D27 - the reviewer is undecided). The primitive is
+            FLAGGED (D26; still open after D27 - the reviewer chose to keep ITER.T split and decide later). The primitive is
             factive (design decision), so grd f q is true exactly when the ground obtains. With FACT,
             ITER.T.OUT is what makes ground propositions factive (ITER_T_OUT_factive). Props. 2.2
             and 2.3 use only ITER.T.OUT (for pgd); the SQ case uses only ITER.T.IN (for grd). A

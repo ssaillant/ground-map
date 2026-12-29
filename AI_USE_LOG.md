@@ -1203,7 +1203,8 @@ AI-use disclosure. One entry per working session.
   ITER.T.OUT in isabelle/Iterated_Ground.thy and the registry (lemmas ITER_T_split,
   ITER_T_OUT_factive) and restated four targets with the half each uses; put the options for
   the truth clauses to the reviewer with source passages (Litland 2018 p. 2; Elgin pp. 11-12, 22).
-  The split is the model's recommendation, not the reviewer's decision.
+  The split was the model's recommendation; the reviewer chose it on the decision card
+  ("Keep the split, decide later").
 - Checks: Iterated_Ground built in Isabelle2026; check_no_sorry; registry parses; generated docs
   and TPTP problems regenerated.
 - Human review: pending.
