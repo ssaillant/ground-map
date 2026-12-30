@@ -1245,3 +1245,23 @@ AI-use disclosure. One entry per working session.
 - Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
   re-verified; generated docs and TPTP problems regenerated.
 - Human review: pending.
+
+## 2026-12-30 - Two ITER targets corrected; first models with ITER entries (registry 0.11.1-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the project coordinator session relayed two requests, with the mathematics done by
+  hand and marked as unchecked: correct P.LITLAND.2018.SQ.GGP, whose package Krämer's puzzle
+  already refutes, and build an infinite model of the family with the SQ case. The candidate
+  model (truth value with a rank) and the repair came with the request. The reviewer's own words
+  were not attached to the relay, so no decision is recorded.
+- What the model did: checked each hand step in Isabelle, and found no error in them
+  (EX_FULL_C3s_refuted, SQ_GGP_refuted, iter_chain, MLI_package, MLP_package, MLP_not_EX);
+  replaced EX.FULL by the new proposed entry ITER.EX in the two SQ targets; wrote
+  isabelle/Iterated_Ground_Model.thy. Changed one thing in the candidate: as described, it makes
+  every truth zero-grounded, so the certified version requires non-empty grounds (EMPTY.NONE);
+  the results are proved for both versions. Added beyond the request: SQ_partial_AMALG_refuted
+  and the observation that Amalgamation does not refute SQ as Litland writes it. No adopted
+  entry, target or verdict changed; the family is not in the search.
+- Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
+  re-verified; generated docs and TPTP problems regenerated.
+- Human review: pending.
