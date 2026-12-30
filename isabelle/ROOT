@@ -37,5 +37,7 @@ session Ground_Map_Checks = HOL +
     Berneri_Ramified
     Iterated_Ground
     Iterated_Ground_Model
+    Iterated_Cycle
+    Iterated_Cycle_Models
     Bevan_Logical_Grounds
     Bevan_Complement
