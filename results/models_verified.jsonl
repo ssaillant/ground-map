@@ -478,6 +478,48 @@
 {"key": "ALL.INST,ALL.TOT,AMALG.INF,ASYM.ANTI,C3s,CL.QUANT,CONJ.GRAIN,CONJ.INF,DISJ.BOTH,DISJ.ONE,DISJ.WEAK,EMPTY.SOME,EX.FULL,EX.WEAK,FIN.FIN,ID.AC,ID.DN,IMM.CONJ,IRR.MEM,NEG.DM,NEG.DN,SK.QUANT,TR.FULL,TR.NEG,TRANS.CUT,TS.ID", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}}
 {"key": "ALL.INST,ALL.TOT,AMALG.INF,ASYM.ANTI,C3s,CL.QUANT,CONJ.BIN,CONJ.INF,DISJ.BOTH,DISJ.ONE,DISJ.WEAK,EMPTY.SOME,EX.FULL,EX.WEAK,FIN.FIN,ID.AC,ID.DN,IMM.CONJ,IRR.MEM,NEG.DM,NEG.DN,SK.QUANT,TR.FULL,TR.NEG,TRANS.CUT,TS.ID", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}}
 {"key": "ALL.INST,ALL.TOT,AMALG.INF,ASYM.ANTI,C3s,CL.QUANT,CONJ.BIN,CONJ.GRAIN,CONJ.INF,DISJ.BOTH,DISJ.ONE,DISJ.WEAK,EMPTY.SOME,EX.FULL,EX.WEAK,FIN.FIN,ID.AC,ID.DN,IMM.CONJ,IRR.MEM,NEG.DM,NEG.DN,SK.QUANT,TR.FULL,TR.NEG,TRANS.CUT,TS.ID", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}}
+{"key": "ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.T.IN", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.T.OUT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.SS", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GG", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GGP", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.STRUCT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.SS,ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GG,ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GGP,ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT,ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.STRUCT,ITER.T", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.SS,ITER.T.IN", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GG,ITER.T.IN", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GGP,ITER.T.IN", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.T.IN", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT,ITER.T.IN", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GG,ITER.SS", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GGP,ITER.SS", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.SS", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT,ITER.SS", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.SS,ITER.STRUCT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.GG", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT,ITER.GG", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GG,ITER.STRUCT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.GGP", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT,ITER.GGP", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.GGP,ITER.STRUCT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.EXT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EX,ITER.STRUCT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "ITER.EXT,ITER.STRUCT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "iter": "witnessed"}
+{"key": "IRR.F,ITER.GG,ITER.SS,ITER.T,TRANS.CUT", "verified": true, "failed": [], "card": {"prp": 2, "pfun": 2}, "iter": "vacuous"}
+{"key": "IRR.F,ITER.GGP,ITER.SS,ITER.T,TRANS.CUT", "verified": true, "failed": [], "card": {"prp": 2, "pfun": 2}, "iter": "vacuous"}
+{"key": "IRR.F,ITER.EX,ITER.GG,ITER.SS,ITER.T,TRANS.CUT", "verified": true, "failed": [], "card": {"prp": 2, "pfun": 2}, "iter": "vacuous"}
+{"key": "CL.PROP,CL.QUANT,IRR.F,ITER.GG,ITER.SS,ITER.T,TRANS.CUT", "verified": true, "failed": [], "card": {"prp": 2, "pfun": 2}, "iter": "vacuous"}
+{"key": "IRR.F,ITER.GG,ITER.SS,ITER.T,TRANS.P", "verified": true, "failed": [], "card": {"prp": 5, "pfun": 1}, "iter": "witnessed", "completions": 2}
+{"key": "IRR.F,ITER.GGP,ITER.SS,ITER.T,TRANS.P", "verified": true, "failed": [], "card": {"prp": 5, "pfun": 1}, "iter": "witnessed"}
+{"key": "CL.PROP,CL.QUANT,IRR.F,ITER.GG,ITER.SS,ITER.T,TRANS.P", "verified": true, "failed": [], "card": {"prp": 5, "pfun": 1}, "iter": "witnessed", "completions": 128}
+{"key": "IRR.F,ITER.EX,ITER.GG,ITER.SS,ITER.T,TRANS.P", "verified": true, "failed": [], "card": {"prp": 5, "pfun": 2}, "iter": "witnessed", "completions": 4}
 {"key": "ASYM.P,EMPTY.NONE,ID.DN,NEG.DN,TRANS.CUT", "verified": true, "failed": [], "card": {"prp": 1}, "level": "N0"}
 {"key": "CONJ.GRAIN,DISJ.BOTH,DISJ.WEAK,EMPTY.NONE,EX.FULL,ID.DN,IRR.F,NEG.DN,TR.FULL,TRANS.CUT", "verified": true, "failed": [], "card": {"prp": 1, "pfun": 1}, "level": "N0"}
 {"key": "ASYM.P,ID.DN,NEG.DN,SK.PROP,TS.ID", "verified": true, "failed": [], "card": {"prp": 1}, "level": "N0"}

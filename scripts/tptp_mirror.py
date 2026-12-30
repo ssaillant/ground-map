@@ -505,11 +505,16 @@ def fritz_main_steps():
     return res
 
 
+def translated(key):
+    """False for packages with an entry the mirror does not translate (family ITER, D32)."""
+    return all(e in ENTRIES for e in key.split(",") if e)
+
+
 def replay_problems():
     rows = [json.loads(l) for l in open(os.path.join(ROOT, "results", "replay.jsonl")) if l.strip()]
     out = []
     for r in rows:
-        if not r.get("replayed"):
+        if not r.get("replayed") or not translated(r["checked_key"]):
             continue
         pk = [e for e in r["checked_key"].split(",") if e]
         if r["class"] == "refuted-at-N1":
@@ -525,7 +530,7 @@ def model_problems():
     # a record of level N0 is a model in which nothing grounds anything (verify_models.py);
     # the others are models with N1
     keys = [(frozenset(e for e in r["key"].split(",") if e), "NOT.N1" if r.get("level") == "N0" else "N1")
-            for r in rows if r.get("verified")]
+            for r in rows if r.get("verified") and translated(r["key"])]
     ok = [(k, lv) for k, lv in keys if all(ENTRIES[e]["fid"] in FOR_MODELS for e in k)]
     maximal = [(k, lv) for k, lv in ok if not any(lv == lv2 and k < k2 for k2, lv2 in ok)]
     out = []

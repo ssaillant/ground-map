@@ -91,11 +91,15 @@
 # (isabelle/Iterated_Ground_Model.thy). No adopted entry, target or verdict changes.
 # Version 0.11.2-draft changes no statement, target or verdict: it records decision D30 (ITER.EX is
 # stated for every plurality).
+# Version 0.12.0-draft adopts the family ITER into the search (decision D32): its entries move from
+# `proposed` to `families`, unchanged in statement. The family TF stays proposed. Four packages
+# without ITER entries that were unknown are refuted by a new theorem (Krämer's puzzle at C3s); no
+# other verdict on a package without ITER entries changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.11.2-draft
+registry_version: 0.12.0-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -804,7 +808,48 @@ decisions:
       - >-
         The entry's reading keeps the narrower form as an alternative, with the note that
         litland_SQ and SQ_GGP_refuted use only a plurality with one satisfier.
+  - id: D32
+    date: 2026-12-30
+    decided_by: >-
+      Said Saillant (reviewer), relayed on 2026-12-30 by the project's coordinator session, which
+      asked for the adoption in a pull request for the reviewer's review. The reviewer's own words
+      were not attached to the relay; merging the pull request confirms the decision.
+    implemented_in: 0.12.0-draft
+    question: whether to adopt the family ITER (propositions about ground) into the search
+    decision: >-
+      Yes. The family TF (D29) is not part of the decision and stays proposed. The earlier choices
+      stand - pluralities as satisfiers and no formula constructor yet (D27), ITER.T split with
+      factivity open (D27), ITER.EXT optional (D28), ITER.EX for every plurality (D30).
+    checks: isabelle/Order.thy - ITER_T_split, ITER_T_T_IN, ITER_T_T_OUT, ITER_GGP_GG, EX_FULL_ITER_EX; isabelle/Iterated_Ground.thy - C3s_N_ITER, iter_infinite, EX_PART_C3s_refuted; isabelle/Iterated_Ground_Model.thy - MLI_N_ITER; results/targets/iter.json and the records it produced in results/queries.jsonl; no sorry.
+    choices_made_in_applying_it:
+      - >-
+        All nine entries go in. ITER.STRUCT goes in as a control, like IRR.MEM, because it is
+        refuted with C3s and CL.PROP; ITER.EXT goes in as an optional entry, and no core uses it.
+      - >-
+        A finite model of a package with ITER entries counts as finite-model only if it meets a
+        witness condition (nontriviality.witnesses; FLAGGED reading there). Otherwise the package
+        has the new class iter-vacuous.
+      - >-
+        A package with ITER entries that model MLI or MLP covers has the status infinite-model in
+        the search and is not queried. Packages without ITER entries are treated as before.
+      - >-
+        Added on the way - EX_PART_C3s_refuted and its variants (Krämer's puzzle at C3s, from
+        partial existential grounding), because the search leaves the extensions of the ITER core by
+        EX.PART and EX.FULL unknown although they are refuted (puzzles.refuted_by_theorem); and
+        records of MLI and MLP at z = True, which have EMPTY.SOME in place of EMPTY.NONE.
+      - >-
+        Left out - the variant of ITER.EX for partial ground, which is a hypothesis of
+        SQ_partial_AMALG_refuted and not an entry; the TPTP mirror; the formula constructor.
 changelog:
+  - version: 0.12.0-draft
+    date: 2026-12-30
+    changes:
+      - Decision D32 recorded. The family ITER moves from `proposed.families` to `families` with its statements, readings and targets unchanged, except that its status, a search note and the word "proposed" in the reading of ITER.EXT are updated. Its definitions move from isabelle/Iterated_Ground.thy to isabelle/Principles.thy, and the implications between entries to isabelle/Order.thy. No statement, target or theorem changes. TF stays proposed.
+      - New implications used by the search - ITER.T to each half, the two halves to ITER.T, ITER.GGP to ITER.GG, EX.FULL to ITER.EX.
+      - New witness conditions N_ITER and N_ITER_EX, and new class iter-vacuous for models in which no ground proposition is true. scripts/verify_models.py evaluates the ITER entries and the conditions independently of Isabelle.
+      - New search set results/targets/iter.json (scripts/iter_targets.py), reported in section 10 of docs/results.md.
+      - New theorems EX_PART_C3s_refuted, EX_PART_C3s_refuted_empty and EX_PART_C3s_refuted_N1 (isabelle/Iterated_Ground.thy). They refute four packages without ITER entries that an earlier search left unknown. No other verdict on a package without ITER entries changes, and no refuted or modelled package changes class.
+      - New records for MLI and MLP with the empty set allowed as a ground (EMPTY.SOME for EMPTY.NONE); no change to the models.
   - version: 0.11.2-draft
     date: 2026-12-30
     changes:
@@ -1259,6 +1304,13 @@ implications:
     - {from: CL.PROP, to: SK.PROP, theorem: 'cl_sk (isabelle/NonClassical.thy; D6)'}
     - {from: TS.KF, to: TS.FULL, theorem: 'ts_kf_full (NonClassical.thy; D6)'}
     - {from: TS.ID, to: TS.KF, theorem: 'ts_id_kf (NonClassical.thy; D6)'}
+    - {from: ITER.T, to: ITER.T.IN, theorem: ITER_T_T_IN}
+    - {from: ITER.T, to: ITER.T.OUT, theorem: ITER_T_T_OUT}
+    - {from: ITER.GGP, to: ITER.GG, theorem: ITER_GGP_GG}
+    - {from: EX.FULL, to: ITER.EX, theorem: EX_FULL_ITER_EX}
+  joint:
+    # Two premises, one conclusion; used by the search (scripts/driver.py, JOINT).
+    - {from: [ITER.T.IN, ITER.T.OUT], to: ITER.T, theorem: ITER_T_split}
   comprehension_to_witnesses:
     # D9 (0.3.2). Each comprehension level implies each witness entry. Not used
     # by the search for propagation (the weaker side mentions lam).
@@ -2951,6 +3003,259 @@ families:
             alternatives: []
             why: Fritz does not list factivity among the seven principles; he presupposes it by treating ground as a relation among truths (p. 302), and his disjunction step needs it (INFERENCE). Strictly, what is refuted is the seven principles with factivity.
 
+  # 19 -----------------------------------------------------------------------
+  - id: ITER
+    name: Propositions about ground (iterated ground)
+    status: proposed 2026-12-27 (D26); adopted into the search 0.12.0-draft (D32). Statements are definitions in isabelle/Principles.thy over two constants, grd and pgd; theorems in isabelle/Iterated_Ground.thy, models in isabelle/Iterated_Ground_Model.thy.
+    order: alternatives
+    signature_note: >-
+      Two constants. grd f q is the proposition that the satisfiers of f fully ground q; pgd f q
+      is the proposition that the satisfiers of f partially ground q (sat f = {p. T (app f p)}; D27). Partial ground has many
+      propositions on the left, as in litland2018analysis (p. 2 and fn. 2) - Δ ≺ q iff some Γ
+      has Γ, Δ < q - defined as PPG Δ q ⟷ (∃Γ. G (Γ ∪ Δ) q), so PPG {p} q ⟷ PG p q
+      (PG_PPG_single). The formula layer has no constructor for grd or pgd yet, so the
+      propositional functions the targets need (p ↦ grd k p) exist at C3s only.
+    readings:
+      - point: how a plurality enters a ground proposition
+        chosen: through a propositional function, as its satisfiers (sat f)
+        alternatives: ['its instances (inst f) - the D26 reading, withdrawn in D27', 'a constant of type prp set ⇒ prp ⇒ prp', 'singular ground propositions only (p grounds q)']
+        why: >-
+          Chosen by the reviewer (D27, 2026-12-29); flagged in D26, where inst f was chosen. A
+          propositional function keeps the signature note that no constant maps prp set to prp,
+          so which pluralities have ground propositions is governed by COMP; with a set argument,
+          ITER.STRUCT alone would be refuted by HOL's own set comprehension. Satisfiers, not
+          instances, because the registry reads the plurality of bigconj the same way (CONJ.INF,
+          fritz2022 p. 306; the inst reading was withdrawn there in 0.1.1). sat f may be empty,
+          so zero-ground propositions such as ¬(∅ < q) (elgin_nonground p. 15) can be formed.
+          Costs - presenting a given plurality X as sat f needs a function true exactly on X,
+          hence one truth and one untruth (C3s_sat uses CL.PROP; Props. 2.1-2.3 gain it as a
+          premise); which plurality grd f q presents depends on truth, which complicates a
+          consistency model and a later modal stage; "the instances of f ground allq f" is not
+          directly a ground proposition (it needs g with sat g = inst f); with a formula
+          constructor, singletons need propositional identity. Singular propositions alone could
+          not state GG, which has a plurality on the left of ≺ (litland2018analysis fn. 7).
+      - point: formula constructor
+        chosen: none yet (stage 1)
+        alternatives: ['add Grd and PGd to the datatype fm, with den, fv, subf, lvl and tfree clauses']
+        why: >-
+          DEFERRED by the reviewer to a later stage (D27, 2026-12-29); flagged in D26. A constructor changes every primrec over fm and the theories that
+          reason by cases on it (vacW, C2, C3d, TS.TYPED, the search's formula machinery); it is
+          left for a second stage. Until then the targets below need C3s, and the question whether
+          fritz_p315_imm holds at C3d (an instance of comprehension that mentions ground) stays open.
+      - point: truth clauses
+        chosen: factive and exact (ITER.T), split since 0.10.1-draft into ITER.T.IN and ITER.T.OUT so that each target states which half it uses
+        alternatives: ['ITER.T.IN alone - a ground proposition is true if its ground obtains, and may be true otherwise', 'a non-factive conception, under which ground propositions may hold between falsehoods (elgin_nonground pp. 11-12)']
+        why: >-
+          FLAGGED (D26; still open after D27 - the reviewer chose to keep ITER.T split and decide later). The primitive is
+          factive (design decision), so grd f q is true exactly when the ground obtains. With FACT,
+          ITER.T.OUT is what makes ground propositions factive (ITER_T_OUT_factive). Props. 2.2
+          and 2.3 use only ITER.T.OUT (for pgd); the SQ case uses only ITER.T.IN (for grd). A
+          non-factive conception would need a second, non-factive ground relation beside G, which
+          reopens the design decision on the primitive; elgin_nonground p. 22 himself finds it odd
+          to understand the grounds of nongrounding non-factively and the rest of ground factively.
+    search_note: >-
+      How the search treats the family (D32). (1) Without strong comprehension a model can satisfy
+      these entries although no true ground proposition occurs in it. For a package with an ITER
+      entry the model query therefore adds the witness condition N_ITER (nontriviality.witnesses),
+      and N_ITER_EX if ITER.EX is listed. A package with a model at N1 and none found that meets
+      the condition has the class iter-vacuous, reported apart from finite-model. The class describes the search,
+      not the package - with the default limits only vacuous models were found for the core without
+      comprehension, while models with five propositions meet the condition once TRANS.CUT is
+      weakened to TRANS.P. (2) No finite
+      model of C3s, CL.PROP, ITER.SS, ITER.GG, TRANS.P, IRR.F and N1 exists (iter_infinite), so
+      for those packages the search returns refuted or unknown and does not ask for a finite model;
+      the models are MLI and MLP. (3)
+      ITER.STRUCT is a control, like IRR.MEM - it is refuted with C3s and CL.PROP. (4) The TPTP
+      mirror does not cover the family.
+    entries:
+      - id: ITER.T
+        rank: core of the family
+        name: Truth clauses for ground propositions
+        statement: |
+          T (grd f q) ⟷ G (sat f) q
+          T (pgd f q) ⟷ PPG (sat f) q
+        sources:
+          - work: litland2018analysis
+            locator: p. 2
+            check: manuscript
+            quote: "If Γ is some collection of sentences and φ is a sentence, then Γ < φ and Γ ≺ φ are sentences."
+            note: Litland's operators are sentential; the truth clauses are the registry's way of making the sentences propositions with the truth conditions he gives (factivity, p. 2).
+        readings: []
+      - id: ITER.T.IN
+        rank: weaker than ITER.T (half of it)
+        name: Truth introduction for ground propositions
+        statement: |
+          G (sat f) q ⟶ T (grd f q)
+          PPG (sat f) q ⟶ T (pgd f q)
+        sources:
+          - work: litland2018analysis
+            locator: p. 2
+            check: manuscript
+            note: as for ITER.T; Litland states the truth conditions only as a whole. Split by the registry (0.10.1-draft) to show which targets use which half.
+        readings: []
+      - id: ITER.T.OUT
+        rank: weaker than ITER.T (half of it)
+        name: Truth elimination for ground propositions (with FACT, factivity)
+        statement: |
+          T (grd f q) ⟶ G (sat f) q
+          T (pgd f q) ⟶ PPG (sat f) q
+        sources:
+          - work: litland2018analysis
+            locator: p. 2
+            check: manuscript
+            quote: "Throughout we assume that ground is factive in the sense that if Γ < φ then each γ ∈ Γ as well as φ is the case."
+            note: with FACT, ITER.T.OUT gives this factivity for true ground propositions (ITER_T_OUT_factive). Split by the registry (0.10.1-draft).
+        readings: []
+      - id: ITER.SS
+        rank: standalone
+        name: Strong Subsumption
+        statement: |
+          G (sat f) q ∧ sat g ⊆ sat f ⟶ G {grd f q} (pgd g q)
+        sources:
+          - work: litland2018analysis
+            locator: Figure 1, p. 3
+            check: manuscript
+            quote: "(Γ, ∆ < ψ) < (∆ ≺ ψ)"
+            note: rule form, premise Γ, ∆ < ψ. Justified as an instance of an existential generalization being grounded by its instances (p. 3).
+        readings: []
+      - id: ITER.GG
+        rank: standalone
+        name: The grounds partly ground the ground proposition (GG)
+        statement: |
+          G (sat f) q ⟶ PPG (sat f) (grd f q)
+        sources:
+          - work: litland2018analysis
+            locator: Figure 1, p. 3; p. 4 and fn. 6
+            check: manuscript
+            quote: "Γ < φ / Γ ≺ (Γ < φ)"
+            note: SECONDHAND for the views it reports - fn. 6 says Litland 2017, deRosset 2013 and Bennett 2011 hold that Γ is a full ground of Γ < φ, Dasgupta 2014 and Rosen 2010 a merely partial one. GG is the weaker claim common to both.
+        readings: []
+      - id: ITER.GGP
+        rank: standalone
+        name: The grounds and the groundee partly ground the ground proposition (GG+)
+        statement: |
+          G (sat f) q ⟶ PPG (insert q (sat f)) (grd f q)
+        sources:
+          - work: litland2018analysis
+            locator: Figure 1, p. 3; fn. 8
+            check: manuscript
+            quote: "Γ < φ / Γ, φ ≺ (Γ < φ)"
+            note: fn. 8 credits Raven 2009 (dissertation) as the only proponent known to Litland. SECONDHAND for Raven.
+        readings: []
+      - id: ITER.EX
+        rank: weaker than EX.FULL (EX_FULL_ITER_EX); standalone in the family
+        name: Existential grounding for ground propositions
+        statement: |
+          adm h ∧ (∀p. app h p = grd k p) ∧ T (app h a) ⟶ G {app h a} (exq h)
+        sources:
+          - work: litland2018analysis
+            locator: sect. 3, p. 5; p. 6
+            check: manuscript
+            quote: "Applications of ∨-grounding and ∃-grounding are “innocent until proven guilty”: if accepting the applications does not generate cycles of ground they should be accepted."
+            note: Litland states no restricted rule of this form. On p. 5 he applies "the sentential quantification version of ∃-grounding" to ∃p(0 = 0 < p), and on p. 6 he grants, after Krämer 2013, that sentential ∃-grounding is not generally valid. The entry is the registry's statement of the applications his SQ case needs.
+        readings:
+          - point: which applications
+            chosen: every plurality k, so every generalization ∃p(Γ < p)
+            alternatives: ['only k with a single satisfier, which is all that litland_SQ and SQ_GGP_refuted use', 'generalizations over a restricted range of p, as in EX.PRED and EX.LEV']
+            why: >-
+              Chosen by the reviewer (D30, 2026-12-30). The general form does not single out one ground, and the model
+              MLI satisfies it. The refutation needs only the weaker form, so it holds for that as well.
+      - id: ITER.EXT
+        rank: standalone (optional; not in the core, assumed only where named)
+        name: Extensionality of ground propositions
+        statement: |
+          sat f = sat g ⟶ grd f q = grd g q ∧ pgd f q = pgd g q
+        sources:
+          - work: litland2018analysis
+            locator: p. 2
+            check: manuscript
+            note: Litland's Γ is "some collection of sentences", a plurality, not a way of presenting one; elgin_nonground likewise speaks of pluralities of facts (sect. 8). Neither states the principle; the entry makes the plurality, not the function, what a ground proposition is about.
+        readings:
+          - point: status in the family
+            chosen: optional entry; no target uses it
+            alternatives: ['part of the core with ITER.T', 'omitted']
+            why: >-
+              The reviewer's choice (D28). ITER.STRUCT gives only the converse (same proposition,
+              so same plurality and groundee); with both, a ground proposition is determined by
+              exactly its plurality and groundee (ITER_EXT_STRUCT), and the Cantor argument
+              against ITER.STRUCT applies unchanged. Against making it core - sat f depends on
+              truth, so in a modal stage two functions with the same satisfiers at one world would
+              share a proposition whose truth clauses can come apart at another. INFERENCE, not
+              checked; v1 has one world.
+      - id: ITER.STRUCT
+        rank: standalone
+        name: Ground propositions are individuated by plurality and groundee
+        statement: |
+          (grd f q = grd g r ⟶ sat f = sat g ∧ q = r)
+          ∧ (pgd f q = pgd g r ⟶ sat f = sat g ∧ q = r)
+        sources:
+          - work: elgin_nonground
+            locator: sect. 8, pp. 19-21
+            check: manuscript
+            quote: "It is impossible to introduce a different distinctness fact for every plurality of facts that are distinct."
+            note: p. 19 is about distinctness facts; pp. 20-21 apply the same reasoning to nongrounding facts, "regardless of what—if anything—grounds nongrounding facts" (p. 21). The entry states the individuation premise for the positive ground propositions; Elgin's nongrounding proposition is neg (grd f q).
+        readings:
+          - point: what the entry is for
+            chosen: a control, refuted at C3s
+            why: iter_struct_cantor - C3s, CL.PROP and ITER.STRUCT are inconsistent (a Cantor argument over the non-empty pluralities; CL.PROP supplies the truth and untruth that C3s_sat needs and two distinct propositions). No ground principle and no truth clause is used, as Elgin says of truths (pp. 21-22). So at C3s ground propositions must be coarser than their pluralities, or exist only for some pluralities - Elgin's two ways out (p. 21) - or be ramified (cf. F28). INFERENCE - the ramified option is not checked for ITER.
+    targets:
+      - id: P.LITLAND.2018.P21
+        claim: 'Prop. 2.1 (litland2018analysis p. 4) - with Strong Subsumption and GG, for no φ, ψ do we have (φ, (φ ≺ ψ)) ≺ ψ'
+        package: [C3s, CL.PROP, ITER.SS, ITER.GG, TRANS.P, IRR.F]
+        theorem: litland_prop21
+        status: checked
+        note: 'Litland''s Transitivity(≺/≺), Subsumption and Non-circularity are TRANS.P, PPG_PG and IRR.F; φ ≺ ψ is pgd g ψ with sat g = {φ}. CL.PROP supplies the truth and untruth that C3s_sat needs (D27).'
+      - id: P.LITLAND.2018.P22
+        claim: 'Prop. 2.2 (p. 4) - with Strong Subsumption, GG and Amalgamation, for no φ, ψ do we have (φ ≺ ψ) ≺ ψ'
+        package: [FACT, C3s, CL.PROP, ITER.T.OUT, ITER.SS, ITER.GG, AMALG.FIN, TRANS.P, IRR.F]
+        theorem: litland_prop22
+        status: checked
+        note: Amalgamation is used for two grounds only, so AMALG.FIN (binary) suffices; Litland's is infinitary. Factivity of φ ≺ ψ comes from FACT and ITER.T.OUT.
+      - id: P.LITLAND.2018.P23
+        claim: 'Prop. 2.3 (p. 4) - with GG+ and Strong Subsumption, for no φ, ψ do we have (φ ≺ ψ) ≺ ψ'
+        package: [FACT, C3s, CL.PROP, ITER.T.OUT, ITER.SS, ITER.GGP, TRANS.P, IRR.F]
+        theorem: litland_prop23
+        status: checked
+      - id: P.LITLAND.2018.SQ
+        claim: 'sect. 3 (p. 5) - for (SQ) 0 = 0 ∨ ∃p(0 = 0 < p), (0 = 0 < SQ) < SQ, by ∨-grounding, sentential ∃-grounding and transitivity of full ground'
+        package: [FACT, C3s, ITER.T.IN, DISJ.ONE, ITER.EX, TRANS.CUT]
+        theorem: litland_SQ
+        status: checked
+        note: 'a is any truth (Litland''s 0 = 0), k has the single satisfier a, h is p ↦ grd k p, SQ is disj a (exq h). A positive derivation, not a refutation. CORRECTED 0.11.1-draft - the package had EX.FULL in place of ITER.EX. Those premises are inconsistent with IRR.F as soon as there is a truth (CL.PROP supplies one), by Krämer''s puzzle for the identity function, which C3s provides (EX_FULL_C3s_refuted); so the theorem said nothing about an irreflexive ground. With ITER.EX the premises have a model with IRR.F and CL.PROP (P.LITLAND.2018.SQ.MODEL). The EX.FULL version follows by EX_FULL_ITER_EX.'
+      - id: P.LITLAND.2018.SQ.GGP
+        claim: 'with GG+ the SQ case gives a cycle - SQ ≺ (a < SQ) ≺ SQ'
+        package: [FACT, C3s, CL.PROP, ITER.T.IN, DISJ.ONE, ITER.EX, TRANS.CUT, ITER.GGP, TRANS.P, IRR.F]
+        theorem: SQ_GGP_refuted
+        status: checked; refuted
+        note: 'OUR derivation. Litland says that cycles arise if Amalgamation or GG+ is retained (p. 6), and argues it from Props. 2.2-2.3 for the self-referential case; he does not draw this consequence for SQ. CORRECTED 0.11.1-draft - the package had EX.FULL in place of ITER.EX, and was then refuted by FACT, C3s, CL.PROP, EX.FULL and IRR.F alone (EX_FULL_C3s_refuted), so GG+ did no work. Now GG+ is essential - the package without it has the model MLI. TRANS.P is redundant given TRANS.CUT (Order.thy, TRANS_CUT_P). For Amalgamation in place of GG+ see P.LITLAND.2018.SQ.MODEL and P.LITLAND.2018.SQ.PARTIAL.'
+      - id: P.LITLAND.2018.SQ.MODEL
+        claim: 'the SQ case is consistent with irreflexive ground when GG+ is given up - Amalgamation can be kept'
+        package: [FACT, LAM_CORE, C3s, CL.PROP, CL.QUANT, TS.FULL, BETA.ID, ITER.T, ITER.SS, ITER.GG, ITER.EXT, ITER.EX, TRANS.CUT, TRANS.P, IRR.F, ASYM.P, AMALG.INF, EMPTY.NONE, CONJ.BIN, DISJ.ONE, DISJ.BOTH, NEG.DN, NEG.DM, TR.FULL, TR.NEG]
+        theorem: MLI_package, with MLI_EMPTY, MLI_N3, MLI_SQ and MLI_levels (isabelle/Iterated_Ground_Model.thy)
+        status: modelled (checked, infinite-model at N5)
+        note: 'Model MLI. A proposition is a truth value with a rank in the natural numbers; Γ grounds q iff Γ is non-empty, q and Γ are true, and every member of Γ ranks below q. grd f q ranks just above the satisfiers of f, whatever q is, so the instances of ∃p(a < p) have bounded rank. MLI_SQ gives SQ itself with (a < SQ) < SQ. The full-ground form of GG also holds (GG_full), and GG+ and EX.FULL fail (MLI_not_GGP, MLI_not_EX_FULL). If empty grounds are allowed (z = True) the same results hold, but every truth is zero-grounded and EMPTY.NONE fails. By iter_infinite no model of C3s, CL.PROP, ITER.SS, ITER.GG, TRANS.P, IRR.F and N1 is finite. The model also shows that the hypotheses of litland_prop21 and litland_prop22 are consistent with N5. LIMIT - ALL.INST and CONJ.INF are not claimed.'
+      - id: P.LITLAND.2018.GGP.MODEL
+        claim: 'GG+ is consistent with the same principles when ITER.EX is given up'
+        package: [FACT, LAM_CORE, C3s, CL.PROP, CL.QUANT, TS.FULL, BETA.ID, ITER.T, ITER.SS, ITER.GG, ITER.GGP, ITER.EXT, TRANS.CUT, TRANS.P, IRR.F, ASYM.P, AMALG.INF, EMPTY.NONE, CONJ.BIN, DISJ.ONE, DISJ.BOTH, NEG.DN, NEG.DM, TR.FULL, TR.NEG]
+        theorem: MLP_package, with MLI_EMPTY, MLI_N3 and MLI_levels (isabelle/Iterated_Ground_Model.thy)
+        status: modelled (checked, infinite-model at N5)
+        note: 'Model MLP - as MLI, except that grd f q has rank (rank q) + 1. ITER.EX fails, and no proposition whatever is grounded by each true instance of p ↦ (a < p) (MLP_no_sum). The model shows that the hypotheses of litland_prop23 are consistent with N5.'
+      - id: P.LITLAND.2018.SQ.PARTIAL
+        claim: 'with partial ground inside the quantifier, SQ'' = a ∨ ∃p(a ≺ p), the case is refuted by Amalgamation and GG'
+        package: [FACT, C3s, CL.PROP, ITER.T, ITER.SS, ITER.GG, DISJ.ONE, TRANS.P, AMALG.FIN, IRR.F, 'ITER.EX with pgd for grd']
+        theorem: SQ_partial_AMALG_refuted
+        status: checked; refuted
+        note: 'OUR derivation, by Prop. 2.2. It answers the question left open in 0.10.0-draft, whether Amalgamation and GG refute the SQ case. They refute this variant and not SQ as Litland writes it, with < inside the quantifier (MLI satisfies AMALG.INF). Prop. 2.2 excludes only (φ ≺ ψ) ≺ ψ, and SQ yields (φ < ψ) < ψ. The existential premise is a hypothesis of the theorem, not an entry.'
+      - id: P.ELGIN.CANTOR
+        claim: 'elgin_nonground sect. 8 (pp. 19-22) - ground propositions cannot be individuated by their pluralities'
+        package: [C3s, CL.PROP, ITER.STRUCT]
+        theorem: iter_struct_cantor
+        status: checked; refuted
+    open:
+      - 'Consistency. Litland''s positive claim (pp. 6-7, Figure 2) is about the self-referential case, where (φ ≺ ψ) ≺ ψ holds; without Amalgamation and GG+ it is said to be cycle-free. It stays open here. MLI does not bear on it, since MLI satisfies Amalgamation and so excludes (φ ≺ ψ) ≺ ψ by Prop. 2.2. A model of the variant SQ'' = a ∨ ∃p(a ≺ p) without Amalgamation would be the nearest target in the present signature.'
+      - 'Elgin''s non-modal self-ground results (universal formulation, fn. 15 p. 7; totality account, pp. 13-14) need neg (grd f q) under allq and, for the universal formulation, distinctness propositions; checked outside the repository in the abstract form (notes/weekly-scan/checks/Elgin_Nonground.thy in the project files), not yet restated over grd.'
+      - 'Stage 2 - a formula constructor for grd and pgd (see the reading above).'
+
 # ---------------------------------------------------------------------------
 # Non-triviality levels (measured on each model; not part of the lattice)
 # ---------------------------------------------------------------------------
@@ -2975,7 +3280,20 @@ nontriviality:
         {Γ. G Γ x} (the pair condition is N4_pairs in isabelle/Principles.thy)
     - id: N5
       statement: "N4 ∧ ∃ x0 … xd pairwise distinct with PG x0 x1, …, PG x(d-1) xd"
+  witnesses:
+    # D32 (0.12.0). Not levels - conditions a model must meet to count as support for the family
+    # ITER. Defined in isabelle/Principles.thy; re-checked by scripts/verify_models.py.
+    - id: N_ITER
+      statement: "∃f q. G (sat f) q ∧ T (grd f q)"
+      note: some grounding fact has its grounds presented by a propositional function, and its ground proposition is true. With C3s, CL.PROP and ITER.T.IN it follows from N1 (C3s_N_ITER). MLI and MLP satisfy it (MLI_N_ITER).
+    - id: N_ITER_EX
+      statement: "∃k h a. adm h ∧ (∀p. app h p = grd k p) ∧ T (app h a)"
+      note: ITER.EX has an instance whose antecedent is true. Required only of packages that list ITER.EX. MLI satisfies it (MLI_N_ITER).
   readings:
+    - point: the witness conditions of the family ITER
+      chosen: 'one true ground proposition (N_ITER), and one instance of ITER.EX where that entry is listed'
+      alternatives: ['require C3s of every package with an ITER entry', 'require in addition a true pgd proposition']
+      why: FLAGGED (D32). N_ITER gives ITER.T.IN, ITER.T.OUT (for grd), ITER.SS (with g = f), ITER.GG and ITER.GGP each an instance with a true antecedent, so none of them is idle in such a model; ITER.EX needs a condition of its own because its antecedent is about an admissible function. The first alternative would leave the family almost without finite models that a search could find, since the principles usually studied with it then have none (iter_infinite).
     - point: cumulative versus independent levels
       chosen: cumulative, so "highest level" is well defined; each level is also reported separately
       why: the brief asks for the highest level.
@@ -3233,6 +3551,18 @@ puzzles:
       which is harmless here. The result does not use BETA.GROUND's distinctness
       conjunct (donaldson_sp_W_G).
     witness: f_em
+  refuted_by_theorem:
+    # D32 (0.12.0). Packages the search leaves unknown (Sledgehammer, 20 s) and a theorem refutes.
+    # Read by scripts/summarize.py, sections 5 and 10.
+    - {package: [C3s, CL.PROP, EX.PART, IRR.F], theorem: EX_PART_C3s_refuted, theory: isabelle/Iterated_Ground.thy}
+    - package: [C3s, EMPTY.SOME, EX.PART, IRR.F]
+      theorem: EX_PART_C3s_refuted_empty
+      theory: isabelle/Iterated_Ground.thy
+      note: >-
+        Both are Krämer's puzzle for the identity function, which C3s supplies; BETA.ID and CL.QUANT,
+        which the target P.KRAMER uses with W.ID, are not needed. CL.PROP or EMPTY.SOME supplies a
+        truth. The bare package C3s, EX.PART, IRR.F is refuted together with N1
+        (EX_PART_C3s_refuted_N1).
   irr_w_tests:
     # Requested by the reviewer 2026-11-28. Each package is a registry target with
     # IRR.W in place of IRR.F, or Woods's own case. `status` follows the three
@@ -3423,8 +3753,8 @@ puzzles:
     - id: P.LITLAND.GROUNDING.GROUND
       source: 'Litland, J. E. (2018). Could the grounds''s grounding the grounded ground the grounded? Analysis 78(1): 56-65. doi:10.1093/analys/anx116'
       claim_in_source: 'read in full 2026-11-30 (sources/Litland-2018-Grounds-grounding-the-grounded-Analysis-preprint.pdf, preprint pagination 1-9). Figure 1 (p. 3) - Subsumption(</≺), Subsumption(≺/≺), Non-circularity, Transitivity(≺/≺), Factivity, Amalgamation, ∨-grounding, ∃-grounding, Truth-grounding, Strong Subsumption ((Γ, ∆ < ψ) < (∆ ≺ ψ)), GG (Γ < φ / Γ ≺ (Γ < φ)), GG+ (Γ < φ / Γ, φ ≺ (Γ < φ)). Prop. 2.2 (p. 4) - Strong Subsumption, GG and Amalgamation exclude (φ ≺ ψ) ≺ ψ; Prop. 2.3 - so do GG+ and Strong Subsumption. Sect. 3 (p. 5) - with (φ) = 0 = 0 ∨ (0 = 0 ≺ T⌜φ⌝), ∨-grounding, Truth-grounding and Transitivity give (0 = 0 ≺ T⌜φ⌝) ≺ T⌜φ⌝; without self-reference, (SQ) = 0 = 0 ∨ ∃p(0 = 0 < p) gives (0 = 0 < SQ) < SQ by sentential ∃-grounding. His resolution (pp. 6-8) - reject Amalgamation and GG+.'
-      registry_mapping: 'Done 0.10.0-draft (D26) in the proposed family ITER - Strong Subsumption, GG and GG+ are ITER.SS, ITER.GG and ITER.GGP; Amalgamation is AMALG.FIN; Props. 2.1-2.3 and the SQ case are the targets P.LITLAND.2018.P21-P23 and P.LITLAND.2018.SQ, all at C3s. The self-referential case (φ) needs a labelled sentence and stays unencoded (cf. the proposed family SR).'
-      status: checked in the proposed family ITER (isabelle/Iterated_Ground.thy); (φ) case not encoded
+      registry_mapping: 'Done 0.10.0-draft (D26) in the family ITER - Strong Subsumption, GG and GG+ are ITER.SS, ITER.GG and ITER.GGP; Amalgamation is AMALG.FIN; Props. 2.1-2.3 and the SQ case are the targets P.LITLAND.2018.P21-P23 and P.LITLAND.2018.SQ, all at C3s. The self-referential case (φ) needs a labelled sentence and stays unencoded (cf. the proposed family SR).'
+      status: checked in the family ITER (isabelle/Iterated_Ground.thy); (φ) case not encoded
     - id: P.MELAMEDOFF
       source: 'melamedoff2018, pp. 3-4'
       claim_in_source: 'read in full 2026-11-30. Existential grounding (Fα ≺ ∃xFx), Russell''s thesis (o exists has the form ∃x(x = o)) and Kant''s thesis (no fact involving o grounds that o exists) are inconsistent, given singular existence facts - (o = o) ≺ ∃x(x = o) (p. 3). Fine 2012 avoids it with a primitive existence predicate (n. 3, n. 11); n. 10 considers λx[x = x]o identical to o = o.'
@@ -3779,243 +4109,6 @@ proposed:
               alternatives: ['≅ meant to apply only inside the star reformulation, never relating A to a formula of opposite truth value']
               why: FLAGGED - the counterexample in finding F10 depends on this literal reading (A* has the opposite truth value of A).
 
-    - id: ITER
-      name: Propositions about ground (iterated ground)
-      status: proposed 2026-12-27 (D26); NOT adopted; not in scripts/driver.py. Statements are definitions in isabelle/Iterated_Ground.thy over two new constants, grd and pgd.
-      order: alternatives
-      signature_note: >-
-        Two constants. grd f q is the proposition that the satisfiers of f fully ground q; pgd f q
-        is the proposition that the satisfiers of f partially ground q (sat f = {p. T (app f p)}; D27). Partial ground has many
-        propositions on the left, as in litland2018analysis (p. 2 and fn. 2) - Δ ≺ q iff some Γ
-        has Γ, Δ < q - defined as PPG Δ q ⟷ (∃Γ. G (Γ ∪ Δ) q), so PPG {p} q ⟷ PG p q
-        (PG_PPG_single). The formula layer has no constructor for grd or pgd yet, so the
-        propositional functions the targets need (p ↦ grd k p) exist at C3s only.
-      readings:
-        - point: how a plurality enters a ground proposition
-          chosen: through a propositional function, as its satisfiers (sat f)
-          alternatives: ['its instances (inst f) - the D26 reading, withdrawn in D27', 'a constant of type prp set ⇒ prp ⇒ prp', 'singular ground propositions only (p grounds q)']
-          why: >-
-            Chosen by the reviewer (D27, 2026-12-29); flagged in D26, where inst f was chosen. A
-            propositional function keeps the signature note that no constant maps prp set to prp,
-            so which pluralities have ground propositions is governed by COMP; with a set argument,
-            ITER.STRUCT alone would be refuted by HOL's own set comprehension. Satisfiers, not
-            instances, because the registry reads the plurality of bigconj the same way (CONJ.INF,
-            fritz2022 p. 306; the inst reading was withdrawn there in 0.1.1). sat f may be empty,
-            so zero-ground propositions such as ¬(∅ < q) (elgin_nonground p. 15) can be formed.
-            Costs - presenting a given plurality X as sat f needs a function true exactly on X,
-            hence one truth and one untruth (C3s_sat uses CL.PROP; Props. 2.1-2.3 gain it as a
-            premise); which plurality grd f q presents depends on truth, which complicates a
-            consistency model and a later modal stage; "the instances of f ground allq f" is not
-            directly a ground proposition (it needs g with sat g = inst f); with a formula
-            constructor, singletons need propositional identity. Singular propositions alone could
-            not state GG, which has a plurality on the left of ≺ (litland2018analysis fn. 7).
-        - point: formula constructor
-          chosen: none yet (stage 1)
-          alternatives: ['add Grd and PGd to the datatype fm, with den, fv, subf, lvl and tfree clauses']
-          why: >-
-            DEFERRED by the reviewer to a later stage (D27, 2026-12-29); flagged in D26. A constructor changes every primrec over fm and the theories that
-            reason by cases on it (vacW, C2, C3d, TS.TYPED, the search's formula machinery); it is
-            left for a second stage. Until then the targets below need C3s, and the question whether
-            fritz_p315_imm holds at C3d (an instance of comprehension that mentions ground) stays open.
-        - point: truth clauses
-          chosen: factive and exact (ITER.T), split since 0.10.1-draft into ITER.T.IN and ITER.T.OUT so that each target states which half it uses
-          alternatives: ['ITER.T.IN alone - a ground proposition is true if its ground obtains, and may be true otherwise', 'a non-factive conception, under which ground propositions may hold between falsehoods (elgin_nonground pp. 11-12)']
-          why: >-
-            FLAGGED (D26; still open after D27 - the reviewer chose to keep ITER.T split and decide later). The primitive is
-            factive (design decision), so grd f q is true exactly when the ground obtains. With FACT,
-            ITER.T.OUT is what makes ground propositions factive (ITER_T_OUT_factive). Props. 2.2
-            and 2.3 use only ITER.T.OUT (for pgd); the SQ case uses only ITER.T.IN (for grd). A
-            non-factive conception would need a second, non-factive ground relation beside G, which
-            reopens the design decision on the primitive; elgin_nonground p. 22 himself finds it odd
-            to understand the grounds of nongrounding non-factively and the rest of ground factively.
-      entries:
-        - id: ITER.T
-          rank: core of the family
-          name: Truth clauses for ground propositions
-          statement: |
-            T (grd f q) ⟷ G (sat f) q
-            T (pgd f q) ⟷ PPG (sat f) q
-          sources:
-            - work: litland2018analysis
-              locator: p. 2
-              check: manuscript
-              quote: "If Γ is some collection of sentences and φ is a sentence, then Γ < φ and Γ ≺ φ are sentences."
-              note: Litland's operators are sentential; the truth clauses are the registry's way of making the sentences propositions with the truth conditions he gives (factivity, p. 2).
-          readings: []
-        - id: ITER.T.IN
-          rank: weaker than ITER.T (half of it)
-          name: Truth introduction for ground propositions
-          statement: |
-            G (sat f) q ⟶ T (grd f q)
-            PPG (sat f) q ⟶ T (pgd f q)
-          sources:
-            - work: litland2018analysis
-              locator: p. 2
-              check: manuscript
-              note: as for ITER.T; Litland states the truth conditions only as a whole. Split by the registry (0.10.1-draft) to show which targets use which half.
-          readings: []
-        - id: ITER.T.OUT
-          rank: weaker than ITER.T (half of it)
-          name: Truth elimination for ground propositions (with FACT, factivity)
-          statement: |
-            T (grd f q) ⟶ G (sat f) q
-            T (pgd f q) ⟶ PPG (sat f) q
-          sources:
-            - work: litland2018analysis
-              locator: p. 2
-              check: manuscript
-              quote: "Throughout we assume that ground is factive in the sense that if Γ < φ then each γ ∈ Γ as well as φ is the case."
-              note: with FACT, ITER.T.OUT gives this factivity for true ground propositions (ITER_T_OUT_factive). Split by the registry (0.10.1-draft).
-          readings: []
-        - id: ITER.SS
-          rank: standalone
-          name: Strong Subsumption
-          statement: |
-            G (sat f) q ∧ sat g ⊆ sat f ⟶ G {grd f q} (pgd g q)
-          sources:
-            - work: litland2018analysis
-              locator: Figure 1, p. 3
-              check: manuscript
-              quote: "(Γ, ∆ < ψ) < (∆ ≺ ψ)"
-              note: rule form, premise Γ, ∆ < ψ. Justified as an instance of an existential generalization being grounded by its instances (p. 3).
-          readings: []
-        - id: ITER.GG
-          rank: standalone
-          name: The grounds partly ground the ground proposition (GG)
-          statement: |
-            G (sat f) q ⟶ PPG (sat f) (grd f q)
-          sources:
-            - work: litland2018analysis
-              locator: Figure 1, p. 3; p. 4 and fn. 6
-              check: manuscript
-              quote: "Γ < φ / Γ ≺ (Γ < φ)"
-              note: SECONDHAND for the views it reports - fn. 6 says Litland 2017, deRosset 2013 and Bennett 2011 hold that Γ is a full ground of Γ < φ, Dasgupta 2014 and Rosen 2010 a merely partial one. GG is the weaker claim common to both.
-          readings: []
-        - id: ITER.GGP
-          rank: standalone
-          name: The grounds and the groundee partly ground the ground proposition (GG+)
-          statement: |
-            G (sat f) q ⟶ PPG (insert q (sat f)) (grd f q)
-          sources:
-            - work: litland2018analysis
-              locator: Figure 1, p. 3; fn. 8
-              check: manuscript
-              quote: "Γ < φ / Γ, φ ≺ (Γ < φ)"
-              note: fn. 8 credits Raven 2009 (dissertation) as the only proponent known to Litland. SECONDHAND for Raven.
-          readings: []
-        - id: ITER.EX
-          rank: weaker than EX.FULL (EX_FULL_ITER_EX); standalone in the family
-          name: Existential grounding for ground propositions
-          statement: |
-            adm h ∧ (∀p. app h p = grd k p) ∧ T (app h a) ⟶ G {app h a} (exq h)
-          sources:
-            - work: litland2018analysis
-              locator: sect. 3, p. 5; p. 6
-              check: manuscript
-              quote: "Applications of ∨-grounding and ∃-grounding are “innocent until proven guilty”: if accepting the applications does not generate cycles of ground they should be accepted."
-              note: Litland states no restricted rule of this form. On p. 5 he applies "the sentential quantification version of ∃-grounding" to ∃p(0 = 0 < p), and on p. 6 he grants, after Krämer 2013, that sentential ∃-grounding is not generally valid. The entry is the registry's statement of the applications his SQ case needs.
-          readings:
-            - point: which applications
-              chosen: every plurality k, so every generalization ∃p(Γ < p)
-              alternatives: ['only k with a single satisfier, which is all that litland_SQ and SQ_GGP_refuted use', 'generalizations over a restricted range of p, as in EX.PRED and EX.LEV']
-              why: >-
-                Chosen by the reviewer (D30, 2026-12-30). The general form does not single out one ground, and the model
-                MLI satisfies it. The refutation needs only the weaker form, so it holds for that as well.
-        - id: ITER.EXT
-          rank: standalone (optional; not in the core, assumed only where named)
-          name: Extensionality of ground propositions
-          statement: |
-            sat f = sat g ⟶ grd f q = grd g q ∧ pgd f q = pgd g q
-          sources:
-            - work: litland2018analysis
-              locator: p. 2
-              check: manuscript
-              note: Litland's Γ is "some collection of sentences", a plurality, not a way of presenting one; elgin_nonground likewise speaks of pluralities of facts (sect. 8). Neither states the principle; the entry makes the plurality, not the function, what a ground proposition is about.
-          readings:
-            - point: status in the family
-              chosen: optional proposed entry; no target uses it
-              alternatives: ['part of the core with ITER.T', 'omitted']
-              why: >-
-                The reviewer's choice (D28). ITER.STRUCT gives only the converse (same proposition,
-                so same plurality and groundee); with both, a ground proposition is determined by
-                exactly its plurality and groundee (ITER_EXT_STRUCT), and the Cantor argument
-                against ITER.STRUCT applies unchanged. Against making it core - sat f depends on
-                truth, so in a modal stage two functions with the same satisfiers at one world would
-                share a proposition whose truth clauses can come apart at another. INFERENCE, not
-                checked; v1 has one world.
-        - id: ITER.STRUCT
-          rank: standalone
-          name: Ground propositions are individuated by plurality and groundee
-          statement: |
-            (grd f q = grd g r ⟶ sat f = sat g ∧ q = r)
-            ∧ (pgd f q = pgd g r ⟶ sat f = sat g ∧ q = r)
-          sources:
-            - work: elgin_nonground
-              locator: sect. 8, pp. 19-21
-              check: manuscript
-              quote: "It is impossible to introduce a different distinctness fact for every plurality of facts that are distinct."
-              note: p. 19 is about distinctness facts; pp. 20-21 apply the same reasoning to nongrounding facts, "regardless of what—if anything—grounds nongrounding facts" (p. 21). The entry states the individuation premise for the positive ground propositions; Elgin's nongrounding proposition is neg (grd f q).
-          readings:
-            - point: what the entry is for
-              chosen: a control, refuted at C3s
-              why: iter_struct_cantor - C3s, CL.PROP and ITER.STRUCT are inconsistent (a Cantor argument over the non-empty pluralities; CL.PROP supplies the truth and untruth that C3s_sat needs and two distinct propositions). No ground principle and no truth clause is used, as Elgin says of truths (pp. 21-22). So at C3s ground propositions must be coarser than their pluralities, or exist only for some pluralities - Elgin's two ways out (p. 21) - or be ramified (cf. F28). INFERENCE - the ramified option is not checked for ITER.
-      targets:
-        - id: P.LITLAND.2018.P21
-          claim: 'Prop. 2.1 (litland2018analysis p. 4) - with Strong Subsumption and GG, for no φ, ψ do we have (φ, (φ ≺ ψ)) ≺ ψ'
-          package: [C3s, CL.PROP, ITER.SS, ITER.GG, TRANS.P, IRR.F]
-          theorem: litland_prop21
-          status: checked
-          note: 'Litland''s Transitivity(≺/≺), Subsumption and Non-circularity are TRANS.P, PPG_PG and IRR.F; φ ≺ ψ is pgd g ψ with sat g = {φ}. CL.PROP supplies the truth and untruth that C3s_sat needs (D27).'
-        - id: P.LITLAND.2018.P22
-          claim: 'Prop. 2.2 (p. 4) - with Strong Subsumption, GG and Amalgamation, for no φ, ψ do we have (φ ≺ ψ) ≺ ψ'
-          package: [FACT, C3s, CL.PROP, ITER.T.OUT, ITER.SS, ITER.GG, AMALG.FIN, TRANS.P, IRR.F]
-          theorem: litland_prop22
-          status: checked
-          note: Amalgamation is used for two grounds only, so AMALG.FIN (binary) suffices; Litland's is infinitary. Factivity of φ ≺ ψ comes from FACT and ITER.T.OUT.
-        - id: P.LITLAND.2018.P23
-          claim: 'Prop. 2.3 (p. 4) - with GG+ and Strong Subsumption, for no φ, ψ do we have (φ ≺ ψ) ≺ ψ'
-          package: [FACT, C3s, CL.PROP, ITER.T.OUT, ITER.SS, ITER.GGP, TRANS.P, IRR.F]
-          theorem: litland_prop23
-          status: checked
-        - id: P.LITLAND.2018.SQ
-          claim: 'sect. 3 (p. 5) - for (SQ) 0 = 0 ∨ ∃p(0 = 0 < p), (0 = 0 < SQ) < SQ, by ∨-grounding, sentential ∃-grounding and transitivity of full ground'
-          package: [FACT, C3s, ITER.T.IN, DISJ.ONE, ITER.EX, TRANS.CUT]
-          theorem: litland_SQ
-          status: checked
-          note: 'a is any truth (Litland''s 0 = 0), k has the single satisfier a, h is p ↦ grd k p, SQ is disj a (exq h). A positive derivation, not a refutation. CORRECTED 0.11.1-draft - the package had EX.FULL in place of ITER.EX. Those premises are inconsistent with IRR.F as soon as there is a truth (CL.PROP supplies one), by Krämer''s puzzle for the identity function, which C3s provides (EX_FULL_C3s_refuted); so the theorem said nothing about an irreflexive ground. With ITER.EX the premises have a model with IRR.F and CL.PROP (P.LITLAND.2018.SQ.MODEL). The EX.FULL version follows by EX_FULL_ITER_EX.'
-        - id: P.LITLAND.2018.SQ.GGP
-          claim: 'with GG+ the SQ case gives a cycle - SQ ≺ (a < SQ) ≺ SQ'
-          package: [FACT, C3s, CL.PROP, ITER.T.IN, DISJ.ONE, ITER.EX, TRANS.CUT, ITER.GGP, TRANS.P, IRR.F]
-          theorem: SQ_GGP_refuted
-          status: checked; refuted
-          note: 'OUR derivation. Litland says that cycles arise if Amalgamation or GG+ is retained (p. 6), and argues it from Props. 2.2-2.3 for the self-referential case; he does not draw this consequence for SQ. CORRECTED 0.11.1-draft - the package had EX.FULL in place of ITER.EX, and was then refuted by FACT, C3s, CL.PROP, EX.FULL and IRR.F alone (EX_FULL_C3s_refuted), so GG+ did no work. Now GG+ is essential - the package without it has the model MLI. TRANS.P is redundant given TRANS.CUT (Order.thy, TRANS_CUT_P). For Amalgamation in place of GG+ see P.LITLAND.2018.SQ.MODEL and P.LITLAND.2018.SQ.PARTIAL.'
-        - id: P.LITLAND.2018.SQ.MODEL
-          claim: 'the SQ case is consistent with irreflexive ground when GG+ is given up - Amalgamation can be kept'
-          package: [FACT, LAM_CORE, C3s, CL.PROP, CL.QUANT, TS.FULL, BETA.ID, ITER.T, ITER.SS, ITER.GG, ITER.EXT, ITER.EX, TRANS.CUT, TRANS.P, IRR.F, ASYM.P, AMALG.INF, EMPTY.NONE, CONJ.BIN, DISJ.ONE, DISJ.BOTH, NEG.DN, NEG.DM, TR.FULL, TR.NEG]
-          theorem: MLI_package, with MLI_EMPTY, MLI_N3, MLI_SQ and MLI_levels (isabelle/Iterated_Ground_Model.thy)
-          status: modelled (checked, infinite-model at N5)
-          note: 'Model MLI. A proposition is a truth value with a rank in the natural numbers; Γ grounds q iff Γ is non-empty, q and Γ are true, and every member of Γ ranks below q. grd f q ranks just above the satisfiers of f, whatever q is, so the instances of ∃p(a < p) have bounded rank. MLI_SQ gives SQ itself with (a < SQ) < SQ. The full-ground form of GG also holds (GG_full), and GG+ and EX.FULL fail (MLI_not_GGP, MLI_not_EX_FULL). If empty grounds are allowed (z = True) the same results hold, but every truth is zero-grounded and EMPTY.NONE fails. By iter_infinite no model of C3s, CL.PROP, ITER.SS, ITER.GG, TRANS.P, IRR.F and N1 is finite. The model also shows that the hypotheses of litland_prop21 and litland_prop22 are consistent with N5. LIMIT - ALL.INST and CONJ.INF are not claimed.'
-        - id: P.LITLAND.2018.GGP.MODEL
-          claim: 'GG+ is consistent with the same principles when ITER.EX is given up'
-          package: [FACT, LAM_CORE, C3s, CL.PROP, CL.QUANT, TS.FULL, BETA.ID, ITER.T, ITER.SS, ITER.GG, ITER.GGP, ITER.EXT, TRANS.CUT, TRANS.P, IRR.F, ASYM.P, AMALG.INF, EMPTY.NONE, CONJ.BIN, DISJ.ONE, DISJ.BOTH, NEG.DN, NEG.DM, TR.FULL, TR.NEG]
-          theorem: MLP_package, with MLI_EMPTY, MLI_N3 and MLI_levels (isabelle/Iterated_Ground_Model.thy)
-          status: modelled (checked, infinite-model at N5)
-          note: 'Model MLP - as MLI, except that grd f q has rank (rank q) + 1. ITER.EX fails, and no proposition whatever is grounded by each true instance of p ↦ (a < p) (MLP_no_sum). The model shows that the hypotheses of litland_prop23 are consistent with N5.'
-        - id: P.LITLAND.2018.SQ.PARTIAL
-          claim: 'with partial ground inside the quantifier, SQ'' = a ∨ ∃p(a ≺ p), the case is refuted by Amalgamation and GG'
-          package: [FACT, C3s, CL.PROP, ITER.T, ITER.SS, ITER.GG, DISJ.ONE, TRANS.P, AMALG.FIN, IRR.F, 'ITER.EX with pgd for grd']
-          theorem: SQ_partial_AMALG_refuted
-          status: checked; refuted
-          note: 'OUR derivation, by Prop. 2.2. It answers the question left open in 0.10.0-draft, whether Amalgamation and GG refute the SQ case. They refute this variant and not SQ as Litland writes it, with < inside the quantifier (MLI satisfies AMALG.INF). Prop. 2.2 excludes only (φ ≺ ψ) ≺ ψ, and SQ yields (φ < ψ) < ψ. The existential premise is a hypothesis of the theorem, not an entry.'
-        - id: P.ELGIN.CANTOR
-          claim: 'elgin_nonground sect. 8 (pp. 19-22) - ground propositions cannot be individuated by their pluralities'
-          package: [C3s, CL.PROP, ITER.STRUCT]
-          theorem: iter_struct_cantor
-          status: checked; refuted
-      open:
-        - 'Consistency. Litland''s positive claim (pp. 6-7, Figure 2) is about the self-referential case, where (φ ≺ ψ) ≺ ψ holds; without Amalgamation and GG+ it is said to be cycle-free. It stays open here. MLI does not bear on it, since MLI satisfies Amalgamation and so excludes (φ ≺ ψ) ≺ ψ by Prop. 2.2. A model of the variant SQ'' = a ∨ ∃p(a ≺ p) without Amalgamation would be the nearest target in the present signature.'
-        - 'Elgin''s non-modal self-ground results (universal formulation, fn. 15 p. 7; totality account, pp. 13-14) need neg (grd f q) under allq and, for the universal formulation, distinctness propositions; checked outside the repository in the abstract form (notes/weekly-scan/checks/Elgin_Nonground.thy in the project files), not yet restated over grd.'
-        - 'Stage 2 - a formula constructor for grd and pgd (see the reading above).'
     - id: TF
       name: Truth-functional grounding with a complement (Bevan)
       status: proposed 2026-12-29 (D29); NOT adopted; not in scripts/driver.py. Statements are definitions in isabelle/Bevan_Complement.thy over one new constant, cmp.

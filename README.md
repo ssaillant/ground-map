@@ -30,12 +30,13 @@ Every result in the repository has this shape: a package, a class, a certificate
 
 ## How to read a result
 
-**Classes.** The project's three statuses are refuted, modelled and unknown. The results use five classes, which refine them:
+**Classes.** The project's three statuses are refuted, modelled and unknown. The results use six classes, which refine them:
 
 - **refuted**: Isabelle has checked a proof that the package is inconsistent. Each search refutation is replayed in `isabelle/Results_Refutations.thy`, and the published puzzles are proved in their own theories.
 - **refuted at N1**: Isabelle has checked a proof that the package is inconsistent with at least one grounding fact, and no refutation of the package itself was found. This is not a consistency claim. The package is consistent (only in models where nothing grounds anything) where the results page also reports a verified model at N0.
 - **finite-model**: a finite model was found by Nitpick and re-checked by a second, independent implementation of the semantics (`scripts/verify_models.py`), or built and checked in Isabelle.
 - **infinite-model**: an infinite model built and checked in Isabelle (decision `D4`). Many packages of interest have no finite model (findings `F1`, `F2`), so this class matters.
+- **iter-vacuous** (only for packages with principles about ground propositions, results section 10): a finite model was found, but none in which any ground proposition is true. The package is consistent, and the model is not counted as support for those principles (decision `D32`).
 - **unknown**: no proof and no model within the time limits. Unknown never means consistent.
 
 Each model also records how it was certified (decision `D7`): *nitpick+python* or *isabelle-kernel*. The class does not depend on the kind.
@@ -73,7 +74,7 @@ The formal statements use a small signature (`isabelle/Signature.thy`): `T p` (p
 
 ## Where the results are
 
-[docs/results.md](docs/results.md), generated from `results/` and the registry, has nine sections:
+[docs/results.md](docs/results.md), generated from `results/` and the registry, has ten sections:
 
 1. the published puzzles, each machine-checked against its expected outcome;
 2. the minimal refuted packages the search found;
@@ -83,7 +84,8 @@ The formal statements use a small signature (`isabelle/Signature.thy`): `T p` (p
 6. the findings, in full;
 7. candidate novel results (`F5`, `F9`, `F15`, `F22`, `F25`, `F26`, `F27`), each with the criterion it meets, its evidence, what would falsify it and the literature check;
 8. separating models, for entries ranked in a family without a proved implication;
-9. Woods's substantive irreflexivity in place of strict irreflexivity.
+9. Woods's substantive irreflexivity in place of strict irreflexivity;
+10. propositions about ground (family `ITER`), with the published arguments of Litland and Elgin.
 
 The findings themselves are recorded in the registry (section `findings`), each with its claim, proof, readings and literature check. Findings `F10`–`F27` are pending the reviewer's assessment; each finding's status says which parts are machine-checked and which are by hand. The main groups:
 
@@ -122,6 +124,7 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 | `Poggiolesi_Checks.thy`, `Kripke_Model.thy` | Poggiolesi 2022 (`F10`, `F26`) and a strong Kleene term model after Fine 2010 sect. 8 (`F11`). |
 | `Antisymmetry_Collapse.thy`, `Vacuity_Antisymmetry.thy`, `Vacuity_Uniform.thy` | Finding `F27`; the second file checks antisymmetry restricted by Woods's vacuity (lean models `LP`, `LQ`, `LR`, `LT`), the third repeats the check with his uniform substitution (lean models `LU`, `LW`). |
 | `Results_Refutations.thy` | The refutations the search found, replayed and checked (generated). |
+| `Iterated_Ground.thy`, `Iterated_Ground_Model.thy` | Propositions about ground (family `ITER`, decisions `D26`–`D32`): Litland's Props. 2.1–2.3 and his quantified case, Elgin's Cantor argument, and the infinite models `MLI` and `MLP`. |
 | `Audit_Checks.thy`, `Audit_Reconstructions.thy` | Evidence for the two audits below. |
 
 **The search and its data**
@@ -133,6 +136,7 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 | `scripts/replay.py` | Turns each search refutation into a checked Isabelle proof. |
 | `scripts/separations.py` | Finds separating models for ranked entries without a proved implication. |
 | `scripts/woods_targets.py`, `scripts/woods_report.py` | The search set and classification for results section 9. |
+| `scripts/iter_targets.py` | The search set for results section 10, propositions about ground. |
 | `scripts/merge_results.py`, `scripts/publish_results.sh` | Merge a search run's output and open a pull request with it (see `results/README.md`). |
 | `results/` | Raw records: search queries, replays, model verifications, models built in Isabelle, separations. |
 
@@ -155,7 +159,7 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 
 ## Status (2026-12-05)
 
-Registry 0.9.12-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1380 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Seven findings are listed as candidate novel results (results section 7, decisions `D14`, `D17`); a candidate is not a claim of novelty. The reviewer has judged each candidate's formalization faithful to its sources, four of them with corrected wording (decision `D18`, [docs/fidelity-review.md](docs/fidelity-review.md)).
+Registry 0.12.0-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1452 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Seven findings are listed as candidate novel results (results section 7, decisions `D14`, `D17`); a candidate is not a claim of novelty. The reviewer has judged each candidate's formalization faithful to its sources, four of them with corrected wording (decision `D18`, [docs/fidelity-review.md](docs/fidelity-review.md)).
 
 ## Rules
 

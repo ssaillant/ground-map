@@ -1275,3 +1275,23 @@ AI-use disclosure. One entry per working session.
   statement, theorem or verdict changed.
 - Checks: registry parses; generated docs regenerated; no theory file touched.
 - Human review: pending.
+
+## 2026-12-30 - Decision D32: ITER adopted into the search (registry 0.12.0-draft)
+
+- Model: claude-opus-5-6 (configured id; serving model not independently confirmed).
+- Prompt: the project's coordinator session (another Claude session) asked for the adoption in a
+  pull request for the reviewer's review, with four suggestions to check: only proved
+  implications in the driver, an extended model checker, a mark for models in which no ground
+  proposition is true, and pointers to MLI and MLP. The reviewer's own words were not attached.
+- What the model did: moved the ITER definitions to Principles.thy and the implications to
+  Order.thy; added the entries, the witness conditions N_ITER and N_ITER_EX and the class
+  iter-vacuous to scripts/driver.py; implemented the entries in scripts/verify_models.py; wrote
+  scripts/iter_targets.py and ran its search set in the cloud session (Sledgehammer 20 s,
+  Nitpick 15 s per query); added section 10 to docs/results.md.
+- Added on the way: EX_PART_C3s_refuted (Krämer's puzzle at C3s), which the search missed; records of
+  MLI and MLP with EMPTY.SOME; the checker now tries every value the printed model leaves open.
+- Checks: full Isabelle build passed, no sorry; all 1380 earlier search records and 498 earlier
+  model checks unchanged; the Python evaluator agreed with Nitpick on 22 models, one where each
+  ITER entry or witness condition holds and one where it fails.
+- Human review: pending. FLAGGED for the reviewer: the witness conditions (registry,
+  nontriviality.readings).

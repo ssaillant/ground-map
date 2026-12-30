@@ -217,6 +217,29 @@ proof -
   from a b show ?thesis by auto
 qed
 
+section \<open>Propositions about ground (ITER)\<close>
+
+lemma ITER_T_split: "ITER_T \<longleftrightarrow> ITER_T_IN \<and> ITER_T_OUT"
+  unfolding ITER_T_def ITER_T_IN_def ITER_T_OUT_def by blast
+
+lemma ITER_T_T_IN: "ITER_T \<Longrightarrow> ITER_T_IN" using ITER_T_split by blast
+lemma ITER_T_T_OUT: "ITER_T \<Longrightarrow> ITER_T_OUT" using ITER_T_split by blast
+
+lemma EX_FULL_ITER_EX: "EX_FULL \<Longrightarrow> ITER_EX"
+  unfolding EX_FULL_def ITER_EX_def by blast
+
+text \<open>GG+ implies GG: a set that partially grounds a proposition together with q does so
+  without q being mentioned.\<close>
+lemma ITER_GGP_GG: assumes "ITER_GGP" shows "ITER_GG"
+  unfolding ITER_GG_def
+proof (intro allI impI)
+  fix f q assume "G (sat f) q"
+  then obtain \<Gamma> where "G (\<Gamma> \<union> insert q (sat f)) (grd f q)"
+    using assms unfolding ITER_GGP_def PPG_def by blast
+  hence "G (insert q \<Gamma> \<union> sat f) (grd f q)" by simp
+  thus "PPG (sat f) (grd f q)" unfolding PPG_def by blast
+qed
+
 section \<open>Every comprehension level implies the four witness entries\<close>
 
 lemma C1_W: assumes "C1" shows "W_ID" "W_TR" "W_EM" "W_TEM"

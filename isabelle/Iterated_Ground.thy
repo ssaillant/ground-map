@@ -1,13 +1,13 @@
 theory Iterated_Ground
-  imports Principles
+  imports Order
 begin
 
 text \<open>
-  Proposed family ITER (registry 0.10.0-draft, decision D26; revised 0.10.1-draft, D27):
-  propositions about ground.
-  Not adopted; not in scripts/driver.py.
+  Family ITER, propositions about ground (proposed 0.10.0-draft, D26; revised 0.10.1-draft,
+  D27; adopted into the search 0.12.0-draft, D32). The constants and entries are defined in
+  Principles.thy and the implications between entries are proved in Order.thy.
 
-  Two new constants. grd f q is the proposition that the satisfiers of f fully ground q;
+  Two constants. grd f q is the proposition that the satisfiers of f fully ground q;
   pgd f q is the proposition that the satisfiers of f partially ground q, partial ground
   with many propositions on the left as in Litland 2018 (preprint p. 2 and fn. 2). As
   everywhere in the signature, a plurality is presented by a propositional function
@@ -20,14 +20,6 @@ text \<open>
   and Elgin's Cantor argument (The Grounds of Nonground, sect. 8, pp. 19-22) against
   structural individuation of ground propositions. Nothing here is an axiom.
 \<close>
-
-consts
-  grd :: "pfun \<Rightarrow> prp \<Rightarrow> prp"
-  pgd :: "pfun \<Rightarrow> prp \<Rightarrow> prp"
-
-text \<open>Plural partial ground (Litland p. 2): \<Delta> \<prec> q iff some \<Gamma> has \<Gamma>, \<Delta> < q.\<close>
-definition PPG :: "prp set \<Rightarrow> prp \<Rightarrow> bool" where
-  "PPG \<Delta> q \<longleftrightarrow> (\<exists>\<Gamma>. G (\<Gamma> \<union> \<Delta>) q)"
 
 lemma PPG_PG: "PPG \<Delta> q \<Longrightarrow> p \<in> \<Delta> \<Longrightarrow> PG p q"
   unfolding PPG_def PG_def by blast
@@ -48,73 +40,18 @@ next
   thus "\<exists>\<Gamma>. G (\<Gamma> \<union> {p}) q" by blast
 qed
 
-section \<open>Entries\<close>
-
-text \<open>ITER.T - truth clauses (the family's core; factive, since G is).\<close>
-definition ITER_T :: bool where
-  "ITER_T \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longleftrightarrow> G (sat f) q) \<and> (\<forall>f q. T (pgd f q) \<longleftrightarrow> PPG (sat f) q)"
-
-text \<open>ITER.T.IN and ITER.T.OUT - the two halves of ITER.T (D27). IN: a ground
-  proposition is true if its ground obtains. OUT: it is true only if its ground obtains;
-  with FACT, OUT is what makes ground propositions factive (their truth implies the truth
-  of the grounds and of the groundee). IN alone leaves open that a ground proposition is
-  true although its ground does not obtain.\<close>
-definition ITER_T_IN :: bool where
-  "ITER_T_IN \<longleftrightarrow> (\<forall>f q. G (sat f) q \<longrightarrow> T (grd f q)) \<and> (\<forall>f q. PPG (sat f) q \<longrightarrow> T (pgd f q))"
-
-definition ITER_T_OUT :: bool where
-  "ITER_T_OUT \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longrightarrow> G (sat f) q) \<and> (\<forall>f q. T (pgd f q) \<longrightarrow> PPG (sat f) q)"
-
-lemma ITER_T_split: "ITER_T \<longleftrightarrow> ITER_T_IN \<and> ITER_T_OUT"
-  unfolding ITER_T_def ITER_T_IN_def ITER_T_OUT_def by blast
+section \<open>Entries (defined in Principles.thy)\<close>
 
 lemma ITER_T_OUT_factive:
   assumes "FACT" "ITER_T_OUT" "T (grd f q)"
   shows "T q \<and> (\<forall>p\<in>sat f. T p)"
   using assms unfolding FACT_def ITER_T_OUT_def by blast
 
-text \<open>ITER.SS - Strong Subsumption, (\<Gamma>, \<Delta> < \<psi>) < (\<Delta> \<prec> \<psi>) (Litland Figure 1, p. 3).\<close>
-definition ITER_SS :: bool where
-  "ITER_SS \<longleftrightarrow> (\<forall>f g q. G (sat f) q \<and> sat g \<subseteq> sat f \<longrightarrow> G {grd f q} (pgd g q))"
-
-text \<open>ITER.GG - \<Gamma> < \<phi> / \<Gamma> \<prec> (\<Gamma> < \<phi>) (Litland Figure 1, p. 3; his fn. 6 names
-  Bennett 2011, deRosset 2013, Litland 2017, Dasgupta 2014, Rosen 2010).\<close>
-definition ITER_GG :: bool where
-  "ITER_GG \<longleftrightarrow> (\<forall>f q. G (sat f) q \<longrightarrow> PPG (sat f) (grd f q))"
-
-text \<open>ITER.GGP - GG+, \<Gamma> < \<phi> / \<Gamma>, \<phi> \<prec> (\<Gamma> < \<phi>) (Litland Figure 1; fn. 8 credits Raven 2009).\<close>
-definition ITER_GGP :: bool where
-  "ITER_GGP \<longleftrightarrow> (\<forall>f q. G (sat f) q \<longrightarrow> PPG (insert q (sat f)) (grd f q))"
-
-text \<open>ITER.STRUCT - ground propositions are individuated by their plurality and
-  their groundee (Elgin p. 19: "a different ... fact for every plurality").\<close>
-definition ITER_STRUCT :: bool where
-  "ITER_STRUCT \<longleftrightarrow> (\<forall>f g q r. (grd f q = grd g r \<longrightarrow> sat f = sat g \<and> q = r)
-                           \<and> (pgd f q = pgd g r \<longrightarrow> sat f = sat g \<and> q = r))"
-
-text \<open>ITER.EXT - extensionality: functions with the same satisfiers present the same
-  ground proposition (D28). Optional: not part of the family's core, and no target assumes
-  it. With ITER.STRUCT it makes a ground proposition a function of exactly its plurality and
-  groundee (ITER_EXT_STRUCT).\<close>
-definition ITER_EXT :: bool where
-  "ITER_EXT \<longleftrightarrow> (\<forall>f g q. sat f = sat g \<longrightarrow> grd f q = grd g q \<and> pgd f q = pgd g q)"
-
 lemma ITER_EXT_STRUCT:
   assumes "ITER_EXT" "ITER_STRUCT"
   shows "grd f q = grd g r \<longleftrightarrow> sat f = sat g \<and> q = r"
     and "pgd f q = pgd g r \<longleftrightarrow> sat f = sat g \<and> q = r"
   using assms unfolding ITER_EXT_def ITER_STRUCT_def by metis+
-
-text \<open>ITER.EX - existential grounding for the functions p \<mapsto> grd k p only: a true ground
-  proposition grounds the existential generalization over its groundee (0.11.1-draft).
-  EX.FULL implies it. It is what the SQ case below needs of sentential \<exists>-grounding; EX.FULL
-  itself is not available there, because Kr\"amer's puzzle refutes it at C3s
-  (EX_FULL_C3s_refuted).\<close>
-definition ITER_EX :: bool where
-  "ITER_EX \<longleftrightarrow> (\<forall>k h a. adm h \<and> app h = (\<lambda>p. grd k p) \<and> T (app h a) \<longrightarrow> G {app h a} (exq h))"
-
-lemma EX_FULL_ITER_EX: "EX_FULL \<Longrightarrow> ITER_EX"
-  unfolding EX_FULL_def ITER_EX_def by blast
 
 section \<open>Comprehension supplies every plurality\<close>
 
@@ -141,6 +78,17 @@ proof -
   obtain f where "app f = h" using assms(1) unfolding C3s_def by blast
   hence "sat f = X" unfolding sat_def h_def using tu by auto
   thus ?thesis by blast
+qed
+
+text \<open>With full comprehension the witness condition N_ITER is no extra demand: any grounding
+  fact has its grounds presented by some f.\<close>
+lemma C3s_N_ITER:
+  assumes "C3s" "CL_PROP" "ITER_T_IN" "N1" shows "N_ITER"
+proof -
+  obtain \<Gamma> q where g: "G \<Gamma> q" using assms(4) unfolding N1_def by blast
+  obtain f where "sat f = \<Gamma>" using C3s_sat[OF assms(1,2)] by blast
+  hence "G (sat f) q \<and> T (grd f q)" using g assms(3) unfolding ITER_T_IN_def by blast
+  thus ?thesis unfolding N_ITER_def by blast
 qed
 
 lemma C3s_fun: "C3s \<Longrightarrow> \<exists>f. app f = h \<and> adm f"
@@ -232,7 +180,36 @@ text \<open>(SQ) = 0 = 0 \<or> \<exists>p(0 = 0 < p). Here a is any truth (Litla
   the premises have a model with IRR.F (Iterated_Ground_Model.thy).\<close>
 
 text \<open>Kr\"amer's puzzle at C3s: take app f = id. A truth a makes \<exists>p p true, so \<exists>p p is a true
-  instance of itself and grounds itself.\<close>
+  instance of itself and grounds itself. Partial ground suffices, and any source of a truth will
+  do: CL.PROP, EMPTY.SOME (with FACT) or N1 (with FACT).\<close>
+lemma EX_PART_C3s_truth:
+  assumes "C3s" "FACT" "EX_PART" "IRR_F" and a: "T a"
+  shows False
+proof -
+  obtain f where f: "app f = (\<lambda>p. p)" "adm f" using C3s_fun[OF assms(1)] by blast
+  have ex: "T b \<Longrightarrow> PG b (exq f)" for b
+    using assms(3) f unfolding EX_PART_def by (metis (no_types))
+  have "T (exq f)" using ex[OF a] assms(2) unfolding FACT_def PG_def by blast
+  hence "PG (exq f) (exq f)" by (rule ex)
+  thus False using assms(4) unfolding IRR_F_def PG_def by blast
+qed
+
+theorem EX_PART_C3s_refuted:
+  assumes "C3s" "FACT" "EX_PART" "IRR_F" "CL_PROP"
+  shows False
+  using CL_two[OF assms(5)] EX_PART_C3s_truth[OF assms(1-4)] by blast
+
+theorem EX_PART_C3s_refuted_empty:
+  assumes "C3s" "FACT" "EX_PART" "IRR_F" "EMPTY_SOME"
+  shows False
+  using assms(2,5) EX_PART_C3s_truth[OF assms(1-4)] unfolding FACT_def EMPTY_SOME_def by blast
+
+theorem EX_PART_C3s_refuted_N1:
+  assumes "C3s" "FACT" "EX_PART" "IRR_F" "N1"
+  shows False
+  using assms(2,5) EX_PART_C3s_truth[OF assms(1-4)] unfolding FACT_def N1_def by blast
+
+text \<open>The version with EX.FULL.\<close>
 theorem EX_FULL_C3s_refuted:
   assumes "C3s" "FACT" "EX_FULL" "IRR_F" "CL_PROP"
   shows False

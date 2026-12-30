@@ -51,6 +51,7 @@ Only Vampire's finite model builder is used, so the models side has one first-or
 3. **C3s.** "Every function is `app f` for some f" is second-order. The translation keeps three instances (constant functions, the identity, functions by cases on a set). Nine of the search refutations containing C3s were not found before these instances were added (in a test, the constant functions and the identity sufficed), so those Isabelle proofs use function comprehension. A problem that needs a further instance gets it in its own header, as Fritz's do.
 4. **TRANS.CUT** is translated for one member only, and **AMALG.INF** as AMALG.FIN, so the mirror can miss a refutation that needs the general form.
 5. **Partial ground** is defined from full ground exactly as in Isabelle (∃Γ. p ∈ Γ ∧ G Γ q). Nothing is lost.
+6. **Propositions about ground** (family `ITER`, adopted in decision D32). The constants `grd` and `pgd` are not translated, so the mirror has no problem with an `ITER` entry and is no cross-check for section 10 of [results.md](results.md).
 
 ## 6. Fritz's results
 

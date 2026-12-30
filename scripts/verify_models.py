@@ -5,7 +5,8 @@ Nitpick's printed model (with show_consts) is parsed and every principle of the
 package, plus FACT and N1, is evaluated by a second implementation of the
 semantics written here in Python, separately from the Isabelle definitions in
 isabelle/Principles.thy. A model counts as verified only if every conjunct
-evaluates to True. Entries of the formula layer (lam/den) are not implemented;
+evaluates to True. If the printed model leaves a few truth values of G or adm open, every way of filling
+them in must verify. Entries of the formula layer (lam/den) are not implemented;
 packages containing them are reported as "not checkable".
 
 Records of class refuted-at-N1 may carry a Nitpick model of the package WITHOUT any
@@ -17,6 +18,8 @@ Usage: verify_models.py [results/queries.jsonl]  -> writes results/models_verifi
 import itertools, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import driver
 
 
 # ---------------------------------------------------------------- parser
@@ -116,6 +119,9 @@ class Model:
     def IPG(self, p, q): return any(p in S and self.IG(S, q) for S in self.subsets)
     def app(self, f, p): return self.f("app", f, p)
     def sat(self, f): return frozenset(p for p in self.D if self.T(self.app(f, p)))
+    def PPG(self, S, q): return any(self.G(H | frozenset(S), q) for H in self.subsets)
+    def grd(self, f, q): return self.f("grd", f, q)
+    def pgd(self, f, q): return self.f("pgd", f, q)
     def inst(self, f): return frozenset(self.app(f, p) for p in self.D)
     def adm(self, f): return self.f("adm", f) if self.has("adm") else True
 
@@ -220,14 +226,73 @@ def ev(M, e):
     if e == "IMM.CONJ":
         return all(not (M.adm(f) and all(M.T(r) for r in M.sat(f)))
                    or all(M.IPG(p, M.f("bigconj", f)) == (p in M.sat(f)) for p in D) for f in F)
+    # Propositions about ground (family ITER, D32; isabelle/Principles.thy)
+    FQ = [(f, q) for f in F for q in D] if e.startswith(("ITER.", "N_ITER")) else []
+    obt = lambda f, q: M.G(M.sat(f), q)          # the satisfiers of f ground q
+    if e == "ITER.T.IN": return all((not obt(f, q) or M.T(M.grd(f, q))) and (not M.PPG(M.sat(f), q) or M.T(M.pgd(f, q))) for f, q in FQ)
+    if e == "ITER.T.OUT": return all((not M.T(M.grd(f, q)) or obt(f, q)) and (not M.T(M.pgd(f, q)) or M.PPG(M.sat(f), q)) for f, q in FQ)
+    if e == "ITER.T": return all(M.T(M.grd(f, q)) == obt(f, q) and M.T(M.pgd(f, q)) == M.PPG(M.sat(f), q) for f, q in FQ)
+    if e == "ITER.SS": return all(not (obt(f, q) and M.sat(g) <= M.sat(f)) or M.G({M.grd(f, q)}, M.pgd(g, q)) for f, q in FQ for g in F)
+    if e == "ITER.GG": return all(not obt(f, q) or M.PPG(M.sat(f), M.grd(f, q)) for f, q in FQ)
+    if e == "ITER.GGP": return all(not obt(f, q) or M.PPG(M.sat(f) | {q}, M.grd(f, q)) for f, q in FQ)
+    if e == "ITER.EXT":
+        return all(M.sat(f) != M.sat(g) or (M.grd(f, q) == M.grd(g, q) and M.pgd(f, q) == M.pgd(g, q)) for f, q in FQ for g in F)
+    if e == "ITER.STRUCT":
+        same = lambda f, g, q, r: M.sat(f) == M.sat(g) and q == r
+        return all((M.grd(f, q) != M.grd(g, r) or same(f, g, q, r)) and (M.pgd(f, q) != M.pgd(g, r) or same(f, g, q, r))
+                   for f, q in FQ for g, r in FQ)
+    gen = lambda k, h: M.adm(h) and all(M.app(h, p) == M.grd(k, p) for p in D)   # h is p |-> grd k p
+    if e == "ITER.EX":
+        return all(not (gen(k, h) and M.T(M.app(h, a))) or M.G({M.app(h, a)}, M.f("exq", h)) for k in F for h in F for a in D)
+    if e == "N_ITER": return any(obt(f, q) and M.T(M.grd(f, q)) for f, q in FQ)
+    if e == "N_ITER_EX": return any(gen(k, h) and M.T(M.app(h, a)) for k in F for h in F for a in D)
     raise KeyError(e)
 
 
 def verify(rec, n0=False):
     """n0=False: the model must satisfy the package, FACT and N1.
     n0=True: the model (field n0_model) must satisfy the package and FACT and falsify N1."""
-    pkg = rec["key"].split(",") if rec["key"] else []
     card, consts = parse_model(rec["n0_model"] if n0 else rec["model"])
+    gaps = unprinted(card, consts)
+    if not gaps:
+        return verify_model(rec, card, consts, n0)
+    if len(gaps) > MAX_GAPS:
+        return {"key": rec["key"], "verified": None, "reason": f"not checkable: {len(gaps)} values of G or adm not printed"}
+    # Nitpick leaves out a value that its search did not fix. Every way of filling the gaps
+    # must verify; none is preferred.
+    results = []
+    for vals in itertools.product([False, True], repeat=len(gaps)):
+        new = {**consts, "G": {S: dict(row) for S, row in consts["G"].items()}, "adm": dict(consts.get("adm", {}))}
+        if "adm" not in consts: del new["adm"]
+        for (S, p), v in zip(gaps, vals):
+            (new["adm"] if S == "adm" else new["G"][S])[p] = v
+        results.append(verify_model(rec, card, new, n0))
+        if not results[-1]["verified"]: break
+    res = results[-1]
+    if res["verified"] and len({r.get("iter") for r in results}) > 1:
+        res["iter"] = "vacuous"          # some completion is vacuous: do not count it as support
+    return {**res, "completions": len(results)}
+
+
+MAX_GAPS = 8
+
+
+def unprinted(card, consts):
+    """Truth values the printed model leaves open: pairs (set, proposition) of G for a set that is
+    printed, and pairs ("adm", function)."""
+    D = [f"p⇩{i}" for i in range(1, card.get("prp", 1) + 1)]
+    G = consts.get("G")
+    if not isinstance(G, dict) or not all(isinstance(r, dict) for r in G.values()):
+        return []
+    gaps = [(S, p) for S, row in G.items() for p in D if p not in row]
+    if isinstance(consts.get("adm"), dict) and isinstance(consts.get("app"), dict):
+        gaps += [("adm", f) for f in consts["app"] if f not in consts["adm"]]
+    return gaps
+
+
+def verify_model(rec, card, consts, n0=False):
+    """One completely specified model."""
+    pkg = rec["key"].split(",") if rec["key"] else []
     M = Model(card, consts)
     out = {}
     for e in ["FACT", "N1"] + pkg:
@@ -235,12 +300,24 @@ def verify(rec, n0=False):
             out[e] = ev(M, e)
         except KeyError as ex:
             return {"key": rec["key"], "verified": None, "reason": f"not checkable: {ex} not implemented or constant not printed"}
+    # A package with ITER entries: is the model vacuous for the family? Decided here, from the
+    # model itself, and not taken from the driver's record.
+    wit = None
+    if not n0 and driver.witness(pkg):
+        try:
+            wit = all(ev(M, w) for w in driver.witness(pkg))
+        except KeyError as ex:
+            return {"key": rec["key"], "verified": None, "reason": f"not checkable: {ex} not implemented or constant not printed"}
+        if rec["class"] == "finite-model":
+            out["witness condition"] = wit
     if n0:
         out["not N1"] = not out.pop("N1")
     ok = all(out.values())
     res = {"key": rec["key"], "verified": ok, "failed": [e for e, v in out.items() if not v], "card": card}
     if n0:
         res["level"] = "N0"
+    if wit is not None:
+        res["iter"] = "witnessed" if wit else "vacuous"
     return res
 
 
@@ -249,7 +326,7 @@ if __name__ == "__main__":
     recs, recs0 = {}, {}
     for line in open(src):
         r = json.loads(line)
-        if r["class"] == "finite-model" and r.get("model") and "Constants:" in r["model"]:
+        if r["class"] in ("finite-model", "iter-vacuous") and r.get("model") and "Constants:" in r["model"]:
             recs[r["key"]] = r
         if r["class"] == "refuted-at-N1" and r.get("n0_model") and "Constants:" in r["n0_model"]:
             recs0[r["key"]] = r
