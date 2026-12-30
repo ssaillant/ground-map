@@ -105,7 +105,18 @@ lemma ITER_EXT_STRUCT:
     and "pgd f q = pgd g r \<longleftrightarrow> sat f = sat g \<and> q = r"
   using assms unfolding ITER_EXT_def ITER_STRUCT_def by metis+
 
-section \<open>Comprehension supplies every non-empty plurality\<close>
+text \<open>ITER.EX - existential grounding for the functions p \<mapsto> grd k p only: a true ground
+  proposition grounds the existential generalization over its groundee (0.11.1-draft).
+  EX.FULL implies it. It is what the SQ case below needs of sentential \<exists>-grounding; EX.FULL
+  itself is not available there, because Kr\"amer's puzzle refutes it at C3s
+  (EX_FULL_C3s_refuted).\<close>
+definition ITER_EX :: bool where
+  "ITER_EX \<longleftrightarrow> (\<forall>k h a. adm h \<and> app h = (\<lambda>p. grd k p) \<and> T (app h a) \<longrightarrow> G {app h a} (exq h))"
+
+lemma EX_FULL_ITER_EX: "EX_FULL \<Longrightarrow> ITER_EX"
+  unfolding EX_FULL_def ITER_EX_def by blast
+
+section \<open>Comprehension supplies every plurality\<close>
 
 lemma CL_two: "CL_PROP \<Longrightarrow> \<exists>t u. T t \<and> \<not> T u"
 proof -
@@ -214,10 +225,29 @@ text \<open>(SQ) = 0 = 0 \<or> \<exists>p(0 = 0 < p). Here a is any truth (Litla
   function whose only satisfier is a, h the function p \<mapsto> grd k p, and SQ is
   disj a (exq h). Litland's conclusion (0 = 0 < SQ) < SQ is litland_SQ. He uses
   \<or>-grounding, the sentential \<exists>-grounding and transitivity of full ground
-  (DISJ.ONE, EX.FULL, TRANS.CUT here).\<close>
+  (DISJ.ONE, ITER.EX, TRANS.CUT here). Until 0.11.0-draft the \<exists>-premise was EX.FULL. With
+  IRR.F and any truth those premises are inconsistent, by Kr\"amer's puzzle alone
+  (EX_FULL_C3s_refuted): the theorem was then true but said nothing about an irreflexive
+  ground. Only the instance of \<exists>-grounding for h is used, so ITER.EX suffices, and with it
+  the premises have a model with IRR.F (Iterated_Ground_Model.thy).\<close>
+
+text \<open>Kr\"amer's puzzle at C3s: take app f = id. A truth a makes \<exists>p p true, so \<exists>p p is a true
+  instance of itself and grounds itself.\<close>
+theorem EX_FULL_C3s_refuted:
+  assumes "C3s" "FACT" "EX_FULL" "IRR_F" "CL_PROP"
+  shows False
+proof -
+  obtain a where a: "T a" using CL_two[OF assms(5)] by blast
+  obtain f where f: "app f = (\<lambda>p. p)" "adm f" using C3s_fun[OF assms(1)] by blast
+  have ex: "T b \<Longrightarrow> G {b} (exq f)" for b
+    using assms(3) f unfolding EX_FULL_def by (metis (no_types))
+  have "T (exq f)" using ex[OF a] assms(2) unfolding FACT_def by blast
+  hence "G {exq f} (exq f)" by (rule ex)
+  thus False using assms(4) unfolding IRR_F_def by blast
+qed
 
 theorem litland_SQ:
-  assumes "C3s" "FACT" "ITER_T_IN" "DISJ_ONE" "EX_FULL" "TRANS_CUT"
+  assumes "C3s" "FACT" "ITER_T_IN" "DISJ_ONE" "ITER_EX" "TRANS_CUT"
     and a: "T a" and k: "sat k = {a}" and h: "app h = (\<lambda>p. grd k p)" "adm h"
   shows "G {grd k (disj a (exq h))} (disj a (exq h))"
 proof -
@@ -225,7 +255,7 @@ proof -
   have G1: "G {a} ?SQ" using assms(4) a unfolding DISJ_ONE_def by blast
   hence "T (grd k ?SQ)" using assms(3) k unfolding ITER_T_IN_def by simp
   hence "T (app h ?SQ)" using h by simp
-  hence G2: "G {app h ?SQ} (exq h)" using assms(5) h(2) unfolding EX_FULL_def by blast
+  hence G2: "G {app h ?SQ} (exq h)" using assms(5) h unfolding ITER_EX_def by blast
   hence G2': "G {grd k ?SQ} (exq h)" using h by simp
   have "T (exq h)" using assms(2) G2 unfolding FACT_def by blast
   hence G3: "G {exq h} ?SQ" using assms(4) unfolding DISJ_ONE_def by blast
@@ -239,10 +269,13 @@ qed
 
 text \<open>With GG+ the SQ case is refuted (our derivation, not stated by Litland; his
   pp. 6-7 say the cycles in sect. 3 arise only with Amalgamation or GG+): GG+ gives
-  SQ \<prec> (a < SQ), and litland_SQ gives (a < SQ) \<prec> SQ. CL.PROP supplies a truth.\<close>
+  SQ \<prec> (a < SQ), and litland_SQ gives (a < SQ) \<prec> SQ. CL.PROP supplies a truth. GG+ is
+  essential: the other premises have a model (Iterated_Ground_Model.thy, MLI_package).
+  Until 0.11.0-draft the package had EX.FULL in place of ITER.EX and was already refuted
+  without GG+ (EX_FULL_C3s_refuted).\<close>
 
 theorem SQ_GGP_refuted:
-  assumes "C3s" "FACT" "ITER_T_IN" "DISJ_ONE" "EX_FULL" "TRANS_CUT" "ITER_GGP" "TRANS_P" "IRR_F" "CL_PROP"
+  assumes "C3s" "FACT" "ITER_T_IN" "DISJ_ONE" "ITER_EX" "TRANS_CUT" "ITER_GGP" "TRANS_P" "IRR_F" "CL_PROP"
   shows False
 proof -
   obtain a where a: "T a"
@@ -265,6 +298,99 @@ proof -
   hence p2: "PG ?SQ (grd k ?SQ)" using PPG_PG by blast
   have "PG ?SQ ?SQ" using assms(8) p1 p2 unfolding TRANS_P_def by blast
   thus False using IRR_F_PG[OF assms(9)] by blast
+qed
+
+text \<open>Amalgamation. SQ as Litland writes it has full ground inside the quantifier, and with
+  Amalgamation and GG it is consistent (Iterated_Ground_Model.thy, MLI_package). The
+  variant with partial ground inside, SQ' = a \<or> \<exists>p(a \<prec> p), gives (a \<prec> SQ') \<prec> SQ', which
+  Prop. 2.2 excludes. Our derivation; j is the function p \<mapsto> pgd k p.\<close>
+theorem SQ_partial_AMALG_refuted:
+  assumes "C3s" "FACT" "ITER_T" "DISJ_ONE" "TRANS_P" "ITER_SS" "ITER_GG" "AMALG_FIN" "IRR_F" "CL_PROP"
+    and ex: "\<forall>k j b. adm j \<and> app j = (\<lambda>p. pgd k p) \<and> T (app j b) \<longrightarrow> G {app j b} (exq j)"
+  shows False
+proof -
+  obtain a where a: "T a" using CL_two[OF assms(10)] by blast
+  obtain k where k: "sat k = {a}" using C3s_sat[OF assms(1) assms(10)] by blast
+  obtain j where j: "app j = (\<lambda>p. pgd k p)" "adm j" using C3s_fun[OF assms(1)] by blast
+  let ?SQ = "disj a (exq j)"
+  have "G {a} ?SQ" using assms(4) a unfolding DISJ_ONE_def by blast
+  hence "PPG (sat k) ?SQ" using G_PPG k by simp
+  hence "T (app j ?SQ)" using assms(3) j(1) unfolding ITER_T_def by simp
+  hence G2: "G {app j ?SQ} (exq j)" using ex j by blast
+  hence p1: "PG (pgd k ?SQ) (exq j)" using j(1) unfolding PG_def by auto
+  have "T (exq j)" using assms(2) G2 unfolding FACT_def by blast
+  hence "PG (exq j) ?SQ" using assms(4) unfolding DISJ_ONE_def PG_def by blast
+  hence "PG (pgd k ?SQ) ?SQ" using assms(5) p1 unfolding TRANS_P_def by blast
+  moreover have "ITER_T_OUT" using assms(3) ITER_T_split by blast
+  ultimately show False
+    using litland_prop22[OF assms(1,6,7,5,9,8,2) _ assms(10) k] by blast
+qed
+
+section \<open>No finite model\<close>
+
+text \<open>With Strong Subsumption and GG, any grounding fact starts an endless strict chain:
+  if \<Gamma> < q then (\<Gamma> < q) < (\<Gamma> \<prec> q), and by GG the ground proposition for that fact has
+  (\<Gamma> < q) as a partial ground; repeat. No truth clause for ground propositions is used.\<close>
+theorem iter_chain:
+  assumes "C3s" "CL_PROP" "ITER_SS" "ITER_GG" "TRANS_P" "IRR_F" "N1"
+  shows "\<exists>x :: nat \<Rightarrow> prp. (\<forall>m n. m < n \<longrightarrow> PG (x m) (x n)) \<and> inj x"
+proof -
+  let ?P = "\<lambda>s :: pfun \<times> prp. G (sat (fst s)) (snd s)"
+  let ?g = "\<lambda>s :: pfun \<times> prp. grd (fst s) (snd s)"
+  have start: "\<exists>s. ?P s"
+  proof -
+    obtain \<Gamma> q where g: "G \<Gamma> q" using assms(7) unfolding N1_def by blast
+    obtain f where "sat f = \<Gamma>" using C3s_sat[OF assms(1,2)] by blast
+    hence "?P (f, q)" using g by simp
+    thus ?thesis by blast
+  qed
+  have step: "\<exists>s'. ?P s' \<and> PG (?g s) (?g s')" if s: "?P s" for s
+  proof -
+    have g: "G {?g s} (pgd (fst s) (snd s))" using assms(3) s unfolding ITER_SS_def by blast
+    obtain f where f: "sat f = {?g s}" using C3s_sat[OF assms(1,2)] by blast
+    have g': "G (sat f) (pgd (fst s) (snd s))" using g f by simp
+    hence "PPG (sat f) (grd f (pgd (fst s) (snd s)))" using assms(4) unfolding ITER_GG_def by blast
+    hence "PG (?g s) (grd f (pgd (fst s) (snd s)))" using PPG_PG f by blast
+    hence "?P (f, pgd (fst s) (snd s)) \<and> PG (?g s) (?g (f, pgd (fst s) (snd s)))" using g' by simp
+    thus ?thesis by blast
+  qed
+  have "\<exists>s. \<forall>n. ?P (s n) \<and> PG (?g (s n)) (?g (s (Suc n)))"
+    by (rule dependent_nat_choice) (use start step in blast)+
+  then obtain s where s: "\<And>n. PG (?g (s n)) (?g (s (Suc n)))" by blast
+  define x where "x n = ?g (s n)" for n
+  have lt: "PG (x m) (x n)" if "m < n" for m n
+    using that
+  proof (induction n)
+    case 0 thus ?case by simp
+  next
+    case (Suc n)
+    have e: "PG (x n) (x (Suc n))" unfolding x_def by (rule s)
+    show ?case
+    proof (cases "m = n")
+      case True thus ?thesis using e by simp
+    next
+      case False
+      hence "PG (x m) (x n)" using Suc by simp
+      thus ?thesis using e assms(5) unfolding TRANS_P_def by blast
+    qed
+  qed
+  have "inj x"
+  proof (rule injI)
+    fix m n assume e: "x m = x n"
+    show "m = n"
+      using lt[of m n] lt[of n m] e IRR_F_PG[OF assms(6)] by (cases m n rule: linorder_cases) auto
+  qed
+  thus ?thesis using lt by blast
+qed
+
+corollary iter_infinite:
+  assumes "C3s" "CL_PROP" "ITER_SS" "ITER_GG" "TRANS_P" "IRR_F" "N1"
+  shows "infinite (UNIV :: prp set)"
+proof
+  assume f: "finite (UNIV :: prp set)"
+  obtain x :: "nat \<Rightarrow> prp" where "inj x" using iter_chain[OF assms] by blast
+  hence "finite (UNIV :: nat set)" by (rule finite_imageD[OF finite_subset[OF subset_UNIV f]])
+  thus False by simp
 qed
 
 section \<open>Elgin, sect. 8: structural individuation of ground propositions\<close>
