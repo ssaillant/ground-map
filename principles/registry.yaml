@@ -89,6 +89,8 @@
 # inconsistent by Krämer's puzzle (P.LITLAND.2018.SQ.GGP) or became so with IRR.F (P.LITLAND.2018.SQ),
 # adds the proposed entry ITER.EX, and certifies the first models with ITER entries
 # (isabelle/Iterated_Ground_Model.thy). No adopted entry, target or verdict changes.
+# Version 0.11.2-draft changes no statement, target or verdict: it records decision D30 (ITER.EX is
+# stated for every plurality).
 # Version 0.11.3-draft adds finding F29 (a cycle from existential grounding for p ↦ (a ≺ p); decision
 # D31; isabelle/Iterated_Cycle.thy, isabelle/Iterated_Cycle_Models.thy). No entry, target or verdict changes.
 # Reviewer
@@ -788,6 +790,22 @@ decisions:
         Bevan's puzzle is recorded as the candidate P.BEVAN.2025, not encoded (involvement of
         entities and relative fundamentality are not in the signature).
       - Version 0.11.0-draft (a new family, even though only proposed).
+  - id: D30
+    date: 2026-12-30
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-30 - "for every plurality" - answering, in the project chat,
+      whether ITER.EX should be stated for every plurality (recommended by the model) or only for
+      single grounds, as in litland2018analysis p. 5, ∃p(0 = 0 < p).
+    implemented_in: 0.11.2-draft
+    question: the scope of the proposed entry ITER.EX (existential grounding for ground propositions)
+    decision: >-
+      Every plurality - ITER.EX covers every generalization ∃p(Γ < p). The entry stays proposed;
+      the adoption of ITER is not decided.
+    checks: isabelle/Iterated_Ground.thy - ITER_EX, litland_SQ, SQ_GGP_refuted; isabelle/Iterated_Ground_Model.thy - MLI_package (the model satisfies the general form); no sorry. The statement was already the general one, so no theorem changed.
+    choices_made_in_applying_it:
+      - >-
+        The entry's reading keeps the narrower form as an alternative, with the note that
+        litland_SQ and SQ_GGP_refuted use only a plurality with one satisfier.
   - id: D31
     date: 2026-12-30
     decided_by: >-
@@ -816,6 +834,10 @@ changelog:
       - No entry, target or verdict changed. Decision D31 recorded. New finding F29 - existential grounding for p ↦ (a ≺ p) is inconsistent with C3s, CL.PROP, FACT, CONJ.BIN, ITER.SS, ITER.GG, TRANS.P and IRR.F, without Amalgamation or GG+, with a model for each premise dropped. New theories isabelle/Iterated_Cycle.thy and isabelle/Iterated_Cycle_Models.thy.
       - The open item on consistency in the family ITER notes that MSG is a model of the variant SQ' without Amalgamation; Litland's self-referential case stays open.
       - Bibliography - bondar2026, skiba2026, rabin_rabern2016, berker2018, bevan2022 and kappes2023 added, with what was and was not read.
+  - version: 0.11.2-draft
+    date: 2026-12-30
+    changes:
+      - No entry, statement, target, theorem or verdict changed. Decision D30 recorded - the proposed entry ITER.EX is stated for every plurality, as it already was. Whether to adopt ITER is not decided.
   - version: 0.11.1-draft
     date: 2026-12-30
     changes:
@@ -3926,7 +3948,7 @@ proposed:
               chosen: every plurality k, so every generalization ∃p(Γ < p)
               alternatives: ['only k with a single satisfier, which is all that litland_SQ and SQ_GGP_refuted use', 'generalizations over a restricted range of p, as in EX.PRED and EX.LEV']
               why: >-
-                FLAGGED (0.11.1-draft). The general form does not single out one ground, and the model
+                Chosen by the reviewer (D30, 2026-12-30). The general form does not single out one ground, and the model
                 MLI satisfies it. The refutation needs only the weaker form, so it holds for that as well.
         - id: ITER.EXT
           rank: standalone (optional; not in the core, assumed only where named)

@@ -1266,6 +1266,16 @@ AI-use disclosure. One entry per working session.
   re-verified; generated docs and TPTP problems regenerated.
 - Human review: pending.
 
+## 2026-12-30 - Decision D30: scope of ITER.EX (registry 0.11.2-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the model had asked the reviewer whether ITER.EX should cover every plurality (its
+  recommendation) or only single grounds; he chose "for every plurality".
+- What the model did: recorded D30. The entry was already stated in the general form, so no
+  statement, theorem or verdict changed.
+- Checks: registry parses; generated docs regenerated; no theory file touched.
+- Human review: pending.
+
 ## 2026-12-30 - Finding F29: a cycle from existential grounding for p ↦ (a ≺ p) (registry 0.11.3-draft)
 
 - Model: to be filled in by the reviewer.
