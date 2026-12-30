@@ -89,11 +89,13 @@
 # inconsistent by Krämer's puzzle (P.LITLAND.2018.SQ.GGP) or became so with IRR.F (P.LITLAND.2018.SQ),
 # adds the proposed entry ITER.EX, and certifies the first models with ITER entries
 # (isabelle/Iterated_Ground_Model.thy). No adopted entry, target or verdict changes.
+# Version 0.11.3-draft adds finding F29 (a cycle from existential grounding for p ↦ (a ≺ p); decision
+# D31; isabelle/Iterated_Cycle.thy, isabelle/Iterated_Cycle_Models.thy). No entry, target or verdict changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.11.1-draft
+registry_version: 0.11.3-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -786,7 +788,34 @@ decisions:
         Bevan's puzzle is recorded as the candidate P.BEVAN.2025, not encoded (involvement of
         entities and relative fundamentality are not in the signature).
       - Version 0.11.0-draft (a new family, even though only proposed).
+  - id: D31
+    date: 2026-12-30
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-30 - chose "Yes, in a separate PR" on the decision card
+      "Record the iterated-ground cycle in the registry as a finding?" (recommended by the model),
+      over waiting for bevan2022 and berker2018, and over keeping the result as project notes.
+    implemented_in: 0.11.3-draft
+    question: whether to record the cycle from ∃p(a ≺ p) as a finding
+    decision: >-
+      Yes, as finding F29, in a pull request separate from the adoption of ITER, with a novelty
+      claim that names bondar2026, goodman2023 and the sources not read. ITER stays proposed as
+      far as this decision goes.
+    checks: isabelle/Iterated_Cycle.thy and isabelle/Iterated_Cycle_Models.thy, theorems named in F29; no sorry.
+    choices_made_in_applying_it:
+      - >-
+        Existential grounding for p ↦ (Γ ≺ p) is a hypothesis of the theorems and not a registry
+        entry, as in P.LITLAND.2018.SQ.PARTIAL. F29 states which scope each result uses.
+      - >-
+        F29 is not listed as a candidate new result (D14), because the literature check is
+        incomplete.
+      - The open item on consistency in the family ITER now points to the model MSG.
 changelog:
+  - version: 0.11.3-draft
+    date: 2026-12-30
+    changes:
+      - No entry, target or verdict changed. Decision D31 recorded. New finding F29 - existential grounding for p ↦ (a ≺ p) is inconsistent with C3s, CL.PROP, FACT, CONJ.BIN, ITER.SS, ITER.GG, TRANS.P and IRR.F, without Amalgamation or GG+, with a model for each premise dropped. New theories isabelle/Iterated_Cycle.thy and isabelle/Iterated_Cycle_Models.thy.
+      - The open item on consistency in the family ITER notes that MSG is a model of the variant SQ' without Amalgamation; Litland's self-referential case stays open.
+      - Bibliography - bondar2026, skiba2026, rabin_rabern2016, berker2018, bevan2022 and kappes2023 added, with what was and was not read.
   - version: 0.11.1-draft
     date: 2026-12-30
     changes:
@@ -3991,7 +4020,7 @@ proposed:
           theorem: iter_struct_cantor
           status: checked; refuted
       open:
-        - 'Consistency. Litland''s positive claim (pp. 6-7, Figure 2) is about the self-referential case, where (φ ≺ ψ) ≺ ψ holds; without Amalgamation and GG+ it is said to be cycle-free. It stays open here. MLI does not bear on it, since MLI satisfies Amalgamation and so excludes (φ ≺ ψ) ≺ ψ by Prop. 2.2. A model of the variant SQ'' = a ∨ ∃p(a ≺ p) without Amalgamation would be the nearest target in the present signature.'
+        - 'Consistency. Litland''s positive claim (pp. 6-7, Figure 2) is about the self-referential case, where (φ ≺ ψ) ≺ ψ holds; without Amalgamation and GG+ it is said to be cycle-free. It stays open here. MLI does not bear on it, since MLI satisfies Amalgamation and so excludes (φ ≺ ψ) ≺ ψ by Prop. 2.2. A model of the variant SQ'' = a ∨ ∃p(a ≺ p) without Amalgamation would be the nearest target in the present signature. Since 0.11.3-draft there is such a model, MSG (F29, theorem MSG_litland); it has no CONJ.BIN or DISJ.BOTH, and with either of them SQ'' is refuted again (cycle_as_submitted, cycle_disj_both). It does not settle the self-referential case.'
         - 'Elgin''s non-modal self-ground results (universal formulation, fn. 15 p. 7; totality account, pp. 13-14) need neg (grd f q) under allq and, for the universal formulation, distinctness propositions; checked outside the repository in the abstract form (notes/weekly-scan/checks/Elgin_Nonground.thy in the project files), not yet restated over grd.'
         - 'Stage 2 - a formula constructor for grd and pgd (see the reading above).'
     - id: TF
@@ -5761,10 +5790,100 @@ findings:
       2022 "Ramified Structure" (Phil. Stud. 180: 1651-1674), Walsh 2016; either may treat
       the ground case.
 
+  - id: F29
+    date: 2026-12-30
+    status: checked; pending review (0.11.3-draft)
+    claim: >-
+      Let a be a truth and E = ∃p(a ≺ p), with partial ground inside the quantifier. (a) C3s,
+      CL.PROP, FACT, CONJ.BIN, ITER.SS, ITER.GG, TRANS.P and IRR.F are inconsistent with
+      existential grounding for the one function p ↦ (a ≺ p). Amalgamation, GG+, the disjunction
+      rules and ITER.T are not used. (b) Each of these nine premises is needed. (c) The core -
+      whatever helps a to ground anything partly grounds E, so a and E never jointly help to
+      ground anything. With CONJ.BIN every truth partly grounds E. (d) If existential grounding
+      for p ↦ (Γ ≺ p) covers the empty plurality, "something has a ground" gives a cycle with no
+      connective, and CONJ.BIN is redundant; a version with ∃q∃x(x ≺ q) avoids the empty
+      plurality.
+    proof: >-
+      isabelle/Iterated_Cycle.thy - (a) cycle_as_submitted; (c) cofactor_absorbed,
+      no_joint_ground, every_truth_absorbed; (d) something_is_grounded_empty (with N1),
+      something_is_grounded, something_is_grounded_functions. Steps of (a), with c = a ∧ E -
+      {a} < a ∧ a makes E true; {a, E} < c by CONJ.BIN; E ≺ ({a, E} < c) by GG; ({a, E} < c) <
+      (a ≺ c) by Strong Subsumption; (a ≺ c) < E by existential grounding; so E ≺ E by
+      transitivity. Variants - DISJ.BOTH in place of CONJ.BIN, for a ∨ ∃p(a ≺ p)
+      (cycle_disj_both); partial existential grounding, with ITER.T.IN and CL.QUANT in place of
+      FACT (cycle_truth_clauses). (b) isabelle/Iterated_Cycle_Models.thy, one model of the other
+      eight premises for each premise dropped - existential grounding, MLI (drop_EXP); CONJ.BIN,
+      MSG (drop_CONJ); ITER.GG, MNG (drop_GG); ITER.SS, MNS (drop_SS); TRANS.P, MT3, finite
+      (drop_TRANS); IRR.F, MB, finite (drop_IRR); FACT, MNF (drop_FACT); C3s, MPL (drop_C3s);
+      CL.PROP, MAT (drop_CL). K_faithful_exp and K_faithful_iter identify the models' definitions
+      with the registry's.
+    consequence: >-
+      SCOPE - the existential premise is a hypothesis of the theorems, not an entry. (a) uses it
+      for a plurality with one satisfier; MSG satisfies it for every non-empty plurality. ITER.EX
+      is about < and not ≺, and is not affected - MLI satisfies it with AMALG.INF. LIMITS - the
+      models that drop FACT, C3s and CL.PROP satisfy the existential premise vacuously; they show
+      logical independence, not ways out. MSG is shown at N1, N2 and N5_chain; N3 and N4 are not
+      proved for it. None of these models is recorded in results/isabelle_models.jsonl, since the
+      existential premise is not an entry. LITLAND 2018 - his Prop. 2.1 (preprint p. 4) is the
+      core of (c) for a single ψ in place of the generalization. His remedy is to give up
+      Amalgamation and GG+ - "if we reject both Amalgamation and GG+ then the applications of
+      ∨-grounding do not lead to cycles" (p. 6). For the quantified variant SQ' = a ∨ ∃p(a ≺ p),
+      MSG shows (a ≺ SQ') ≺ SQ' with irreflexive ground (MSG_litland), but the remedy is not
+      enough once CONJ.BIN or DISJ.BOTH is added. INFERENCE - his self-referential sentence is
+      untouched, and he can reject the instance used here, since he takes applications of
+      ∃-grounding to be "innocent until proven guilty" (p. 6). F27 - without IRR.F the premises
+      give F27's pair, E ≺ E ∧ q and E ∧ q ≺ E for every truth q (f27_pair), and with ASYM.ANTI
+      its collapse E ∧ q = E (f27_collapse). Neither result implies the other - F27 uses fewer
+      principles, but existential grounding for ∃p p. LITERATURE (checked 2026-12-30, incomplete)
+      - the structure is that of fine2010's Particular Argument for Facts (p. 103), with GG and
+      Strong Subsumption where he has Factual Grounding; in kramer2013 the generalization ∃p p is
+      itself the troublesome instance. NOVELTY, provisional - a restricted generalization about
+      ground is not new (Litland's SQ generalizes over p ↦ (0 = 0 < p), p. 5), and neither is an
+      iterated-ground cycle without Amalgamation (bondar2026 sect. 2, by self-reference and
+      ∨-grounding). goodman2023 sect. 5.2 (PDF pp. 18-19) is the nearest relative of (c) - no
+      proposition is partly grounded by every true disjunction - and needs no iterated ground.
+      Not found elsewhere - the route from E back to its own instance through joint grounding by
+      a conjunction, GG and Strong Subsumption, and the cycles in (d). skiba2026, kramer2020 and
+      fritz2022 have no case of this form (fritz2022 by a search of the text only).
+      rabin_rabern2016 sect. 6 derive infinite chains, not a cycle, from a related principle. NOT
+      READ - bevan2022; berker2018, which according to bondar2026 uses existential grounding to
+      argue that a grounding fact can help to ground what it is about; the published version of
+      litland2018analysis. The 24 works that OpenAlex lists as citing litland2018analysis were
+      screened by title only. FALSIFIERS - of the novelty claim, a passage that generalizes over
+      p ↦ (a ≺ p), or over "p is grounded", and derives a cycle; of the reading, a sense of Strong
+      Subsumption or GG weaker than ITER.SS or ITER.GG (Strong Subsumption is used where {a} is a
+      proper part of the grounds {a, E}, GG where the grounds contain E).
+
 # ---------------------------------------------------------------------------
 # Bibliography and access status
 # ---------------------------------------------------------------------------
 bibliography:
+  bondar2026:
+    cite: "Bondar, O. (2026). Meta-ground and amalgamation. Filosofia Unisinos 27(1): e27106. doi:10.4013/fsu.2026.271.06"
+    read: 'published version (open access, CC BY 4.0), SciELO web page read 2026-12-30 through a page-reading tool, not from a PDF; check the wording before quoting'
+    relevance: 'F29 - sect. 2 has an iterated-ground cycle that does not use Amalgamation, by self-reference, ∨-grounding and the full form of GG'
+  skiba2026:
+    cite: "Skiba, L. Higher-order metaphysics of ground: introduction and overview. Philosophical Studies 183 (2026): 2537-2549. doi:10.1007/s11098-026-02535-9"
+    read: 'published version, full text, 2026-12-30 (supplied 2026-11-27)'
+    relevance: 'F29 literature - surveys the puzzles of Krämer and Fritz and theories of meta-ground; no puzzle about iterated ground'
+  rabin_rabern2016:
+    cite: "Rabin, G. O. and Rabern, B. (2016). Well Founding Grounding Grounding. Journal of Philosophical Logic 45(4): 349-379"
+    read: 'sect. 6 only, 2026-12-30, through a page-reading tool'
+    relevance: 'F29 literature - infinite chains, not a cycle, from the principle that p ≺ q partly grounds q'
+  berker2018:
+    cite: "Berker, S. The Explanatory Ambitions of Moral Principles. Noûs 53(4): 904-936 (as cited in bondar2026, who gives 2018)"
+    read: 'NOT READ; its use of existential grounding is known only from bondar2026'
+    relevance: 'open check for F29'
+    needed_from_reviewer: the PDF
+  bevan2022:
+    cite: "Bevan, M. (2022). The Metalogic of Ground: Pure and Iterative Systems. Venue not verified"
+    read: 'NOT READ (no access 2026-12-30); one-sentence abstract only, on a graph-theoretic model theory for pure and iterative grounding logics'
+    relevance: 'open check for F29'
+    needed_from_reviewer: the PDF
+  kappes2023:
+    cite: "Kappes, Y. (2023), on the grounds of grounding facts, dialectica; title and pages not verified"
+    read: 'web page (philosophie.ch) queried 2026-12-30 through a page-reading tool, which reported no quantification over grounding claims, no cycle and no Amalgamation; not read directly'
+    relevance: 'F29 literature - no antecedent reported'
   lo_rp_skiles2025:
     cite: "Lo, T.-C., Rodriguez-Pereyra, G. and Skiles, A. Against zero-grounding. Philosophical Studies, online first 2025-12-13. doi:10.1007/s11098-025-02466-x"
     read: 'author version headed "Forthcoming in Philosophical Studies" (22 pp., own pagination), full text, 2026-12-21 (sources/Lo-RodriguezPereyra-Skiles-2025-Against-zero-grounding-PhilStud-forthcoming.pdf, supplied by the reviewer); journal pagination not checked'
@@ -5927,7 +6046,7 @@ bibliography:
     read: author's file, full text (princeton.edu/~bkment/articles/rmp.pdf)
   goodman2023:
     cite: "Goodman, J. Grounding Generalizations. Journal of Philosophical Logic. doi:10.1007/s10992-022-09689-x"
-    read: 'published version; first ~40% mined earlier; full PDF supplied by reviewer 2026-11-27; sections 1-2 read again 2026-11-27 for F3/F4 (PDF pp. 4-10); sect. 4 (PDF pp. 14-16, Kripke-inspired approaches) read for F11; appendices not read'
+    read: 'published version; first ~40% mined earlier; full PDF supplied by reviewer 2026-11-27; sections 1-2 read again 2026-11-27 for F3/F4 (PDF pp. 4-10); sect. 4 (PDF pp. 14-16, Kripke-inspired approaches) read for F11; sect. 5.2 (PDF pp. 18-19) read 2026-12-30 for F29; appendices not read'
     relevance: 'two diagnoses of the puzzle of grounding generalizations, each developed into a consistent higher-order theory: defended consistent packages and a likely source of infinite-model certificates (D4). Its reference [17] is fritz2020.'
   fritz2020:
     cite: "Fritz, P. On higher-order logical grounds. Analysis 80(4): 656-666. doi:10.1093/analys/anz085"
