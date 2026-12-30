@@ -97,11 +97,14 @@
 # `proposed` to `families`, unchanged in statement. The family TF stays proposed. Four packages
 # without ITER entries that were unknown are refuted by a new theorem (Krämer's puzzle at C3s); no
 # other verdict on a package without ITER entries changes.
+# Version 0.12.1-draft adds findings F30 and F31 and the proposed entries ITER.GEN and ITER.GEN.PART,
+# after bevan2022 and berker2018 (decision D33), and corrects the literature note of F29. No adopted
+# entry, target or verdict changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.12.0-draft
+registry_version: 0.12.1-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -863,7 +866,32 @@ decisions:
       - >-
         Left out - the variant of ITER.EX for partial ground, which is a hypothesis of
         SQ_partial_AMALG_refuted and not an entry; the TPTP mirror; the formula constructor.
+  - id: D33
+    date: 2026-12-30
+    decided_by: >-
+      Said Saillant (reviewer), 2026-12-30 - chose "Record results and corrections" on the decision
+      card "Record the Bevan and Berker results in the registry?" (recommended by the model), over
+      correcting only F29 and the sources, and over keeping everything in the project notes.
+    implemented_in: 0.12.1-draft
+    question: whether to record the results of reading bevan2022 and berker2018
+    decision: >-
+      Yes - two findings pending review (F30, F31), Generativity as a proposed entry, Berker
+      credited in F29 (d), and both sources recorded as read.
+    checks: isabelle/Iterated_Generativity.thy and isabelle/Bevan_2022_Structures.thy, theorems named in F30 and F31; no sorry.
+    choices_made_in_applying_it:
+      - >-
+        Generativity is entered in a full and a partial form (ITER.GEN, ITER.GEN.PART), in a
+        proposed family of its own, so that the adopted family ITER is unchanged.
+      - Superinternality and Internality are defined in the theory and are not entries.
+      - Neither finding is listed as a candidate new result (D14), because the literature check is narrow.
 changelog:
+  - version: 0.12.1-draft
+    date: 2026-12-30
+    changes:
+      - No adopted entry, target or verdict changed. Decision D33 recorded. New findings F30 (Generativity against unrestricted Amalgamation, with a model for finite Amalgamation) and F31 ("something grounds something" against GG). New theories isabelle/Iterated_Generativity.thy and isabelle/Bevan_2022_Structures.thy.
+      - New proposed entries ITER.GEN and ITER.GEN.PART with three targets; not in the search.
+      - F29 - its literature note credits berker2018 for the generalization in (d) and records that bevan2022 does not anticipate it. Its claim and proof are unchanged.
+      - Bibliography - bevan2022 and berker2018 read in full; citations completed.
   - version: 0.12.0-draft
     date: 2026-12-30
     changes:
@@ -4244,6 +4272,73 @@ proposed:
         - 'Whether TF.GRD and DISJ.ONE have a joint model.'
         - 'Literature. Antecedents of (15) were not searched for.'
 
+    - id: ITER.PROPOSED
+      name: Further principles of iterated ground (Bevan)
+      status: proposed 2026-12-30 (D33); NOT adopted; not in scripts/driver.py. Statements are definitions in isabelle/Iterated_Generativity.thy over grd, the constant of the adopted family ITER.
+      order: strength
+      readings:
+        - point: scope of the entries
+          chosen: Generativity only, in a full and a partial form
+          alternatives: ['add his Superinternality and Internality (p. 630), the full-ground forms of ITER.GG and ITER.GGP']
+          why: >-
+            The results of F30 use nothing stronger than ITER.GG. ITER_SUP and ITER_INT are defined
+            in the theory, imply ITER.GG and ITER.GGP (bevan_order), and are not entries.
+      entries:
+        - id: ITER.GEN
+          rank: 2
+          name: Generativity
+          statement: |
+            G (sat f) q ⟶ G (insert (grd f q) (sat f)) q
+          sources:
+            - work: bevan2022
+              locator: p. 631 (rule), p. 630 (gloss)
+              check: published-page
+              quote: "Δ < φ / Δ, (Δ < φ) < φ"
+              note: >-
+                the rule, read from the page image. The gloss, p. 630 - "Let us say that grounding is a
+                generative relation just in case whenever Δ grounds φ, the fact that Δ grounds φ can
+                also be said to ground φ when taken together with Δ itself." He states the principle
+                and does not defend it; fn. 8 distinguishes it from the sense of "generative" in
+                Bennett 2017 (SECONDHAND).
+          readings:
+            - point: which grounds
+              chosen: every plurality presented by a propositional function, as in the family ITER (D27)
+              alternatives: ['pluralities below a fixed regular cardinal, as in his iterated language (p. 627)']
+              why: FLAGGED - the difference matters. F30 refutes the entry with AMALG.INF and models it with AMALG.FIN.
+        - id: ITER.GEN.PART
+          rank: 1
+          name: Partial Generativity
+          statement: |
+            G (sat f) q ⟶ PG (grd f q) q
+          sources:
+            - work: bevan2022
+              locator: p. 631
+              check: published-page
+              note: the registry's weakening; Bevan states only the full form. ITER.GEN implies it (bevan_order).
+          readings: []
+      targets:
+        - id: P.BEVAN.2022.GEN.AMALG
+          claim: 'partial Generativity is inconsistent with GG and unrestricted Amalgamation once anything is grounded'
+          package: [C3s, CL.PROP, ITER.GG, ITER.GEN.PART, AMALG.INF, IRR.F, N1]
+          theorem: generativity_AMALG_INF_refuted
+          status: checked; refuted
+          note: OUR derivation (F30).
+        - id: P.BEVAN.2022.FALSUM
+          claim: 'p. 631 - Internality, Generativity and Irreflexivity give ⊥'
+          package: [ITER.GGP, ITER.GEN.PART, TRANS.P, IRR.F, 'some G (sat f) q']
+          theorem: bevan_falsum
+          status: checked; refuted
+          note: Bevan derives it with full ground and Cut; the partial forms suffice.
+        - id: P.BEVAN.2022.GEN.MODEL
+          claim: 'Generativity is consistent with the core of ITER and finite Amalgamation'
+          package: [C3s, CL.PROP, FACT, ITER.T, ITER.SS, ITER.GG, ITER.EXT, ITER.EX, ITER.GEN, AMALG.FIN, TRANS.P, IRR.F, ASYM.P, EMPTY.NONE, CONJ.BIN, DISJ.ONE, DISJ.BOTH, TR.FULL]
+          theorem: MGR_package
+          status: modelled (checked, infinite model; N1, N2 and N5_chain proved, N3 and N4 not claimed)
+          note: 'Model MGR (F30). Not recorded in results/isabelle_models.jsonl, because LAM.CORE is not proved for it.'
+      open:
+        - 'LAM.CORE, TRANS.CUT, N3 and N4 for the model MGR.'
+        - 'Whether anyone defends Generativity, and whether it was noticed before that it excludes a greatest ground. Not searched beyond the sources named in F30.'
+
 # ---------------------------------------------------------------------------
 # Findings that bear on the search (step 4)
 # ---------------------------------------------------------------------------
@@ -5958,16 +6053,89 @@ findings:
       ∨-grounding). goodman2023 sect. 5.2 (PDF pp. 18-19) is the nearest relative of (c) - no
       proposition is partly grounded by every true disjunction - and needs no iterated ground.
       Not found elsewhere - the route from E back to its own instance through joint grounding by
-      a conjunction, GG and Strong Subsumption, and the cycles in (d). skiba2026, kramer2020 and
+      a conjunction, GG and Strong Subsumption, and the cycles in (d). The generalization in (d) is
+      not ours - berker2018 (p. 11) has "Something grounds something", and holds that a grounding
+      fact grounds it and that this second grounding fact grounds it too; he derives no cycle and
+      states neither GG nor Strong Subsumption (see F31). bevan2022 does not anticipate F29 - his
+      iterated language has no quantifiers, no connectives and no partial ground. skiba2026, kramer2020 and
       fritz2022 have no case of this form (fritz2022 by a search of the text only).
       rabin_rabern2016 sect. 6 derive infinite chains, not a cycle, from a related principle. NOT
-      READ - bevan2022; berker2018, which according to bondar2026 uses existential grounding to
-      argue that a grounding fact can help to ground what it is about; the published version of
-      litland2018analysis. The 24 works that OpenAlex lists as citing litland2018analysis were
+      READ - the published version of litland2018analysis. The 24 works that OpenAlex lists as citing litland2018analysis were
       screened by title only. FALSIFIERS - of the novelty claim, a passage that generalizes over
       p ↦ (a ≺ p), or over "p is grounded", and derives a cycle; of the reading, a sense of Strong
       Subsumption or GG weaker than ITER.SS or ITER.GG (Strong Subsumption is used where {a} is a
       proper part of the grounds {a, E}, GG where the grounds contain E).
+
+  - id: F30
+    date: 2026-12-30
+    status: checked; pending review (0.12.1-draft)
+    claim: >-
+      Generativity, the rule that if Δ < φ then Δ, (Δ < φ) < φ (bevan2022 p. 631), is inconsistent
+      with ITER.GG, unrestricted Amalgamation (AMALG.INF) and IRR.F once anything is grounded, at
+      C3s with CL.PROP. Its partial form, (Δ < φ) ≺ φ, suffices. With finite Amalgamation
+      (AMALG.FIN) the full rule has a model with the core of ITER.
+    proof: >-
+      isabelle/Iterated_Generativity.thy - generativity_AMALG_INF_refuted, from no_greatest_ground.
+      Let U be the union of all grounds of φ. U < φ by AMALG.INF; U < φ partly grounds φ by
+      Generativity, so it belongs to U; everything in U partly grounds U < φ by GG; so U < φ
+      partly grounds itself. TRANS.P, ITER.SS, FACT and ITER.T are not used. Consistency -
+      MGR_package. A proposition is a truth value with a rational rank, grounds are finite, and
+      a true ground proposition ranks strictly between its grounds and what they ground.
+    consequence: >-
+      AMALG.INF and AMALG.FIN come apart here. In MGR no ground of φ is complete, since each can be
+      enlarged by the fact that it grounds φ. MLI satisfies AMALG.INF, so Generativity fails in it.
+      LIMITS - for MGR, LAM.CORE, TRANS.CUT, the clauses for ∀ and infinitary conjunction, N3 and
+      N4 are not claimed. BEVAN'S SEMANTICS - by the same argument an irreflexive, additive,
+      superinternal and generative structure in the sense of his Definitions 2.1 and 4.6 has an
+      empty grounding relation (isabelle/Bevan_2022_Structures.thy, add_sup_gen_empty), while his
+      calculus G_SG in the finitary language does not derive every sequent from p < q
+      (GSG_consistent). So the right-to-left half of his Proposition 4.7(iv) (p. 634) fails for
+      S = G when κ = ω, which he allows (p. 629). READINGS, FLAGGED - the index set in Definition
+      2.1 is taken as non-empty, as for the rules (p. 612); the checked language leaves out the
+      simple sequents with infinitely many atoms that his grammar (p. 627) also admits, which by
+      hand do not become derivable. INFERENCE, not checked - additivity restricted to unions of
+      size below κ should restore the result, and the counterexample should extend to every
+      regular κ; the proofs of Proposition 4.5(iii)-(iv) appear to have the same gap, which does
+      not show that those statements are false. LITERATURE (checked 2026-12-30, narrow) - not
+      found in the registry, in the project's sources (a phrase search) or in one web search; one
+      work citing bevan2022 is listed by OpenAlex and was seen by title only. No claim of novelty.
+      FALSIFIERS - a published remark that Generativity excludes a greatest ground, or a
+      corrigendum to bevan2022.
+
+  - id: F31
+    date: 2026-12-30
+    status: checked; pending review (0.12.1-draft)
+    claim: >-
+      Let e be "something grounds something", with every truth of the form x < q grounding e, as in
+      berker2018 (p. 11). (a) With ITER.GG, ITER.T.IN, TRANS.P and IRR.F, e by itself grounds
+      nothing. (b) Adding FACT, DISJ.ONE and CL.PROP is inconsistent. (c) With the reading
+      ∃q∃x(x < q) and existential grounding for each quantifier, FACT and one grounding fact with a
+      single ground suffice and no connective is needed. Strong Subsumption and Amalgamation are
+      not used.
+    proof: >-
+      isabelle/Iterated_Generativity.thy - (a) berker_core, (b) berker_disjunction, (c)
+      berker_nested. Steps of (b) - e is true and grounds e ∨ a; e ≺ ({e} < e ∨ a) by GG;
+      ({e} < e ∨ a) < e as an instance. The theorems assume a function u with sat (u p) = {p},
+      which C3s and CL.PROP supply (C3s_sat). Without ITER.GG the premises of (b) have a model,
+      MNG (berker_without_GG), so GG cannot be dropped; the other premises were not tested one by
+      one.
+    consequence: >-
+      RELATION TO F29 (d) - full ground inside the quantifiers in place of partial ground, and no
+      Strong Subsumption; for (b) a disjunction rule is added. RELATION TO D30 - ITER.EX, stated
+      for p ↦ (Γ < p), has the model MLI; its counterpart that also generalizes over the ground
+      does not survive GG and DISJ.ONE. SCOPE - this does not refute Berker. He affirms the
+      example ("I put forward that all three of these facts obtain", p. 11) and accepts an
+      instance of disjunction introduction (p. 6), but takes no stand on GG; what grounds grounding
+      facts is "a vexed topic" (p. 18). LIMITS - the premise about e is a hypothesis, not an entry;
+      that it is an application of existential grounding is our reading and bondar2026's, since
+      Berker names no rule; the consistency of the hypotheses of (a) is not certified. LITERATURE
+      (checked 2026-12-30, narrow) - the generalization and its iterated instances are Berker's; he
+      derives no cycle. No cycle of this form was found in the project's sources (a phrase search),
+      in one web search, or in bondar2026 and Lovett 2020, both read through a page-reading tool. No
+      claim of novelty. FALSIFIER - a passage that combines "something grounds something" with GG
+      or superinternality. Not read - the published version of litland2018analysis (whose preprint
+      thanks Berker "for first prompting me to think about these issues"), Litland 2017 "Grounding
+      Ground", and works citing berker2018.
 
 # ---------------------------------------------------------------------------
 # Bibliography and access status
@@ -5986,15 +6154,13 @@ bibliography:
     read: 'sect. 6 only, 2026-12-30, through a page-reading tool'
     relevance: 'F29 literature - infinite chains, not a cycle, from the principle that p ≺ q partly grounds q'
   berker2018:
-    cite: "Berker, S. The Explanatory Ambitions of Moral Principles. Noûs 53(4): 904-936 (as cited in bondar2026, who gives 2018)"
-    read: 'NOT READ; its use of existential grounding is known only from bondar2026'
-    relevance: 'open check for F29'
-    needed_from_reviewer: the PDF
+    cite: "Berker, S. (2018). The Explanatory Ambitions of Moral Principles. Noûs 53(4) (2019): 904-936, online 2018-02-08. doi:10.1111/nous.12246"
+    read: 'author''s version in the Harvard DASH repository (33 pp., own pagination), full text, 2026-12-30 (sources/Berker-2018-Explanatory-ambitions-of-moral-principles-Nous-DASH.pdf, supplied by the reviewer); page numbers are that version''s, not the journal''s'
+    relevance: 'F31 and F29 (d) - "Something grounds something" with iterated instances (p. 11); a truth grounds its disjunctions (p. 6); self-referential grounding facts compared with the truth-teller (pp. 10-12); no stand on what grounds grounding facts (p. 18)'
   bevan2022:
-    cite: "Bevan, M. (2022). The Metalogic of Ground: Pure and Iterative Systems. Venue not verified"
-    read: 'NOT READ (no access 2026-12-30); one-sentence abstract only, on a graph-theoretic model theory for pure and iterative grounding logics'
-    relevance: 'open check for F29'
-    needed_from_reviewer: the PDF
+    cite: "Bevan, M. (2022). The Metalogic of Ground: Pure and Iterative Systems. Journal of Philosophical Logic 52(2) (2023): 609-641, online 2022-10-03. doi:10.1007/s10992-022-09681-5"
+    read: 'published version (open access), full text, 2026-12-30 (sources/Bevan-2022-Metalogic-of-ground-pure-and-iterative-JPL.pdf, supplied by the reviewer); the formulas of sect. 4 read from page images'
+    relevance: 'F30 and the proposed entry ITER.GEN - Superinternality and Internality (p. 630), Generativity (p. 631), Definitions 2.1 (p. 614) and 4.6 and Proposition 4.7 (p. 634)'
   kappes2023:
     cite: "Kappes, Y. (2023), on the grounds of grounding facts, dialectica; title and pages not verified"
     read: 'web page (philosophie.ch) queried 2026-12-30 through a page-reading tool, which reported no quantification over grounding claims, no cycle and no Amalgamation; not read directly'
