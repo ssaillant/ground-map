@@ -1276,6 +1276,26 @@ AI-use disclosure. One entry per working session.
 - Checks: registry parses; generated docs regenerated; no theory file touched.
 - Human review: pending.
 
+## 2026-12-30 - Finding F29: a cycle from existential grounding for p ↦ (a ≺ p) (registry 0.11.3-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the project coordinator session relayed a request to check a new argument, found by
+  hand and marked as checked only at the instance level with Z3: prove or refute it, show that
+  each premise is needed, check a reading of Litland 2018 and search for earlier versions. After
+  the report the reviewer chose on a decision card to record it as a finding in a separate PR.
+- What the model did: proved the argument as submitted, with no repair (cycle_as_submitted);
+  isolated its core and found the variants and the shorter cycles (no_joint_ground,
+  every_truth_absorbed, cycle_disj_both, cycle_truth_clauses, something_is_grounded_empty,
+  something_is_grounded); built or reused one model per premise (Iterated_Cycle_Models.thy);
+  compared the result with F27; searched the literature. The symbols < and ≺ were lost in the
+  relay and were restored from the definitions. Recorded F29, D31 and the bibliography entries.
+- Limits: the literature check is incomplete (F29 lists what was not read), so F29 is not listed
+  as a candidate new result. Two sources were read only through a page-reading tool.
+- Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
+  re-verified; generated docs and TPTP problems regenerated. An oracle check of the main theorems,
+  run outside the repository, found none.
+- Human review: pending.
+
 ## 2026-12-30 - Decision D32: ITER adopted into the search (registry 0.12.0-draft)
 
 - Model: claude-opus-5-6 (configured id; serving model not independently confirmed).
