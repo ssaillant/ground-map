@@ -1225,3 +1225,23 @@ AI-use disclosure. One entry per working session.
 - Checks: Iterated_Ground built in Isabelle2026; check_no_sorry; registry parses; generated docs
   and TPTP problems regenerated.
 - Human review: pending.
+
+## 2026-12-29 - Decision D29: proposed family TF, truth-functional grounding with a complement (registry 0.11.0-draft)
+
+- Model: to be filled in by the reviewer.
+- Trigger: the weekly scan of 2026-12-28 listed Bevan, "Logical Grounds Reconsidered" (Ratio
+  2025); the reviewer supplied the author's draft; the model read it in full, checked it in
+  Isabelle outside the repository, and put to the reviewer whether to enter the paper's
+  principle (15) as a proposed entry or to record the paper in the bibliography only. He chose
+  the entry ("new primitive").
+- What the model did: designed the family (one constant, cmp; entries CMP.T, CMP.INV, TF.GRD)
+  and flagged the design choices; wrote isabelle/Bevan_Complement.thy (what TF.GRD implies and
+  excludes; Fine's disjunction-based puzzles with TF.GRD in place of DISJ.PART) and moved the
+  standalone check of the puzzle and the model to isabelle/Bevan_Logical_Grounds.thy; recorded
+  D29, the candidate P.BEVAN.2025 and the bibliography entry; regenerated the docs. The three
+  puzzle derivations, the operator-collapse in Bevan's model, its repair by labels and the
+  "repair_debt" theorem are the model's own, not Bevan's. No adopted entry, target or verdict
+  changed; the family is not in the search.
+- Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
+  re-verified; generated docs and TPTP problems regenerated.
+- Human review: pending.
