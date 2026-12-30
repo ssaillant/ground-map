@@ -3,8 +3,7 @@ theory Iterated_Ground_Model
 begin
 
 text \<open>
-  Model certificates for the proposed family ITER (registry 0.11.1-draft). The family is not
-  adopted and not in scripts/driver.py.
+  Model certificates for the family ITER (registry 0.11.1-draft; family adopted 0.12.0-draft).
 
   MLI  Litland's SQ case with irreflexive ground: C3s, classical truth, ITER.T, ITER.SS,
        ITER.GG, ITER.EXT, ITER.EX, TRANS.CUT, AMALG.INF, IRR.F and the full-strength
@@ -56,6 +55,10 @@ definition ITER_EXT :: bool where
   "ITER_EXT \<longleftrightarrow> (\<forall>f g q. sat f = sat g \<longrightarrow> grd f q = grd g q \<and> pgd f q = pgd g q)"
 definition ITER_EX :: bool where
   "ITER_EX \<longleftrightarrow> (\<forall>k h a. adm h \<and> app h = (\<lambda>p. grd k p) \<and> T (app h a) \<longrightarrow> G {app h a} (exq h))"
+definition N_ITER :: bool where
+  "N_ITER \<longleftrightarrow> (\<exists>f q. G (sat f) q \<and> T (grd f q))"
+definition N_ITER_EX :: bool where
+  "N_ITER_EX \<longleftrightarrow> (\<exists>k h a. adm h \<and> app h = (\<lambda>p. grd k p) \<and> T (app h a))"
 definition AMALG_FIN :: bool where
   "AMALG_FIN \<longleftrightarrow> (\<forall>\<Gamma> \<Delta> p. G \<Gamma> p \<and> G \<Delta> p \<longrightarrow> G (\<Gamma> \<union> \<Delta>) p)"
 text \<open>Not a registry entry: the view fn. 6 of Litland 2018 ascribes to Bennett, deRosset and
@@ -71,9 +74,11 @@ lemma KI_PPG: "KI.PPG = PPG" by (intro ext) (simp add: KI.PPG_def PPG_def)
 lemma K_faithful_iter:
   "KI.ITER_T = ITER_T" "KI.ITER_SS = ITER_SS" "KI.ITER_GG = ITER_GG" "KI.ITER_GGP = ITER_GGP"
   "KI.ITER_EXT = ITER_EXT" "KI.ITER_EX = ITER_EX" "KI.AMALG_FIN = AMALG_FIN"
+  "KI.N_ITER = N_ITER" "KI.N_ITER_EX = N_ITER_EX"
   by (simp_all add: K_aux KI_PPG KI.ITER_T_def ITER_T_def KI.ITER_SS_def ITER_SS_def
         KI.ITER_GG_def ITER_GG_def KI.ITER_GGP_def ITER_GGP_def KI.ITER_EXT_def ITER_EXT_def
-        KI.ITER_EX_def ITER_EX_def KI.AMALG_FIN_def AMALG_FIN_def)
+        KI.ITER_EX_def ITER_EX_def KI.AMALG_FIN_def AMALG_FIN_def
+        KI.N_ITER_def N_ITER_def KI.N_ITER_EX_def N_ITER_EX_def)
 
 section \<open>Truth values with a rank\<close>
 
@@ -454,5 +459,18 @@ theorem MLP_package:
    \<and> MLI.N1 z \<and> MLI.N2 z \<and> MLI.N4_pairs z \<and> MLI.N5_chain z
    \<and> \<not> MLP.ITER_EX z"
   by (intro conjI MLI_structural MLI_core MLP_iter MLI_intro MLI_levels MLP_not_EX)
+
+text \<open>Neither model is vacuous for the family (N_ITER, N_ITER_EX in Principles.thy).\<close>
+lemma MLI_N_ITER: "MLI.N_ITER z" "MLI.N_ITER_EX z" "MLP.N_ITER z"
+proof -
+  let ?k = "\<lambda>p :: pi. (p = (True, 0), 0 :: nat)"
+  have s: "satI ?k = {(True, 0)}" unfolding satI_def by auto
+  have g: "GI z (satI ?k) (True, 1)" unfolding s by (simp add: GI_single)
+  have t: "fst (grI z ?k (True, 1))" "fst (grP z ?k (True, 1))"
+    using g by (simp_all add: grI_def grP_def)
+  show "MLI.N_ITER z" unfolding MLI.N_ITER_def MLI_sat using g t(1) by blast
+  show "MLP.N_ITER z" unfolding MLP.N_ITER_def MLI_sat using g t(2) by blast
+  show "MLI.N_ITER_EX z" unfolding MLI.N_ITER_EX_def using t(1) by blast
+qed
 
 end

@@ -188,6 +188,82 @@ definition N4_pairs :: bool where
 definition N5_chain :: bool where
   "N5_chain \<longleftrightarrow> (\<exists>x0 x1 x2 x3. distinct [x0, x1, x2, x3] \<and> PG x0 x1 \<and> PG x1 x2 \<and> PG x2 x3)"
 
+section \<open>Propositions about ground (family ITER; decisions D26-D32)\<close>
+
+text \<open>grd f q is the proposition that the satisfiers of f fully ground q; pgd f q is the
+  proposition that the satisfiers of f partially ground q. A plurality is presented by a
+  propositional function (D27); no constant has type prp set => prp. The formula layer has
+  no constructor for either constant. Checks and models: Iterated_Ground.thy,
+  Iterated_Ground_Model.thy.\<close>
+
+consts
+  grd :: "pfun \<Rightarrow> prp \<Rightarrow> prp"
+  pgd :: "pfun \<Rightarrow> prp \<Rightarrow> prp"
+
+text \<open>Plural partial ground (Litland p. 2): \<Delta> \<prec> q iff some \<Gamma> has \<Gamma>, \<Delta> < q.\<close>
+definition PPG :: "prp set \<Rightarrow> prp \<Rightarrow> bool" where
+  "PPG \<Delta> q \<longleftrightarrow> (\<exists>\<Gamma>. G (\<Gamma> \<union> \<Delta>) q)"
+
+text \<open>ITER.T - truth clauses (the family's core; factive, since G is).\<close>
+definition ITER_T :: bool where
+  "ITER_T \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longleftrightarrow> G (sat f) q) \<and> (\<forall>f q. T (pgd f q) \<longleftrightarrow> PPG (sat f) q)"
+
+text \<open>ITER.T.IN and ITER.T.OUT - the two halves of ITER.T (D27). IN: a ground
+  proposition is true if its ground obtains. OUT: it is true only if its ground obtains;
+  with FACT, OUT is what makes ground propositions factive (their truth implies the truth
+  of the grounds and of the groundee). IN alone leaves open that a ground proposition is
+  true although its ground does not obtain.\<close>
+definition ITER_T_IN :: bool where
+  "ITER_T_IN \<longleftrightarrow> (\<forall>f q. G (sat f) q \<longrightarrow> T (grd f q)) \<and> (\<forall>f q. PPG (sat f) q \<longrightarrow> T (pgd f q))"
+
+definition ITER_T_OUT :: bool where
+  "ITER_T_OUT \<longleftrightarrow> (\<forall>f q. T (grd f q) \<longrightarrow> G (sat f) q) \<and> (\<forall>f q. T (pgd f q) \<longrightarrow> PPG (sat f) q)"
+
+text \<open>ITER.SS - Strong Subsumption, (\<Gamma>, \<Delta> < \<psi>) < (\<Delta> \<prec> \<psi>) (Litland Figure 1, p. 3).\<close>
+definition ITER_SS :: bool where
+  "ITER_SS \<longleftrightarrow> (\<forall>f g q. G (sat f) q \<and> sat g \<subseteq> sat f \<longrightarrow> G {grd f q} (pgd g q))"
+
+text \<open>ITER.GG - \<Gamma> < \<phi> / \<Gamma> \<prec> (\<Gamma> < \<phi>) (Litland Figure 1, p. 3; his fn. 6 names
+  Bennett 2011, deRosset 2013, Litland 2017, Dasgupta 2014, Rosen 2010).\<close>
+definition ITER_GG :: bool where
+  "ITER_GG \<longleftrightarrow> (\<forall>f q. G (sat f) q \<longrightarrow> PPG (sat f) (grd f q))"
+
+text \<open>ITER.GGP - GG+, \<Gamma> < \<phi> / \<Gamma>, \<phi> \<prec> (\<Gamma> < \<phi>) (Litland Figure 1; fn. 8 credits Raven 2009).\<close>
+definition ITER_GGP :: bool where
+  "ITER_GGP \<longleftrightarrow> (\<forall>f q. G (sat f) q \<longrightarrow> PPG (insert q (sat f)) (grd f q))"
+
+text \<open>ITER.STRUCT - ground propositions are individuated by their plurality and
+  their groundee (Elgin p. 19: "a different ... fact for every plurality").\<close>
+definition ITER_STRUCT :: bool where
+  "ITER_STRUCT \<longleftrightarrow> (\<forall>f g q r. (grd f q = grd g r \<longrightarrow> sat f = sat g \<and> q = r)
+                           \<and> (pgd f q = pgd g r \<longrightarrow> sat f = sat g \<and> q = r))"
+
+text \<open>ITER.EXT - extensionality: functions with the same satisfiers present the same
+  ground proposition (D28). Optional: not part of the family's core, and no target assumes
+  it. With ITER.STRUCT it makes a ground proposition a function of exactly its plurality and
+  groundee (ITER_EXT_STRUCT).\<close>
+definition ITER_EXT :: bool where
+  "ITER_EXT \<longleftrightarrow> (\<forall>f g q. sat f = sat g \<longrightarrow> grd f q = grd g q \<and> pgd f q = pgd g q)"
+
+text \<open>ITER.EX - existential grounding for the functions p \<mapsto> grd k p only: a true ground
+  proposition grounds the existential generalization over its groundee (0.11.1-draft).
+  EX.FULL implies it. It is what the SQ case below needs of sentential \<exists>-grounding; EX.FULL
+  itself is not available there, because Kr\"amer's puzzle refutes it at C3s
+  (EX_FULL_C3s_refuted).\<close>
+definition ITER_EX :: bool where
+  "ITER_EX \<longleftrightarrow> (\<forall>k h a. adm h \<and> app h = (\<lambda>p. grd k p) \<and> T (app h a) \<longrightarrow> G {app h a} (exq h))"
+
+text \<open>Witness conditions for ITER (0.12.0-draft). Without comprehension a model can satisfy the
+  ITER entries because no propositional function presents the grounds of anything. N_ITER asks
+  for a grounding fact whose grounds are presented by some f and whose ground proposition is
+  true; then ITER.T (both halves), ITER.SS, ITER.GG and ITER.GGP each have an instance with a
+  true antecedent. N_ITER_EX asks the same of ITER.EX. Not principles: a model that
+  fails them is vacuous for the family.\<close>
+definition N_ITER :: bool where
+  "N_ITER \<longleftrightarrow> (\<exists>f q. G (sat f) q \<and> T (grd f q))"
+definition N_ITER_EX :: bool where
+  "N_ITER_EX \<longleftrightarrow> (\<exists>k h a. adm h \<and> app h = (\<lambda>p. grd k p) \<and> T (app h a))"
+
 section \<open>Witness entries: lower bounds on comprehension (decision D9)\<close>
 
 text \<open>Each entry says that one named propositional function is admissible and nothing

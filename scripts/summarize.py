@@ -28,6 +28,112 @@ def fmt(keyset):
     return ", ".join(f"`{e}`" for e in sorted(keyset)) or "(core only)"
 
 
+def iter_refuted():
+    """(closure, theorem, theory) for packages refuted by a theorem the registry names: the targets
+    of family ITER and puzzles.refuted_by_theorem."""
+    fam = next(f for f in REG["families"] if f["id"] == "ITER")
+    ts = [(t["package"], t["theorem"], "isabelle/Iterated_Ground.thy") for t in fam["targets"] if t["status"].endswith("refuted")]
+    ts += [(t["package"], t["theorem"], t["theory"]) for t in REG["puzzles"].get("refuted_by_theorem", [])]
+    return [(driver.closure(set(p) - {"FACT"}), th, src) for p, th, src in ts
+            if set(p) - {"FACT"} <= set(driver.ENTRIES)]
+
+
+def iter_section(q, replay, verified):
+    """Section 10: propositions about ground (family ITER, decision D32)."""
+    path = os.path.join(ROOT, "results", "targets", "iter.json")
+    if not os.path.exists(path):
+        return []
+    spec = json.load(open(path))
+    recs = {r["key"]: r for r in q}
+    fam = next(f for f in REG["families"] if f["id"] == "ITER")
+    refuted = [(driver.closure(pk(r["key"])), r) for r in q if r["class"] == "refuted"
+               and replay.get(r["key"], {}).get("replayed")]
+    proved = iter_refuted()
+
+    def status(pkg):
+        """(class, evidence). A class is taken from checked evidence only."""
+        c = driver.closure(pkg)
+        for r, th, src in proved:
+            if r <= c: return "refuted", f"`{th}` (`{src}`)"
+        for r, rec in sorted(refuted, key=lambda x: (len(pk(x[1]["key"])), x[1]["key"])):
+            if r <= c: return "refuted", f"from {fmt(pk(rec['key']))} (`isabelle/Results_Refutations.thy`)"
+        out, k = [], driver.key(pkg)
+        rec, ver = recs.get(k), verified.get(k, {})
+        good = bool(ver.get("verified"))
+        need = set(driver.witness(pkg))
+        # the package's own model if there is one, otherwise that of a stronger package
+        fins = [r for r in q if r["class"] == "finite-model" and verified.get(r["key"], {}).get("verified")
+                and verified[r["key"]].get("iter") == "witnessed" and c <= driver.closure(pk(r["key"]))
+                and need <= set(driver.witness(pk(r["key"])))]
+        fins.sort(key=lambda r: (r["key"] != k, len(r["key"]), r["key"]))
+        if fins:
+            fk = fins[0]["key"]
+            n = (verified[fk].get("card") or {}).get("prp")
+            out.append(("finite-model", f"Nitpick, re-checked, {n} proposition{'s' if n != 1 else ''}"
+                        + ("" if fk == k else f", for {fmt(pk(fk))}")))
+        cert = driver.iter_certificate(pkg)
+        if cert: out.append(("infinite-model", f"model `{cert['model']}`, {cert['nontriviality'].split()[0].rstrip(',;')}"))
+        if rec and rec["class"] == "iter-vacuous" and good:
+            out.append(("iter-vacuous", "only vacuous finite models found"))
+        if rec and rec["class"] == "refuted-at-N1" and not out:
+            return "refuted at N1", "Sledgehammer" + (", replayed" if replay.get(k, {}).get("replayed") else ", not replayed")
+        if not out and not rec: return "not queried", ""
+        if not out and driver.NO_FINITE <= c:
+            return "unknown", f"no proof in {spec['t_sh']} s; no finite model exists, and no infinite one was built"
+        if not out: return "unknown", f"Sledgehammer {spec['t_sh']} s, Nitpick {spec['t_np']} s"
+        return " and ".join(a for a, _ in out), "; ".join(b for _, b in out)
+
+    L = ["## 10. Propositions about ground\n"]
+    L.append("The entries of the family `ITER` (registry, decisions D26-D32) concern propositions to the effect that "
+             "something grounds something. Three facts are needed to read the tables.\n")
+    L.append("- **What a finite model shows.** Without strong comprehension, a model can satisfy these entries although "
+             "no ground proposition in it is true. A finite model is counted here only if some grounding fact has its "
+             "grounds presented by a propositional function and its ground proposition is true (`N_ITER`), and, "
+             "where `ITER.EX` is listed, that entry has an instance with a true antecedent (`N_ITER_EX`). "
+             "`scripts/verify_models.py` decides this from the model itself. Models that fail the condition have the "
+             "class iter-vacuous. The condition is a minimum: a model with one proposition that grounds itself can "
+             "meet it, so the number of propositions is given, and a row for entries alone shows joint "
+             "satisfiability and no more.\n"
+             "- **Where no finite model exists.** `C3s`, `CL.PROP`, `ITER.SS`, `ITER.GG`, `TRANS.P`, `IRR.F` and N1 have "
+             "no finite model (`iter_infinite` in `isabelle/Iterated_Ground.thy`). For packages that contain these, "
+             "the search can only return refuted or unknown.\n"
+             "- **Where the models are.** Those packages are certified by the infinite models `MLI` (with `ITER.EX`, "
+             "without GG+) and `MLP` (with GG+, without `ITER.EX`) of `isabelle/Iterated_Ground_Model.thy`, both at N5; "
+             "see section 4. A package counts as certified only if each of its entries follows from the entries in "
+             "the model's record.\n")
+    L.append("**Published arguments.** The checked theorem of a target can be a derivation or an exclusion that leaves its "
+             "package consistent, so both are listed.\n")
+    L.append("| Target | Entries | Checked theorem | Status of the package | Evidence |\n|---|---|---|---|---|")
+    for t in fam["targets"]:
+        pkg = set(t["package"]) - {"FACT", "LAM_CORE"}
+        if pkg <= set(driver.ENTRIES):
+            st, ev = status(pkg)
+        else:
+            st, ev = ("refuted", "its existential premise is a hypothesis of the theorem, not an entry")
+        L.append(f"| {t['id']} | {fmt(pkg)} | {t['theorem']} | {st} | {ev} |")
+    L.append("")
+    rows = [(t, *status(t["package"])) for t in spec["targets"] if t["kind"] != "target"]
+    n = {}
+    for t, st, _ in rows: n[st] = n.get(st, 0) + 1
+    L.append(f"**Search set.** {len(spec['targets'])} packages (`results/targets/iter.json`, generated by "
+             "`scripts/iter_targets.py`): the targets, each entry alone, each pair of entries, the core "
+             "of the family without comprehension, Krämer's puzzle at C3s, the core that `MLI` satisfies, and that core with one further "
+             "entry. Packages of the last two kinds that a certificate covers were not queried. The packages other than "
+             "the targets, by status: " + ", ".join(f"{k} {v}" for k, v in sorted(n.items())) + ".\n")
+    heads = {"single": "Entries alone", "pair": "Pairs of entries", "no-comp": "The core without comprehension",
+             "kramer": "Krämer's puzzle at C3s, without ITER entries",
+             "core": "The core with C3s and CL.PROP, and extensions by one entry"}
+    for kinds in (["single"], ["pair"], ["no-comp"], ["kramer"], ["core", "extension"]):
+        L.append(f"{heads[kinds[0]]}:\n")
+        L.append("| Package | Status | Evidence |\n|---|---|---|")
+        for t, st, ev in rows:
+            if t["kind"] in kinds:
+                name = fmt(t["package"]) if t["kind"] != "extension" else f"core + `{t['added']}`"
+                L.append(f"| {name} | {st} | {ev} |")
+        L.append("")
+    return L
+
+
 def main():
     q = load("results/queries.jsonl")
     replay = {r["key"]: r for r in load("results/replay.jsonl")}
@@ -56,6 +162,9 @@ def main():
              "- every model has a certificate kind (decision D7): *nitpick+python* (found by Nitpick, re-checked "
              "by `scripts/verify_models.py`) or *isabelle-kernel* (built and proved in Isabelle). The class does "
              "not depend on the kind;\n"
+             "- **iter-vacuous** (only for packages about ground propositions, section 10): a finite model at N1 was "
+             "found, but none in which any ground proposition is true. The package is consistent; the model is "
+             "not counted as support for the principles about ground propositions;\n"
              "- **unknown**: no proof and no model within the time limits. Unknown never means consistent.\n")
     L.append("A refutation of a package refutes every stronger package; a model of a package is a model "
              "of every weaker one. \"Stronger\" uses only the implications proved in "
@@ -121,14 +230,15 @@ def main():
     L.append("")
 
     # 3. maximal verified models
-    mods = [pk(r["key"]) for r in q if r["class"] == "finite-model" and verified.get(r["key"], {}).get("verified")]
+    # packages with ITER entries are reported in section 10, with the number of propositions
+    mods = [pk(r["key"]) for r in q if r["class"] == "finite-model" and not driver.has_iter(pk(r["key"])) and verified.get(r["key"], {}).get("verified")]
     unver = [r["key"] for r in q if r["class"] == "finite-model" and not verified.get(r["key"], {}).get("verified")]
     maxs = [m for m in mods if not any(driver.closure(m) < driver.closure(o) for o in mods)]
     maxs = sorted(set(maxs), key=lambda m: (-len(m), sorted(m)))
     L.append("## 3. Search: largest packages with verified finite models\n")
     L.append(f"{len(mods)} verified finite models; {len(unver)} Nitpick models not (yet) re-verified. "
              "Maximal ones (no verified model of a strictly stronger package). Non-triviality: N1 only; "
-             "levels N2-N5 not yet tested.\n")
+             "levels N2-N5 not yet tested. Packages with principles about ground propositions are in section 10.\n")
     for m in maxs[:25]:
         L.append(f"- {fmt(m)}")
     if len(maxs) > 25:
@@ -160,12 +270,13 @@ def main():
     # 5. unknowns
     sing = {r["key"]: r["class"] for r in q if "," not in r["key"]}
     unk_single = sorted(k for k, c in sing.items() if c == "unknown" and k not in certs)
-    unk = [r for r in q if r["class"] == "unknown" and r["key"] not in certs]
-    unk_ref = [r for r in unk if any(o <= driver.closure(pk(r["key"])) for o in outright)]
+    unk = [r for r in q if r["class"] == "unknown" and r["key"] not in certs
+           and not driver.iter_certificate(pk(r["key"]))]
+    unk_ref = [r for r in unk if any(o <= driver.closure(pk(r["key"])) for o in outright + [c for c, _, _ in iter_refuted()])]
     L.append("## 5. Unknown\n")
     L.append(f"{len(unk) - len(unk_ref)} queried packages are "
              f"unknown ({len(unk_ref)} further packages that the search left unknown contain a package "
-             "refuted in section 2 and are therefore refuted). Principles that are unknown even on their own (with FACT and N1): " + (fmt(unk_single) if unk_single else "none") +
+             "refuted in section 2, or by a theorem listed in section 10, and are therefore refuted). Principles that are unknown even on their own (with FACT and N1): " + (fmt(unk_single) if unk_single else "none") +
              ". Section 4 resolves the principles that were unknown on their own; unknown packages that "
              "combine several principles remain.\n")
 
@@ -315,6 +426,7 @@ def main():
                      "built for them. Notes recorded for them: "
                      + ("; ".join(sorted({r['note'] for r in unk if r.get('note')})) or "none")
                      + ". Finding F17 says why the models above do not cover them.\n")
+    L.extend(iter_section(q, replay, verified))
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     open(os.path.join(ROOT, "docs", "results.md"), "w").write("\n".join(L) + "\n")
     print("wrote docs/results.md:", len(mins), "minimal refuted,", len(maxs), "maximal models")

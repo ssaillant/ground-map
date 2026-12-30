@@ -158,6 +158,18 @@ for t in REG["puzzles"]["targets"]:
     L.append(f"| {link(t['id'], tgt_lines.get(t['id']))} | {cell(opening(t.get('source', ''), 140))} | {pkg} | {cell(status)} |")
 L.append("")
 
+for fam in REG["families"]:
+    if not fam.get("targets"):
+        continue
+    L.append(f"Targets of the family {fam['id']} (status of each package: [results](results.md), section 10):")
+    L.append("")
+    L.append("| Target | Claim | Package | Status |")
+    L.append("|---|---|---|---|")
+    for t in fam["targets"]:
+        pkg = ", ".join(f"`{x}`" for x in t.get("package", []))
+        L.append(f"| {link(t['id'], fam_lines.get(t['id']))} | {cell(opening(t.get('claim', ''), 200))} | {pkg} | {cell(t.get('status', ''))} |")
+    L.append("")
+
 extra = [c for c in REG["puzzles"].get("candidates", []) if c.get("result")]
 if extra:
     L.append("Other source arguments, checked and listed in `puzzles.candidates`:")

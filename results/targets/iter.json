@@ -1,0 +1,1561 @@
+{
+ "name": "iter",
+ "t_sh": 20,
+ "t_np": 15,
+ "targets": [
+  {
+   "id": "ITER.T",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.IN",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.OUT",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.SS",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.SS"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.GG",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.GG"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.GGP",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.GGP"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "ITER.EX",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.EX"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.EXT",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.EXT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.STRUCT",
+   "kind": "single",
+   "added": null,
+   "package": [
+    "ITER.STRUCT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.T + ITER.SS",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.SS",
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T + ITER.GG",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GG",
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T + ITER.GGP",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GGP",
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "ITER.T + ITER.EX",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.STRUCT",
+    "ITER.T"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.T.IN + ITER.SS",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.SS",
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.IN + ITER.GG",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GG",
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.IN + ITER.GGP",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GGP",
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "ITER.T.IN + ITER.EX",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.IN + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.IN + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.STRUCT",
+    "ITER.T.IN"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.T.OUT + ITER.SS",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.SS",
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.OUT + ITER.GG",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GG",
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.OUT + ITER.GGP",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GGP",
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "ITER.T.OUT + ITER.EX",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.OUT + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.T.OUT + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.STRUCT",
+    "ITER.T.OUT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.SS + ITER.GG",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GG",
+    "ITER.SS"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.SS + ITER.GGP",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GGP",
+    "ITER.SS"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "ITER.SS + ITER.EX",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.SS"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.SS + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.SS"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.SS + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.SS",
+    "ITER.STRUCT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.GG + ITER.EX",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.GG"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.GG + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.GG"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.GG + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GG",
+    "ITER.STRUCT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.GGP + ITER.EX",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.GGP"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.GGP + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.GGP"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "ITER.GGP + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.GGP",
+    "ITER.STRUCT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.EX + ITER.EXT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.EXT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "ITER.EX + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EX",
+    "ITER.STRUCT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "ITER.EXT + ITER.STRUCT",
+   "kind": "pair",
+   "added": null,
+   "package": [
+    "ITER.EXT",
+    "ITER.STRUCT"
+   ],
+   "finite": true,
+   "certificate": null
+  },
+  {
+   "id": "P.LITLAND.2018.P21",
+   "kind": "target",
+   "added": null,
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "TRANS.P"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "P.LITLAND.2018.P22",
+   "kind": "target",
+   "added": null,
+   "package": [
+    "AMALG.FIN",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T.OUT",
+    "TRANS.P"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "P.LITLAND.2018.P23",
+   "kind": "target",
+   "added": null,
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GGP",
+    "ITER.SS",
+    "ITER.T.OUT",
+    "TRANS.P"
+   ],
+   "finite": false,
+   "certificate": "MLP"
+  },
+  {
+   "id": "P.LITLAND.2018.SQ",
+   "kind": "target",
+   "added": null,
+   "package": [
+    "C3s",
+    "DISJ.ONE",
+    "ITER.EX",
+    "ITER.T.IN",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "P.LITLAND.2018.SQ.GGP",
+   "kind": "target",
+   "added": null,
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "DISJ.ONE",
+    "IRR.F",
+    "ITER.EX",
+    "ITER.GGP",
+    "ITER.T.IN",
+    "TRANS.CUT",
+    "TRANS.P"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "P.ELGIN.CANTOR",
+   "kind": "target",
+   "added": null,
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "ITER.STRUCT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core without comprehension",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core without comprehension, GG+",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "IRR.F",
+    "ITER.GG",
+    "ITER.GGP",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": true,
+   "certificate": "MLP"
+  },
+  {
+   "id": "core without comprehension, ITER.EX",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "IRR.F",
+    "ITER.EX",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core without comprehension, classical",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "CL.PROP",
+    "CL.QUANT",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": true,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core without comprehension, TRANS.P",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.P"
+   ],
+   "finite": true,
+   "t_np": 60,
+   "card": "card prp = 5, card pfun = 1",
+   "certificate": "MLI"
+  },
+  {
+   "id": "core without comprehension, TRANS.P, GG+",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "IRR.F",
+    "ITER.GG",
+    "ITER.GGP",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.P"
+   ],
+   "finite": true,
+   "t_np": 60,
+   "card": "card prp = 5-6, card pfun = 1",
+   "certificate": "MLP"
+  },
+  {
+   "id": "core without comprehension, TRANS.P, ITER.EX",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "IRR.F",
+    "ITER.EX",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.P"
+   ],
+   "finite": true,
+   "t_np": 60,
+   "card": "card prp = 5-6, card pfun = 2",
+   "certificate": "MLI"
+  },
+  {
+   "id": "core without comprehension, TRANS.P, classical",
+   "kind": "no-comp",
+   "added": null,
+   "package": [
+    "CL.PROP",
+    "CL.QUANT",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.P"
+   ],
+   "finite": true,
+   "t_np": 60,
+   "card": "card prp = 5-6, card pfun = 1",
+   "certificate": "MLI"
+  },
+  {
+   "id": "Krämer's puzzle at C3s + CL.PROP",
+   "kind": "kramer",
+   "added": null,
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EX.PART",
+    "IRR.F"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "Krämer's puzzle at C3s + EMPTY.SOME",
+   "kind": "kramer",
+   "added": null,
+   "package": [
+    "C3s",
+    "EMPTY.SOME",
+    "EX.PART",
+    "IRR.F"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core",
+   "kind": "core",
+   "added": null,
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + IRR.W",
+   "kind": "extension",
+   "added": "IRR.W",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "IRR.W",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + ASYM.ANTI",
+   "kind": "extension",
+   "added": "ASYM.ANTI",
+   "package": [
+    "ASYM.ANTI",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + ASYM.P",
+   "kind": "extension",
+   "added": "ASYM.P",
+   "package": [
+    "ASYM.P",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + AMALG.FIN",
+   "kind": "extension",
+   "added": "AMALG.FIN",
+   "package": [
+    "AMALG.FIN",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + AMALG.INF",
+   "kind": "extension",
+   "added": "AMALG.INF",
+   "package": [
+    "AMALG.INF",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + CL.QUANT",
+   "kind": "extension",
+   "added": "CL.QUANT",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "CL.QUANT",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + TS.TYPED",
+   "kind": "extension",
+   "added": "TS.TYPED",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT",
+    "TS.TYPED"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + TS.FULL",
+   "kind": "extension",
+   "added": "TS.FULL",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT",
+    "TS.FULL"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + TS.ID",
+   "kind": "extension",
+   "added": "TS.ID",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT",
+    "TS.ID"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + TS.T3",
+   "kind": "extension",
+   "added": "TS.T3",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT",
+    "TS.T3"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + NEG.ALL",
+   "kind": "extension",
+   "added": "NEG.ALL",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "NEG.ALL",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + TR.PART.A",
+   "kind": "extension",
+   "added": "TR.PART.A",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TR.PART.A",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + TR.STAR",
+   "kind": "extension",
+   "added": "TR.STAR",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TR.STAR",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + ID.AC",
+   "kind": "extension",
+   "added": "ID.AC",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "ID.AC",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + ID.DN",
+   "kind": "extension",
+   "added": "ID.DN",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "ID.DN",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + CONJ.BIN",
+   "kind": "extension",
+   "added": "CONJ.BIN",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "CONJ.BIN",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + CONJ.INF",
+   "kind": "extension",
+   "added": "CONJ.INF",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "CONJ.INF",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + CONJ.GRAIN",
+   "kind": "extension",
+   "added": "CONJ.GRAIN",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "CONJ.GRAIN",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + DISJ.ONE",
+   "kind": "extension",
+   "added": "DISJ.ONE",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "DISJ.ONE",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + DISJ.BOTH",
+   "kind": "extension",
+   "added": "DISJ.BOTH",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "DISJ.BOTH",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + DISJ.WEAK",
+   "kind": "extension",
+   "added": "DISJ.WEAK",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "DISJ.WEAK",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + DISJ.PART",
+   "kind": "extension",
+   "added": "DISJ.PART",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "DISJ.PART",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + NEG.DN",
+   "kind": "extension",
+   "added": "NEG.DN",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "NEG.DN",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + NEG.DM",
+   "kind": "extension",
+   "added": "NEG.DM",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "NEG.DM",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + EX.PRED",
+   "kind": "extension",
+   "added": "EX.PRED",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EX.PRED",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + EX.LEV",
+   "kind": "extension",
+   "added": "EX.LEV",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EX.LEV",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + EX.FULL",
+   "kind": "extension",
+   "added": "EX.FULL",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EX.FULL",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + EX.WEAK",
+   "kind": "extension",
+   "added": "EX.WEAK",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EX.WEAK",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + EX.PART",
+   "kind": "extension",
+   "added": "EX.PART",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EX.PART",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + ALL.PART",
+   "kind": "extension",
+   "added": "ALL.PART",
+   "package": [
+    "ALL.PART",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + ALL.INST",
+   "kind": "extension",
+   "added": "ALL.INST",
+   "package": [
+    "ALL.INST",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + ALL.TOT",
+   "kind": "extension",
+   "added": "ALL.TOT",
+   "package": [
+    "ALL.TOT",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + TR.TYPED",
+   "kind": "extension",
+   "added": "TR.TYPED",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TR.TYPED",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + TR.FULL",
+   "kind": "extension",
+   "added": "TR.FULL",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TR.FULL",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + TR.NEG",
+   "kind": "extension",
+   "added": "TR.NEG",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TR.NEG",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + TR.PART",
+   "kind": "extension",
+   "added": "TR.PART",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TR.PART",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + EMPTY.NONE",
+   "kind": "extension",
+   "added": "EMPTY.NONE",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EMPTY.NONE",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + EMPTY.SOME",
+   "kind": "extension",
+   "added": "EMPTY.SOME",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "EMPTY.SOME",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + FIN.FIN",
+   "kind": "extension",
+   "added": "FIN.FIN",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "FIN.FIN",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + FIN.B3",
+   "kind": "extension",
+   "added": "FIN.B3",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "FIN.B3",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + BETA.ID",
+   "kind": "extension",
+   "added": "BETA.ID",
+   "package": [
+    "BETA.ID",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + BETA.GROUND",
+   "kind": "extension",
+   "added": "BETA.GROUND",
+   "package": [
+    "BETA.GROUND",
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + IMM.CONJ",
+   "kind": "extension",
+   "added": "IMM.CONJ",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IMM.CONJ",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + IMM.FRITZ7",
+   "kind": "extension",
+   "added": "IMM.FRITZ7",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IMM.FRITZ7",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + SK.QUANT",
+   "kind": "extension",
+   "added": "SK.QUANT",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "SK.QUANT",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + TS.KF",
+   "kind": "extension",
+   "added": "TS.KF",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT",
+    "TS.KF"
+   ],
+   "finite": false,
+   "certificate": null
+  },
+  {
+   "id": "core + ITER.GGP",
+   "kind": "extension",
+   "added": "ITER.GGP",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.GGP",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLP"
+  },
+  {
+   "id": "core + ITER.EX",
+   "kind": "extension",
+   "added": "ITER.EX",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.EX",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + ITER.EXT",
+   "kind": "extension",
+   "added": "ITER.EXT",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.EXT",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": "MLI"
+  },
+  {
+   "id": "core + ITER.STRUCT",
+   "kind": "extension",
+   "added": "ITER.STRUCT",
+   "package": [
+    "C3s",
+    "CL.PROP",
+    "IRR.F",
+    "ITER.GG",
+    "ITER.SS",
+    "ITER.STRUCT",
+    "ITER.T",
+    "TRANS.CUT"
+   ],
+   "finite": false,
+   "certificate": null
+  }
+ ]
+}

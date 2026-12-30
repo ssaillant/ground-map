@@ -18,7 +18,20 @@ Classification of a single query:
                  P and not N1 if one was found; only then, and once verify_models.py has
                  re-checked it, is P known to be consistent, at level N0 (no grounding
                  fact). Without it, P on its own is unknown.
+  iter-vacuous   only for packages with an ITER entry (propositions about ground, D32).
+                 Nitpick has a model of P and N1, but none was found that also meets the
+                 witness condition below. The package is consistent; the model is not
+                 support for the family, because no true ground proposition occurs in it.
   unknown        anything else, including every timeout. Never "consistent".
+
+Witness condition (ITER). For a package with an ITER entry the model query asks for
+P and N1 and N_ITER, and also N_ITER_EX if ITER.EX is listed (isabelle/Principles.thy):
+some grounding fact has its grounds presented by a propositional function and its ground
+proposition is true, and ITER.EX has an instance with a true antecedent. Such a record
+has class finite-model and the field iter = "witnessed". A second query, modelV, asks for
+P and N1 alone. A package of ITER entries that a certificate in results/isabelle_models.jsonl
+covers has the status infinite-model and is not queried, unless a target file asks whether
+there is a finite model as well ("finite": true).
 
 Until registry 0.3.0-draft the class refuted-at-N1 was called "trivial-only" and was
 glossed as "consistent only in models where nothing grounds anything", without a model
@@ -63,7 +76,12 @@ ENTRIES = {
     "IMM.CONJ": "IMM_CONJ", "IMM.FRITZ7": "IMM_FRITZ7",
     # D6 (2026-11-27): strong Kleene entries, defined in isabelle/NonClassical.thy
     "SK.PROP": "SK_PROP", "SK.QUANT": "SK_QUANT", "TS.KF": "TS_KF",
+    # D32 (2026-12-30): propositions about ground, defined in isabelle/Principles.thy
+    "ITER.T": "ITER_T", "ITER.T.IN": "ITER_T_IN", "ITER.T.OUT": "ITER_T_OUT",
+    "ITER.SS": "ITER_SS", "ITER.GG": "ITER_GG", "ITER.GGP": "ITER_GGP",
+    "ITER.EX": "ITER_EX", "ITER.EXT": "ITER_EXT", "ITER.STRUCT": "ITER_STRUCT",
 }
+ITER = {e for e in ENTRIES if e.startswith("ITER.")}
 # unconditional implications proved in Order.thy and NonClassical.thy (stronger, weaker)
 PROVED = [("IRR.F", "IRR.W"), ("IRR.F", "IRR.MEM"), ("ASYM.P", "ASYM.ANTI"),
           ("TRANS.CUT", "TRANS.P"), ("AMALG.INF", "AMALG.FIN"),
@@ -72,7 +90,17 @@ PROVED = [("IRR.F", "IRR.W"), ("IRR.F", "IRR.MEM"), ("ASYM.P", "ASYM.ANTI"),
           ("DISJ.ONE", "DISJ.PART"), ("EX.FULL", "EX.PART"), ("TR.FULL", "TR.PART"),
           ("ALL.INST", "ALL.PART"), ("ALL.TOT", "ALL.PART"),
           # D6: proved in NonClassical.thy (cl_sk, ts_kf_full, ts_id_kf)
-          ("CL.PROP", "SK.PROP"), ("TS.KF", "TS.FULL"), ("TS.ID", "TS.KF")]
+          ("CL.PROP", "SK.PROP"), ("TS.KF", "TS.FULL"), ("TS.ID", "TS.KF"),
+          # D32: proved in Order.thy (ITER_T_T_IN, ITER_T_T_OUT, ITER_GGP_GG, EX_FULL_ITER_EX)
+          ("ITER.T", "ITER.T.IN"), ("ITER.T", "ITER.T.OUT"), ("ITER.GGP", "ITER.GG"),
+          ("EX.FULL", "ITER.EX")]
+# implications with several premises, proved in Order.thy (ITER_T_split)
+JOINT = [(frozenset({"ITER.T.IN", "ITER.T.OUT"}), "ITER.T")]
+# packages with these entries and N1 have no finite model (iter_infinite, Iterated_Ground.thy),
+# so Nitpick is not asked for one
+NO_FINITE = frozenset({"C3s", "CL.PROP", "ITER.SS", "ITER.GG", "TRANS.P", "IRR.F"})
+# proved with a side premise (DISJ_PART_WEAK); used only to compare a package with a certificate
+COND = [(frozenset({"DISJ.PART", "CL.PROP"}), "DISJ.WEAK")]
 # decision D9: every comprehension level implies every witness entry (C1_W, C2_W, C3d_W,
 # C3s_W). The witness entries mention lam, so IMPL below does not propagate along these.
 PROVED += [(c, w) for c in ("C1", "C2", "C3d", "C3s") for w in ("W.ID", "W.TR", "W.EM", "W.TEM")]
@@ -88,7 +116,8 @@ LAMB = {"IRR.W", "TS.TYPED", "TS.T3", "TR.TYPED", "EX.PRED", "EX.LEV", "C1", "C2
 IMPL = [(a, b) for a, b in PROVED if b not in LAMB]
 
 SH = 'sledgehammer [timeout = {t}, provers = "vampire e cvc5 z3 zipperposition", minimize = false, preplay_timeout = 5]'
-NP = 'nitpick [timeout = {t}, card prp = 1-6, card pfun = 1-3, max_threads = 1, show_consts, format = 1]'
+CARD = 'card prp = 1-6, card pfun = 1-3'
+NP = 'nitpick [timeout = {t}, ' + CARD + ', max_threads = 1, show_consts, format = 1]'
 
 
 def closure(pkg):
@@ -98,6 +127,9 @@ def closure(pkg):
         changed = False
         for a, b in IMPL:
             if a in s and b not in s:
+                s.add(b); changed = True
+        for prem, b in JOINT:
+            if prem <= s and b not in s:
                 s.add(b); changed = True
     return frozenset(s)
 
@@ -121,6 +153,48 @@ def key(pkg):
     return ",".join(sorted(reduce(pkg)))
 
 
+def split_key(k):
+    return k.split(",") if k else []
+
+
+def has_iter(pkg):
+    """An ITER entry is part of the package itself, not only implied by EX.FULL."""
+    return bool(reduce(pkg) & ITER)
+
+
+def witness(pkg):
+    """The witness condition for a package with ITER entries (see the module text)."""
+    k = reduce(pkg)
+    return (["N_ITER"] if k & ITER else []) + (["N_ITER_EX"] if "ITER.EX" in k else [])
+
+
+def full_closure(pkg):
+    """Closure under every proved implication, those into the formula layer included. For
+    comparison with a certificate whose model satisfies LAM_CORE."""
+    s = set(closure(pkg))
+    while True:
+        new = ({b for a, b in PROVED if a in s} | {b for a, b in COND if a <= s}) - s
+        if not new: return frozenset(s)
+        s |= new
+
+
+_CERTS = None
+
+
+def iter_certificate(pkg):
+    """The record of a model built in Isabelle that satisfies pkg, for a package with ITER
+    entries; None if there is none. Every entry of pkg must follow from the entries of the record."""
+    global _CERTS
+    if _CERTS is None:
+        path = os.path.join(ROOT, "results", "isabelle_models.jsonl")
+        recs = [json.loads(l) for l in open(path) if l.strip()] if os.path.exists(path) else []
+        _CERTS = [(full_closure(split_key(r["key"])), r) for r in recs
+                  if r.get("lam_core") and set(split_key(r["key"])) & ITER]
+    pkg = set(pkg) - {"FACT", "LAM_CORE"}      # both hold in every record listed here
+    if not has_iter(pkg): return None
+    return next((r for h, r in _CERTS if pkg <= h), None)
+
+
 class Store:
     def __init__(self):
         self.res = {}
@@ -138,32 +212,51 @@ class Store:
         return [closure(r["key"].split(",") if r["key"] else []) for r in self.res.values()
                 if r["class"] in ("refuted",)]
 
-    def models(self):
-        return [closure(r["key"].split(",") if r["key"] else []) for r in self.res.values()
-                if r["class"] == "finite-model"]
+    def models(self, pkg=()):
+        """Closures of the packages with a finite model that also counts for pkg. If pkg has
+        ITER entries, the model must meet pkg's witness condition; if not, a model that is
+        vacuous for ITER counts too."""
+        need = set(witness(pkg))
+        out = []
+        for r in self.res.values():
+            k = split_key(r["key"])
+            if need:
+                if r["class"] == "finite-model" and r.get("iter") == "witnessed" and need <= set(witness(k)):
+                    out.append(closure(k))
+            elif r["class"] in ("finite-model", "iter-vacuous"):
+                out.append(closure(k))
+        return out
 
     def known(self, pkg):
         c = closure(pkg)
         for r in self.refuted():
             if r <= c: return "refuted"
-        for m in self.models():
+        for m in self.models(pkg):
             if c <= m: return "finite-model"
+        if iter_certificate(pkg): return "infinite-model"
         k = key(pkg)
         if k in self.res: return self.res[k]["class"]
         return None
 
 
-def run_batch(pkgs, t_sh=20, t_np=20):
+def run_batch(pkgs, t_sh=20, t_np=20, card=CARD):
+    NP = globals()["NP"].replace(CARD, card)
     os.makedirs(WORK, exist_ok=True)
     name = "Q_" + hashlib.sha1("|".join(key(p) for p in pkgs).encode()).hexdigest()[:10]
-    lines = [f"theory {name} imports Ground_Map_Checks.Order Ground_Map_Checks.NonClassical begin"]
+    lines = [f"theory {name} imports Ground_Map_Checks.Order Ground_Map_Checks.NonClassical Ground_Map_Checks.Iterated_Ground begin"]
     where = {}
     for i, p in enumerate(pkgs):
         tm = term(p)
         lines.append(f'lemma r{i}: "{tm} \\<Longrightarrow> False"'); where[len(lines)] = (i, "refute")
         lines[-1] += ""; lines.append("  " + SH.format(t=t_sh)); where[len(lines)] = (i, "refute"); lines.append("  oops")
-        lines.append(f'lemma m{i}: "\\<not> ({tm} \\<and> N1)"')
-        lines.append("  " + NP.format(t=t_np)); where[len(lines)] = (i, "model"); lines.append("  oops")
+        nofin = NO_FINITE <= closure(p)
+        wit = "".join(" \\<and> " + w for w in witness(p))
+        if not nofin:
+            lines.append(f'lemma m{i}: "\\<not> ({tm} \\<and> N1{wit})"')
+            lines.append("  " + NP.format(t=t_np)); where[len(lines)] = (i, "model"); lines.append("  oops")
+        if wit and not nofin:
+            lines.append(f'lemma v{i}: "\\<not> ({tm} \\<and> N1)"')
+            lines.append("  " + NP.format(t=t_np)); where[len(lines)] = (i, "modelV"); lines.append("  oops")
         lines.append(f'lemma n{i}: "{tm} \\<and> N1 \\<Longrightarrow> False"')
         lines.append("  " + SH.format(t=t_sh)); where[len(lines)] = (i, "refuteN1"); lines.append("  oops")
         lines.append(f'lemma z{i}: "\\<not> ({tm} \\<and> \\<not> N1)"')
@@ -187,7 +280,7 @@ def run_batch(pkgs, t_sh=20, t_np=20):
     results = []
     for i, p in enumerate(pkgs):
         info = {"refute": None, "model": None, "refuteN1": None, "model_text": None,
-                "modelN0": None, "n0_text": None}
+                "modelN0": None, "n0_text": None, "modelV": None, "v_text": None}
         for ln, (j, kind) in where.items():
             if j != i: continue
             for body in msgs.get(ln, []):
@@ -200,6 +293,9 @@ def run_batch(pkgs, t_sh=20, t_np=20):
                         info["model"] = "genuine"; info["model_text"] = body.strip()
                     elif "potentially spurious" in body and info["model"] is None:
                         info["model"] = "spurious?"
+                elif kind == "modelV":
+                    if re.search(r"Nitpick found a counterexample", body) and "potentially spurious" not in body:
+                        info["modelV"] = "genuine"; info["v_text"] = body.strip()
                 elif kind == "modelN0":
                     if re.search(r"Nitpick found a counterexample", body) and "potentially spurious" not in body:
                         info["modelN0"] = "genuine"; info["n0_text"] = body.strip()
@@ -209,25 +305,38 @@ def run_batch(pkgs, t_sh=20, t_np=20):
             cls = "finite-model"
         elif info["refuteN1"]:
             cls = "refuted-at-N1"
+        elif info["modelV"] == "genuine":
+            cls = "iter-vacuous"
         else:
             cls = "unknown"
         rec = {"key": key(p), "semantics": "v3", "class": cls, "proof": info["refute"] or info["refuteN1"],
                "model": info["model_text"], "nitpick": info["model"], "batch": name,
-               "t_sh": t_sh, "t_np": t_np, "date": time.strftime("%Y-%m-%d")}
+               "t_sh": t_sh, "t_np": t_np, **({"card": card} if card != CARD else {}), "date": time.strftime("%Y-%m-%d")}
         if cls == "refuted-at-N1":
             rec["n0_model"] = info["n0_text"]
+        if witness(p):
+            if cls == "finite-model": rec["iter"] = "witnessed"
+            if cls == "iter-vacuous":
+                rec["model"] = info["v_text"]; rec["iter"] = "vacuous"
         results.append(rec)
     return results, elapsed
 
 
-def evaluate(store, pkgs, batch=6, **kw):
+def evaluate(store, pkgs, batch=6, finite=(), **kw):
+    """finite: keys to query even if a certificate covers them, to learn whether a finite
+    model exists as well."""
+    def open_(p):
+        st = store.known(p)
+        return st is None or (st == "infinite-model" and key(p) in finite and key(p) not in store.res)
     todo = []
     for p in pkgs:
-        if not admissible(p): continue
-        if store.known(p) is None and key(p) not in {key(q) for q in todo}:
+        if admissible(p) and open_(p) and key(p) not in {key(q) for q in todo}:
             todo.append(p)
-    for i in range(0, len(todo), batch):
-        res, el = run_batch(todo[i:i + batch], **kw)
+    while True:
+        todo = [p for p in todo if open_(p)]      # a result of the last batch may settle more
+        if not todo: break
+        cur, todo = todo[:batch], todo[batch:]
+        res, el = run_batch(cur, **kw)
         for r in res:
             store.add(r)
             print(f"  [{r['class']:12}] {r['key'] or '(core)'}", flush=True)
@@ -257,7 +366,7 @@ def grow(store, order, width=6, **kw):
         accepted = None
         for e in cands[:width]:
             st = store.known(cur | {e})
-            if st == "finite-model" and accepted is None:
+            if st in ("finite-model", "infinite-model") and accepted is None:
                 accepted = e
             elif st == "refuted":
                 shrink(store, cur | {e})
@@ -282,8 +391,13 @@ if __name__ == "__main__":
         # script). Optional shard i of n, so that a matrix of jobs can split the list.
         spec = json.load(open(sys.argv[2]))
         i, n = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
-        pkgs = [t["package"] for t in spec["targets"]][i::n]
-        evaluate(store, pkgs, batch=5, t_sh=spec.get("t_sh", 20), t_np=spec.get("t_np", 20))
+        fin = {key(t["package"]) for t in spec["targets"] if t.get("finite")}
+        # a target may set its own Nitpick limit and cardinalities; such targets run together
+        opt = lambda t: (t.get("t_np", spec.get("t_np", 20)), t.get("card", CARD))
+        shard = spec["targets"][i::n]
+        for t_np, card in sorted({opt(t) for t in shard}):
+            evaluate(store, [t["package"] for t in shard if opt(t) == (t_np, card)], batch=5, finite=fin,
+                     t_sh=spec.get("t_sh", 20), t_np=t_np, card=card)
     elif mode == "grow":
         seed = int(sys.argv[2]) if len(sys.argv) > 2 else 0
         order = list(ENTRIES); random.Random(seed).shuffle(order)
