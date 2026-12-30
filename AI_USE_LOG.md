@@ -1315,3 +1315,21 @@ AI-use disclosure. One entry per working session.
   ITER entry or witness condition holds and one where it fails.
 - Human review: pending. FLAGGED for the reviewer: the witness conditions (registry,
   nontriviality.readings).
+
+## 2026-12-30 - Findings F30 and F31, after Bevan 2022 and Berker 2018 (registry 0.12.1-draft)
+
+- Model: claude-opus-5-6 (configured id; serving model not independently confirmed).
+- Trigger: the reviewer uploaded the two papers without comment; the project's coordinator session
+  asked for a triage against F29 and the family ITER. After the report the reviewer chose on a
+  decision card to record the results.
+- What the model did: read both papers in full; found Generativity missing from the registry;
+  derived and proved its conflict with unrestricted Amalgamation, built the model MGR for finite
+  Amalgamation, and found that one direction of Bevan's Proposition 4.7(iv) fails for S = G;
+  derived and proved the cycle from Berker's example and GG. Recorded F30, F31, D33 and the proposed
+  entries; corrected F29's literature note and the bibliography.
+- Limits: the literature check is narrow, and three sources were read only through a page-reading
+  tool; neither finding is listed as a candidate new result.
+- Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
+  re-verified; generated docs regenerated.
+- Human review: pending. FLAGGED for the reviewer: the readings of Bevan's Definition 2.1 and
+  grammar (F30), and the reading of Berker's example as existential grounding (F31).

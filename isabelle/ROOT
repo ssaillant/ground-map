@@ -41,3 +41,5 @@ session Ground_Map_Checks = HOL +
     Iterated_Cycle_Models
     Bevan_Logical_Grounds
     Bevan_Complement
+    Iterated_Generativity
+    Bevan_2022_Structures
