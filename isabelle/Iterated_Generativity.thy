@@ -4,7 +4,7 @@ begin
 
 text \<open>
   After Bevan 2022 (JPL 52: 609-641) and Berker 2018 (Nous 53(4)): findings F30 and F31, registry
-  0.12.1-draft, decision D33. ITER_GEN and ITER_GENP are the proposed entries ITER.GEN and
+  0.12.1-draft, decision D33; F31 with fewer premises since 0.12.2-draft (D34). ITER_GEN and ITER_GENP are the proposed entries ITER.GEN and
   ITER.GEN.PART, not adopted; ITER_SUP and ITER_INT are used here only.
   Every principle is a hypothesis; there are no axioms. Pages of Berker 2018 are those of the
   author's version in the DASH repository.
@@ -87,45 +87,69 @@ corollary generativity_AMALG_INF_refuted:
 
 section \<open>Berker's "something grounds something", p. 11\<close>
 
-text \<open>e stands for [Something grounds something]: every true [x grounds q] grounds e, which is
-  Berker's move from H1 to H2 and H3. u x presents {x}. e grounds nothing on its own if GG
-  holds. Full ground inside; no Strong Subsumption, no Amalgamation, no assumption on how the
+text \<open>GG gives the ground proposition of a grounding fact a ground, and grounds ground only truths,
+  so with FACT it is true. This is the clause of ITER.T.IN for grd; its clause for pgd does not
+  follow from GG and FACT here and is not used below.\<close>
+lemma GG_FACT_true:
+  assumes "ITER_GG" "FACT" "G (sat f) q" shows "T (grd f q)"
+  using assms unfolding ITER_GG_def PPG_def FACT_def by blast
+
+text \<open>e stands for [Something grounds something]. The premise, that every true [x grounds q] grounds
+  e, generalizes three particular facts that Berker asserts (H1 to H3, p. 11): H2 and H3 are
+  instances of it. He states no general rule. u x presents {x}. e grounds nothing on its own if
+  GG holds. Full ground inside; no Strong Subsumption, no Amalgamation, no assumption on how the
   two quantifiers are nested.\<close>
-theorem berker_core:
-  assumes gg: "ITER_GG" and tin: "ITER_T_IN" and tr: "TRANS_P" and irr: "IRR_F"
+lemma berker_core_truth:
+  assumes gg: "ITER_GG" and tr: "TRANS_P" and irr: "IRR_F"
+    and tg: "\<And>f q. G (sat f) q \<Longrightarrow> T (grd f q)"
     and u: "\<And>p. sat (u p) = {p}"
     and h: "\<And>x q. T (grd (u x) q) \<Longrightarrow> PG (grd (u x) q) e"
   shows "\<not> G {e} c"
 proof
   assume g: "G {e} c"
   hence gs: "G (sat (u e)) c" using u by simp
-  have "T (grd (u e) c)" using tin gs unfolding ITER_T_IN_def by blast
-  hence "PG (grd (u e) c) e" by (rule h)
+  hence "PG (grd (u e) c) e" by (intro h tg)
   moreover have "PG e (grd (u e) c)" using gg gs u PPG_PG unfolding ITER_GG_def by blast
   ultimately show False using tr IRR_F_PG[OF irr] unfolding TRANS_P_def by blast
 qed
 
+theorem berker_core:
+  assumes "ITER_GG" "ITER_T_IN" "TRANS_P" "IRR_F"
+    and "\<And>p. sat (u p) = {p}"
+    and "\<And>x q. T (grd (u x) q) \<Longrightarrow> PG (grd (u x) q) e"
+  shows "\<not> G {e} c"
+  by (rule berker_core_truth[OF assms(1,3,4) _ assms(5,6)])
+    (use assms(2) in \<open>unfold ITER_T_IN_def, blast\<close>)
+
+text \<open>Variant: FACT in place of ITER.T.IN.\<close>
+theorem berker_core_FACT:
+  assumes "ITER_GG" "FACT" "TRANS_P" "IRR_F"
+    and "\<And>p. sat (u p) = {p}"
+    and "\<And>x q. T (grd (u x) q) \<Longrightarrow> PG (grd (u x) q) e"
+  shows "\<not> G {e} c"
+  by (rule berker_core_truth[OF assms(1,3,4) GG_FACT_true[OF assms(1,2)] assms(5,6)])
+
 text \<open>p. 6 accepts that a truth grounds its disjunction with anything. That gives a cycle.\<close>
 theorem berker_disjunction:
-  assumes "ITER_GG" "ITER_T_IN" "TRANS_P" "IRR_F" "FACT" "DISJ_ONE" "CL_PROP"
+  assumes "ITER_GG" "FACT" "TRANS_P" "IRR_F" "DISJ_ONE" "CL_PROP"
     and u: "\<And>p. sat (u p) = {p}"
     and h: "\<And>x q. T (grd (u x) q) \<Longrightarrow> G {grd (u x) q} e"
   shows False
 proof -
   have hp: "T (grd (u x) q) \<Longrightarrow> PG (grd (u x) q) e" for x q using h unfolding PG_def by blast
-  obtain a where a: "T a" using CL_two[OF assms(7)] by blast
-  have "G (sat (u a)) (disj a a)" using assms(6) a u unfolding DISJ_ONE_def by simp
-  hence "T (grd (u a) (disj a a))" using assms(2) unfolding ITER_T_IN_def by blast
-  hence "T e" using h assms(5) unfolding FACT_def by blast
-  hence "G {e} (disj e a)" using assms(6) unfolding DISJ_ONE_def by blast
-  thus False using berker_core[OF assms(1-4) u hp] by blast
+  obtain a where a: "T a" using CL_two[OF assms(6)] by blast
+  have "G (sat (u a)) (disj a a)" using assms(5) a u unfolding DISJ_ONE_def by simp
+  hence "T (grd (u a) (disj a a))" by (rule GG_FACT_true[OF assms(1,2)])
+  hence "T e" using h assms(2) unfolding FACT_def by blast
+  hence "G {e} (disj e a)" using assms(5) unfolding DISJ_ONE_def by blast
+  thus False using berker_core_FACT[OF assms(1-4) u hp] by blast
 qed
 
 text \<open>With the reading \<exists>q\<exists>x(x < q) no connective is needed. D q = exq (d q) is \<exists>x(x < q) and
-  S = exq s is \<exists>q\<exists>x(x < q). Compare something_is_grounded (F29 (d)), which has partial ground
-  inside and uses Strong Subsumption.\<close>
+  S = exq s is \<exists>q\<exists>x(x < q). Compare something_is_grounded (F29 (d)), which has the same
+  principles and Strong Subsumption, and partial ground inside.\<close>
 theorem berker_nested:
-  assumes "ITER_GG" "ITER_T_IN" "TRANS_P" "IRR_F" "FACT"
+  assumes "ITER_GG" "FACT" "TRANS_P" "IRR_F"
     and u: "\<And>p. sat (u p) = {p}" and n: "G {a} r"
     and d: "\<And>q. app (d q) = (\<lambda>x. grd (u x) q)" and s: "app s = (\<lambda>q. exq (d q))"
     and exd: "\<And>q x. T (app (d q) x) \<Longrightarrow> G {app (d q) x} (exq (d q))"
@@ -136,10 +160,10 @@ proof -
   have up: "G {grd (u x) q} (exq (d q)) \<and> G {exq (d q)} ?S" if g: "G {x} q" for x q
   proof -
     have "G (sat (u x)) q" using g u by simp
-    hence "T (grd (u x) q)" using assms(2) unfolding ITER_T_IN_def by blast
+    hence "T (grd (u x) q)" by (rule GG_FACT_true[OF assms(1,2)])
     hence "T (app (d q) x)" using d[of q] by simp
     hence 1: "G {app (d q) x} (exq (d q))" by (rule exd)
-    hence "T (app s q)" using assms(5) s unfolding FACT_def by simp
+    hence "T (app s q)" using assms(2) s unfolding FACT_def by simp
     hence "G {app s q} ?S" by (rule exs)
     thus ?thesis using 1 d[of q] s by simp
   qed

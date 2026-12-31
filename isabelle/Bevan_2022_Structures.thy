@@ -12,7 +12,9 @@ text \<open>
   2. GSG_consistent - in the finitary language (\<kappa> = \<omega>, which he allows on p. 629) the calculus
      G_SG does not derive every sequent from p < q.
   Together: {p < q} entails every sequent over that class of structures, but does not derive
-  every sequent, against the right-to-left half of Proposition 4.7(iv) for S = G.
+  every sequent, so G_SG is not complete for the class. Proposition 4.7 supposes that S' is sound
+  and complete for its class. For S = G that is Propositions 4.3(iv) and 4.5(iv), which are not
+  checked here. Given them, the right-to-left half of Proposition 4.7(iv) fails for S = G.
 \<close>
 
 section \<open>Structures (Definitions 1.2, 2.1, 4.1, 4.6)\<close>
