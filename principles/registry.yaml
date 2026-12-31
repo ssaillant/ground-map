@@ -100,11 +100,15 @@
 # Version 0.12.1-draft adds findings F30 and F31 and the proposed entries ITER.GEN and ITER.GEN.PART,
 # after bevan2022 and berker2018 (decision D33), and corrects the literature note of F29. No adopted
 # entry, target or verdict changes.
+# Version 0.12.2-draft records F30 and F31 as reviewed and accepted (decision D34), with three
+# corrections: F31 (b) and (c) no longer assume ITER.T.IN, the premise of F31 is described as a
+# generalization of berker2018's three facts, and F30 states what bevan2022's Proposition 4.7
+# supposes. No entry, target or verdict changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.12.1-draft
+registry_version: 0.12.2-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -884,7 +888,38 @@ decisions:
         proposed family of its own, so that the adopted family ITER is unchanged.
       - Superinternality and Internality are defined in the theory and are not entries.
       - Neither finding is listed as a candidate new result (D14), because the literature check is narrow.
+  - id: D34
+    date: 2026-12-31
+    decided_by: >-
+      Said Saillant (reviewer), relayed on 2026-12-31 by the project's coordinator session, which
+      asked for the corrections and the record of acceptance in one pull request for the reviewer
+      to merge. The reviewer's own words were not attached to the relay; merging the pull request
+      confirms the decision.
+    implemented_in: 0.12.2-draft
+    question: whether to accept findings F30 and F31
+    decision: >-
+      Both accepted, with three corrections. (1) F31 - drop ITER.T.IN from (b) and (c) if Isabelle
+      confirms that it is redundant, and note FACT as a variant for it in (a). (2) F31 - the
+      premise about e generalizes three particular facts in berker2018 (p. 11), where no general
+      rule is stated. (3) F30 - Proposition 4.7 of bevan2022 is conditional on S' being sound and
+      complete for its class, so the counterexample for S = G assumes Proposition 4.5(iv). The
+      acceptance covers F30 and F31 only; their novelty notes are unchanged, and ITER.GEN and
+      ITER.GEN.PART stay proposed.
+    checks: isabelle/Iterated_Generativity.thy - GG_FACT_true, berker_core_FACT, and berker_disjunction and berker_nested without ITER.T.IN; no sorry. Correction (1) holds.
+    choices_made_in_applying_it:
+      - >-
+        F31 says that ITER.GG and FACT give only the clause of ITER.T.IN for < (T (grd f q)), the
+        one the proofs use. The clause for ≺ (T (pgd f q)) is not claimed.
+      - >-
+        The comparison with F29 (d) also records that (c) starts from a grounding fact with a single
+        ground, where F29 (d) starts from any case of partial ground.
 changelog:
+  - version: 0.12.2-draft
+    date: 2026-12-31
+    changes:
+      - No entry, target or verdict changed. Decision D34 recorded - F30 and F31 reviewed and accepted, with corrections.
+      - F31 - (b) and (c) no longer assume ITER.T.IN, which ITER.GG and FACT make redundant there (GG_FACT_true); new variant berker_core_FACT of (a); the premise about e is described as a generalization of the three facts of berker2018 p. 11; the comparison with F29 (d) is updated.
+      - F30 - the failure of bevan2022's Proposition 4.7(iv) for S = G is stated as conditional on Propositions 4.3(iv) and 4.5(iv), which 4.7 supposes; what is refuted without that condition is the completeness of G_SG. No theorem of isabelle/Bevan_2022_Structures.thy changed.
   - version: 0.12.1-draft
     date: 2026-12-30
     changes:
@@ -6068,7 +6103,7 @@ findings:
 
   - id: F30
     date: 2026-12-30
-    status: checked; pending review (0.12.1-draft)
+    status: checked; reviewed and accepted 2026-12-31 (0.12.2-draft, D34)
     claim: >-
       Generativity, the rule that if Δ < φ then Δ, (Δ < φ) < φ (bevan2022 p. 631), is inconsistent
       with ITER.GG, unrestricted Amalgamation (AMALG.INF) and IRR.F once anything is grounded, at
@@ -6089,9 +6124,12 @@ findings:
       superinternal and generative structure in the sense of his Definitions 2.1 and 4.6 has an
       empty grounding relation (isabelle/Bevan_2022_Structures.thy, add_sup_gen_empty), while his
       calculus G_SG in the finitary language does not derive every sequent from p < q
-      (GSG_consistent). So the right-to-left half of his Proposition 4.7(iv) (p. 634) fails for
-      S = G when κ = ω, which he allows (p. 629). READINGS, FLAGGED - the index set in Definition
-      2.1 is taken as non-empty, as for the rules (p. 612); the checked language leaves out the
+      (GSG_consistent). So G_SG is not complete for those structures when κ = ω, which he allows
+      (p. 629). Proposition 4.7 (p. 634) is conditional - it supposes that S' is sound and
+      complete for its class, which for S = G is Propositions 4.3(iv) and 4.5(iv) (pp. 633-634).
+      The counterexample to the right-to-left half of 4.7(iv) for S = G therefore assumes 4.5(iv),
+      which is not checked here; what is shown is that the two do not both hold.
+      READINGS, FLAGGED - the index set in Definition 2.1 is taken as non-empty, as for the rules (p. 612); the checked language leaves out the
       simple sequents with infinitely many atoms that his grammar (p. 627) also admits, which by
       hand do not become derivable. INFERENCE, not checked - additivity restricted to unions of
       size below κ should restore the result, and the counterexample should extend to every
@@ -6104,27 +6142,36 @@ findings:
 
   - id: F31
     date: 2026-12-30
-    status: checked; pending review (0.12.1-draft)
+    status: checked; reviewed and accepted 2026-12-31 (0.12.2-draft, D34)
     claim: >-
-      Let e be "something grounds something", with every truth of the form x < q grounding e, as in
-      berker2018 (p. 11). (a) With ITER.GG, ITER.T.IN, TRANS.P and IRR.F, e by itself grounds
-      nothing. (b) Adding FACT, DISJ.ONE and CL.PROP is inconsistent. (c) With the reading
-      ∃q∃x(x < q) and existential grounding for each quantifier, FACT and one grounding fact with a
-      single ground suffice and no connective is needed. Strong Subsumption and Amalgamation are
-      not used.
+      Let e be "something grounds something", and suppose that every truth of the form x < q
+      grounds e. The premise generalizes three particular facts that berker2018 asserts (H1 to H3,
+      p. 11); no general rule is stated there. (a) With ITER.GG, ITER.T.IN, TRANS.P and IRR.F, e by
+      itself grounds nothing; FACT can replace ITER.T.IN. (b) The premise is inconsistent with
+      ITER.GG, FACT, TRANS.P, IRR.F, DISJ.ONE and CL.PROP. (c) With the reading ∃q∃x(x < q) and
+      existential grounding for each quantifier, ITER.GG, FACT, TRANS.P, IRR.F and one grounding
+      fact with a single ground are inconsistent, and no connective is needed. Strong Subsumption
+      and Amalgamation are not used, nor is ITER.T.IN in (b) and (c).
     proof: >-
-      isabelle/Iterated_Generativity.thy - (a) berker_core, (b) berker_disjunction, (c)
-      berker_nested. Steps of (b) - e is true and grounds e ∨ a; e ≺ ({e} < e ∨ a) by GG;
+      isabelle/Iterated_Generativity.thy - (a) berker_core, with FACT for ITER.T.IN
+      berker_core_FACT; (b) berker_disjunction; (c) berker_nested. ITER.T.IN is redundant given
+      ITER.GG and FACT (GG_FACT_true) - by GG the proposition Γ < q has a ground whenever Γ grounds
+      q, and by FACT whatever is grounded is true. This gives the clause of ITER.T.IN for <, which
+      is the only one used. Steps of (b) - e is true and grounds e ∨ a; e ≺ ({e} < e ∨ a) by GG;
       ({e} < e ∨ a) < e as an instance. The theorems assume a function u with sat (u p) = {p},
       which C3s and CL.PROP supply (C3s_sat). Without ITER.GG the premises of (b) have a model,
       MNG (berker_without_GG), so GG cannot be dropped; the other premises were not tested one by
       one.
     consequence: >-
-      RELATION TO F29 (d) - full ground inside the quantifiers in place of partial ground, and no
-      Strong Subsumption; for (b) a disjunction rule is added. RELATION TO D30 - ITER.EX, stated
-      for p ↦ (Γ < p), has the model MLI; its counterpart that also generalizes over the ground
-      does not survive GG and DISJ.ONE. SCOPE - this does not refute Berker. He affirms the
-      example ("I put forward that all three of these facts obtain", p. 11) and accepts an
+      RELATION TO F29 (d) - (c) uses the principles of F29 (d)'s version with two quantifiers
+      (something_is_grounded) minus Strong Subsumption, with full ground in place of partial ground
+      inside the quantifiers. It starts from a grounding fact with a single ground, where F29 (d)
+      starts from any case of partial ground. (b) adds a disjunction rule and makes no assumption
+      on the quantifiers. RELATION TO D30 - ITER.EX, stated for p ↦ (Γ < p), has the model MLI; its counterpart that also generalizes over the ground
+      does not survive GG and DISJ.ONE. SCOPE - this does not refute Berker. H1 is [[The sky is
+      blue] grounds [The sky is colored]], H2 is [H1 grounds [Something grounds something]] and H3
+      is [H2 grounds [Something grounds something]]; H2 and H3 are instances of the premise about
+      e, and the premise itself is not asserted. He affirms the example ("I put forward that all three of these facts obtain", p. 11) and accepts an
       instance of disjunction introduction (p. 6), but takes no stand on GG; what grounds grounding
       facts is "a vexed topic" (p. 18). LIMITS - the premise about e is a hypothesis, not an entry;
       that it is an application of existential grounding is our reading and bondar2026's, since

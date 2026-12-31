@@ -159,7 +159,7 @@ The remaining findings (`F3`, `F4`, `F6`–`F8`, `F23`) record checks of the enc
 
 ## Status (2026-12-05)
 
-Registry 0.12.1-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1452 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Seven findings are listed as candidate novel results (results section 7, decisions `D14`, `D17`); a candidate is not a claim of novelty. The reviewer has judged each candidate's formalization faithful to its sources, four of them with corrected wording (decision `D18`, [docs/fidelity-review.md](docs/fidelity-review.md)).
+Registry 0.12.2-draft, under review. Every published puzzle among the targets is reproduced. The search has queried 1452 packages (not the full lattice); the results page gives the current counts by class. Most findings are recorded as pending review. Seven findings are listed as candidate novel results (results section 7, decisions `D14`, `D17`); a candidate is not a claim of novelty. The reviewer has judged each candidate's formalization faithful to its sources, four of them with corrected wording (decision `D18`, [docs/fidelity-review.md](docs/fidelity-review.md)).
 
 ## Rules
 

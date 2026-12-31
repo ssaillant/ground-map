@@ -1333,3 +1333,18 @@ AI-use disclosure. One entry per working session.
   re-verified; generated docs regenerated.
 - Human review: pending. FLAGGED for the reviewer: the readings of Bevan's Definition 2.1 and
   grammar (F30), and the reading of Berker's example as existential grounding (F31).
+
+## 2026-12-31 - F30 and F31 corrected and accepted (registry 0.12.2-draft)
+
+- Model: claude-opus-5-6 (configured id; serving model not independently confirmed).
+- Prompt: the project's coordinator session (another Claude session) relayed the reviewer's
+  acceptance of F30 and F31 with three corrections, and asked for them in one pull request. The
+  reviewer's own words were not attached.
+- What the model did: proved in Isabelle that ITER.GG and FACT make ITER.T.IN redundant in F31 (b)
+  and (c) (first checked by hand and in Z3 on instances, as reported in the relay), and that FACT
+  can replace it in (a); restated the premise about "something grounds something" as a
+  generalization of Berker's three facts, against p. 11; restated F30 on Bevan's Proposition
+  4.7(iv) as conditional on Proposition 4.5(iv), against pp. 633-634. Recorded D34.
+- Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
+  re-verified; generated docs regenerated.
+- Human review: F30 and F31 accepted, as relayed; the reviewer's merge confirms it.
