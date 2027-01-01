@@ -547,15 +547,26 @@ def model_problems():
 SZS = re.compile(r"SZS status (\w+)")
 
 
+CRASH_RETRIES = 5
+
+
 def run(cmd, timeout):
-    t0 = time.time()
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 15)
-        out = p.stdout + p.stderr
-    except subprocess.TimeoutExpired:
-        out = ""
-    m = SZS.search(out)
-    st = m.group(1) if m else ("Timeout" if time.time() - t0 >= timeout else "Unknown")
+    """One prover call. Vampire 4.8 now and then dies with a segmentation fault and no output when
+    the machine is busy, on problems it otherwise solves at once. A prover killed by a signal has
+    given no answer, so it is started again, at most CRASH_RETRIES times; a timeout is not."""
+    for _ in range(1 + CRASH_RETRIES):
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 15)
+            out, crashed = p.stdout + p.stderr, p.returncode < 0
+        except subprocess.TimeoutExpired:
+            out, crashed = "", False
+        m = SZS.search(out)
+        if m or not crashed:
+            break
+        time.sleep(1)  # crashes come in bursts
+    st = m.group(1) if m else "Crashed" if crashed else (
+        "Timeout" if time.time() - t0 >= timeout else "Unknown")
     return st, round(time.time() - t0, 2), out
 
 
@@ -714,6 +725,9 @@ def main():
                     or (r["expect"] == "unsat-or-unknown" and r["result"] == "sat"))]
             if dis or bad:
                 print("mirror check FAILED:", [r["problem"] for r in dis] + bad)
+                for r in recs:
+                    if r["problem"] in bad or r in dis:
+                        print(" ", r["problem"], "expected", r["expect"], "got", r["result"], r["provers"])
                 sys.exit(1)
             print("mirror check passed")
         return

@@ -1363,3 +1363,15 @@ AI-use disclosure. One entry per working session.
 - Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
   re-verified; generated docs regenerated.
 - Human review: pending. FLAGGED for the reviewer: the inner quantifier of S ranges over pluralities.
+
+## 2027-01-01 - TPTP mirror: crashed provers are restarted (no registry change)
+
+- Model: claude-opus-5-6 (configured id; serving model not independently confirmed).
+- Prompt: none from the reviewer; the model followed up two failures of the tptp-mirror check on
+  pull request 51.
+- What the model did: found that Vampire 4.8 sometimes dies with a segmentation fault under load;
+  made scripts/tptp_mirror.py start it again, and print prover statuses when the check fails. That
+  this caused the failures on GitHub is an inference, since those logs do not show the status.
+- Checks: stress test of one problem (51 crashes in 864 runs without restarts, none left in 1056
+  with them); Fritz's main result step by step rerun, 15 of 15.
+- Human review: pending.
