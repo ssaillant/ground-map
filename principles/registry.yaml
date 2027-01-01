@@ -104,11 +104,13 @@
 # corrections: F31 (b) and (c) no longer assume ITER.T.IN, the premise of F31 is described as a
 # generalization of berker2018's three facts, and F30 states what bevan2022's Proposition 4.7
 # supposes. No entry, target or verdict changes.
+# Version 0.12.3-draft adds finding F32, a consequence of F31's subject under antisymmetry. No entry,
+# target or verdict changes.
 # Reviewer
 # decisions are recorded in the section `decisions`; choices made while
 # applying a decision are listed under `choices_made_in_applying_it`.
 
-registry_version: 0.12.2-draft
+registry_version: 0.12.3-draft
 date: 2026-12-05
 status: draft-for-review
 decisions:
@@ -914,6 +916,10 @@ decisions:
         The comparison with F29 (d) also records that (c) starts from a grounding fact with a single
         ground, where F29 (d) starts from any case of partial ground.
 changelog:
+  - version: 0.12.3-draft
+    date: 2027-01-01
+    changes:
+      - No entry, target or verdict changed. New finding F32 ("something grounds something" with antisymmetry in place of irreflexivity) and new theory isabelle/Something_Collapse.thy, added at the reviewer's request as relayed by the project's coordinator session.
   - version: 0.12.2-draft
     date: 2026-12-31
     changes:
@@ -6183,6 +6189,40 @@ findings:
       or superinternality. Not read - the published version of litland2018analysis (whose preprint
       thanks Berker "for first prompting me to think about these issues"), Litland 2017 "Grounding
       Ground", and works citing berker2018.
+
+  - id: F32
+    date: 2027-01-01
+    status: checked; pending review (0.12.3-draft)
+    claim: >-
+      Let S be "something grounds something", q a truth, C = S ∧ q, and K the proposition that S, q
+      ground C. With existential grounding for each of the two quantifiers of S, (a) ITER.GG, FACT,
+      TRANS.P and CONJ.BIN make S and K help ground each other. (b) Adding ASYM.ANTI, S = K. (c) If
+      moreover S is true at every world, and at every world K is true only if q is, then q is true
+      at every world. So every truth is necessary. Irreflexivity, Strong Subsumption, Amalgamation
+      and the disjunction rules are not used.
+    proof: >-
+      isabelle/Something_Collapse.thy - (a) S_K_mutual; S_K_mutual_core needs no transitivity if
+      every true proposition of the form Γ < y helps ground S directly. (b) S_is_K. (c)
+      S_necessitation, for a given presentation k of the plurality S, q and with S true;
+      every_truth_necessary derives both from C3s and CL.PROP and the other premises, and gets the
+      premise on K from two clauses on worlds (a true Γ < y has a true y; a true conjunction has a
+      true second conjunct). CONSISTENCY - with one world the model ME satisfies all hypotheses of
+      every_truth_necessary at level N5 (ME_package, ME_one_world), so the theorem is not vacuous;
+      irreflexivity fails there. ANTISYMMETRY IS NEEDED - with two worlds ME satisfies all the
+      hypotheses except ASYM.ANTI and has a contingent truth (ME_two_worlds). The other premises
+      were not tested one by one.
+    consequence: >-
+      RELATION TO F27 - the same collapse, with S in place of ∃p p and K in place of the
+      conjunction. F27 needs neither ITER.GG nor TRANS.P; F32 quantifies over grounds and groundees
+      only and needs no instance of "something is the case". RELATION TO F29 - f27_collapse
+      (isabelle/Iterated_Cycle.thy) is the identity S ∧ q = S for ∃p(a ≺ p), with Strong
+      Subsumption. RELATION TO F31 - the cycle of F31 (c) uses IRR.F, which is given up here.
+      TARGET - the proposal to weaken asymmetry to antisymmetry (woods2018 fn. 4, p. 632).
+      READING, FLAGGED - the inner quantifier of S ranges over pluralities of grounds, since K has
+      the two grounds S and q; in berker_nested (F31 (c)) it ranges over single grounds. The
+      signature has no quantifier of that kind, so it is a parameter of the theorems, and
+      existential grounding is assumed only for the function that takes Γ to Γ < y. LITERATURE - no
+      search was made for this finding; no claim of novelty.
 
 # ---------------------------------------------------------------------------
 # Bibliography and access status

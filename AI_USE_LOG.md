@@ -1348,3 +1348,18 @@ AI-use disclosure. One entry per working session.
 - Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
   re-verified; generated docs regenerated.
 - Human review: F30 and F31 accepted, as relayed; the reviewer's merge confirms it.
+
+## 2027-01-01 - "Something grounds something" with antisymmetry (F32, registry 0.12.3-draft)
+
+- Model: claude-opus-5-6 (configured id; serving model not independently confirmed).
+- Prompt: the project's coordinator session (another Claude session) asked for an Isabelle check of
+  a consequence stated in a draft paper by the reviewer, already checked by hand and with Z3 on
+  instances according to the relay, and for one pull request. The reviewer's own words were not
+  attached.
+- What the model did: proved the four steps (isabelle/Something_Collapse.thy); added the variant
+  without transitivity, the version that derives the presentation of the plurality and the truth of
+  S, and the model ME, which shows that the hypotheses are consistent and that antisymmetry is
+  needed; recorded F32.
+- Checks: full Ground_Map_Checks build in Isabelle2026; check_no_sorry; registry parses; models
+  re-verified; generated docs regenerated.
+- Human review: pending. FLAGGED for the reviewer: the inner quantifier of S ranges over pluralities.
